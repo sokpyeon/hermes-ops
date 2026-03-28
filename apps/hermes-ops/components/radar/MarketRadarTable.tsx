@@ -119,14 +119,14 @@ export function MarketRadarTable({ items }: MarketRadarTableProps) {
                     <button
                       onClick={(e) => e.stopPropagation()}
                       className="p-1 text-[#6c768a] transition-colors hover:bg-[#3f485a]/15 hover:text-[#a4c9ff]"
-                      title="Assign"
+                      title="Assign to desk"
                     >
                       <UserPlus className="h-3.5 w-3.5" />
                     </button>
                     <button
                       onClick={(e) => e.stopPropagation()}
                       className="p-1 text-[#6c768a] transition-colors hover:bg-[#3f485a]/15 hover:text-[#a4c9ff]"
-                      title="Monitor"
+                      title="View Thesis"
                     >
                       <Eye className="h-3.5 w-3.5" />
                     </button>

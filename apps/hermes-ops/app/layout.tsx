@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HERMES OPS",
+  title: "HERMES OPS — Market Intelligence",
   description: "Sportsbook Line-Hardening Intelligence Platform",
 };
 

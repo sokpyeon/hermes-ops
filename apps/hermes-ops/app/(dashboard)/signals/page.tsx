@@ -114,10 +114,11 @@ function LiveIndicator({ count }: { count: number }) {
     <div className="flex items-center gap-2">
       <span className="relative flex h-2.5 w-2.5">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#20c472] opacity-75" />
-        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#20c472]" />
+        <span className="relative inline-flex h-2.5 w-2.5 animate-pulse rounded-full bg-[#20c472]" />
       </span>
       <span className="text-xs font-semibold uppercase tracking-wider text-[#20c472]">LIVE</span>
       <span className="text-xs text-[#a2abc1]">{count} signals</span>
+      <span className="text-[10px] text-[#6c768a]">Updated 2m ago</span>
     </div>
   )
 }
@@ -280,7 +281,7 @@ function SignalTable({
             return (
               <tr
                 key={sig.id}
-                className="border-b border-[#3f485a]/15 transition-colors hover:bg-[#1d2637]/30"
+                className="cursor-pointer border-b border-[#3f485a]/15 transition-colors hover:bg-[#1d2637]"
               >
                 <td className="whitespace-nowrap px-3 py-2 text-[#a2abc1]">
                   {relativeTime(sig.timestamp)}

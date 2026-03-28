@@ -734,20 +734,20 @@ const mockExposure: ExposureNode[] = [
 // ---------------------------------------------------------------------------
 
 const mockReviewItems: ReviewItem[] = [
-  { id: 'review-1', clusterId: 'cluster-1', assignedTo: 'jchen', priority: 'critical', recommendation: 'review_now', status: 'reviewing', createdAt: hoursAgo(2), updatedAt: minutesAgo(15) },
+  { id: 'review-1', clusterId: 'cluster-1', assignedTo: 'jchen', priority: 'critical', recommendation: 'review_now', status: 'reviewing', createdAt: hoursAgo(3), updatedAt: minutesAgo(15) },
   { id: 'review-2', clusterId: 'cluster-2', assignedTo: 'agarcia', priority: 'high', recommendation: 'limit', status: 'assigned', createdAt: hoursAgo(3), updatedAt: hoursAgo(1) },
   { id: 'review-3', clusterId: 'cluster-3', priority: 'medium', recommendation: 'monitor', status: 'unassigned', createdAt: hoursAgo(2), updatedAt: minutesAgo(30) },
   { id: 'review-4', clusterId: 'cluster-4', assignedTo: 'mwilliams', priority: 'high', recommendation: 'reprice', status: 'reviewing', createdAt: hoursAgo(4), updatedAt: hoursAgo(1) },
   { id: 'review-5', clusterId: 'cluster-5', priority: 'medium', recommendation: 'monitor', status: 'unassigned', createdAt: hoursAgo(8), updatedAt: hoursAgo(3) },
-  { id: 'review-6', clusterId: 'cluster-6', assignedTo: 'jchen', priority: 'critical', recommendation: 'review_now', status: 'assigned', createdAt: hoursAgo(2), updatedAt: minutesAgo(20) },
+  { id: 'review-6', clusterId: 'cluster-6', assignedTo: 'jchen', priority: 'critical', recommendation: 'review_now', status: 'reviewing', createdAt: hoursAgo(3), updatedAt: minutesAgo(20) },
   { id: 'review-7', clusterId: 'cluster-7', assignedTo: 'agarcia', priority: 'high', recommendation: 'reprice', status: 'reviewing', createdAt: hoursAgo(5), updatedAt: hoursAgo(2) },
   { id: 'review-8', clusterId: 'cluster-8', priority: 'low', recommendation: 'monitor', status: 'unassigned', createdAt: hoursAgo(8), updatedAt: hoursAgo(4) },
   { id: 'review-9', clusterId: 'cluster-9', priority: 'low', recommendation: 'no_action', status: 'dismissed', createdAt: hoursAgo(16), updatedAt: hoursAgo(6) },
-  { id: 'review-10', clusterId: 'cluster-10', assignedTo: 'mwilliams', priority: 'critical', recommendation: 'escalate', status: 'reviewing', createdAt: hoursAgo(2), updatedAt: minutesAgo(15) },
+  { id: 'review-10', clusterId: 'cluster-10', assignedTo: 'mwilliams', priority: 'critical', recommendation: 'escalate', status: 'reviewing', createdAt: hoursAgo(3), updatedAt: minutesAgo(15) },
   { id: 'review-11', clusterId: 'cluster-11', priority: 'medium', recommendation: 'no_action', status: 'unassigned', createdAt: hoursAgo(10), updatedAt: hoursAgo(2) },
   { id: 'review-12', clusterId: 'cluster-12', assignedTo: 'agarcia', priority: 'medium', recommendation: 'widen', status: 'assigned', createdAt: hoursAgo(6), updatedAt: hoursAgo(1) },
   { id: 'review-13', clusterId: 'cluster-13', priority: 'low', recommendation: 'no_action', status: 'resolved', createdAt: hoursAgo(18), updatedAt: hoursAgo(5) },
-  { id: 'review-14', clusterId: 'cluster-14', assignedTo: 'jchen', priority: 'critical', recommendation: 'limit', status: 'reviewing', createdAt: hoursAgo(1.5), updatedAt: minutesAgo(10) },
+  { id: 'review-14', clusterId: 'cluster-14', assignedTo: 'jchen', priority: 'critical', recommendation: 'limit', status: 'reviewing', createdAt: hoursAgo(3), updatedAt: minutesAgo(10) },
   { id: 'review-15', clusterId: 'cluster-15', priority: 'medium', recommendation: 'monitor', status: 'unassigned', createdAt: hoursAgo(12), updatedAt: hoursAgo(3) },
   { id: 'review-16', clusterId: 'cluster-16', assignedTo: 'mwilliams', priority: 'low', recommendation: 'no_action', status: 'resolved', createdAt: hoursAgo(20), updatedAt: hoursAgo(8) },
 ]

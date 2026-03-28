@@ -219,7 +219,7 @@ export default function ExposureMapPage() {
               {clusterRows.map(({ cluster, nodes, avgSeverity: avg, exposureTypes }) => (
                 <tr
                   key={cluster.id}
-                  className="cursor-pointer border-b border-[#3f485a]/15 transition-colors hover:bg-[#1d2637]/30"
+                  className="cursor-pointer border-b border-[#3f485a]/15 transition-colors hover:bg-[#1d2637]"
                   onClick={() => router.push(`/thesis/${cluster.id}`)}
                 >
                   <td className="py-2 pr-4 text-[#dce5fd]">{cluster.title}</td>
@@ -245,7 +245,7 @@ export default function ExposureMapPage() {
                     {avg.toFixed(1)}
                   </td>
                   <td className="py-2">
-                    <div className="h-2 w-24 overflow-hidden bg-[#3f485a]">
+                    <div className="h-1.5 w-24 overflow-hidden bg-[#3f485a]">
                       <div
                         className="h-full transition-all"
                         style={{

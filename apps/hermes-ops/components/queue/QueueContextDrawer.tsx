@@ -95,7 +95,7 @@ export function QueueContextDrawer({ item, onClose }: QueueContextDrawerProps) {
       <div className="flex items-start justify-between border-b border-[#3f485a]/15 p-4">
         <div className="min-w-0 flex-1">
           <h2 className="text-sm font-semibold text-[#dce5fd] leading-tight">
-            {item.clusterTitle ?? 'Untitled'}
+            {item.clusterTitle ?? 'Unlinked Cluster'}
           </h2>
           {item.clusterCategory && (
             <span className="mt-1 inline-block text-[10px] uppercase tracking-wider text-[#3f485a]">

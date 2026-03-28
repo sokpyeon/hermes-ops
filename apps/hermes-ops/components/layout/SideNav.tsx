@@ -47,7 +47,7 @@ export default function SideNav() {
       {/* Logo */}
       <div className="px-6 py-6 mb-4 shrink-0">
         <div className="text-xl font-black tracking-tighter text-[#a4c9ff] uppercase">
-          {collapsed ? 'H' : 'HERMES'}
+          {collapsed ? 'H' : 'HERMES OPS'}
         </div>
         {!collapsed && (
           <div className="text-[0.6875rem] font-medium tracking-tight uppercase text-[#a2abc1]">

@@ -189,7 +189,7 @@ export default function AdminPage() {
                 onClick={() => setMode(card.key)}
                 className={`p-5 text-left transition-all border-l-2 ${
                   active
-                    ? 'bg-[#1d2637] border-[#a4c9ff] ring-1 ring-[#a4c9ff]/20 cursor-pointer'
+                    ? 'bg-[#1d2637] border-[#4895EF] ring-1 ring-[#4895EF] cursor-pointer'
                     : 'bg-[#141a25] border-[#3f485a] hover:bg-[#18202e] cursor-pointer'
                 }`}
               >
@@ -275,17 +275,22 @@ export default function AdminPage() {
       {/* ----------------------------------------------------------------- */}
       {/* 4. Save Button                                                    */}
       {/* ----------------------------------------------------------------- */}
-      <button
-        type="button"
-        onClick={handleSave}
-        className={`w-full py-3 text-sm font-semibold transition-all ${
-          saved && saveFlash
-            ? 'bg-[#20c472] text-white'
-            : 'bg-[#a4c9ff] text-[#004179] hover:bg-[#a4c9ff]/90'
-        }`}
-      >
-        {saved && saveFlash ? '\u2713 Configuration Saved' : 'Save Configuration'}
-      </button>
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={handleSave}
+          className={`flex-1 py-3 text-sm font-bold uppercase tracking-widest transition-all ${
+            saved && saveFlash
+              ? 'bg-[#20c472] text-white'
+              : 'bg-[#4895EF] text-white hover:bg-[#4895EF]/90'
+          }`}
+        >
+          {saved && saveFlash ? '\u2713 Configuration Saved' : 'Save Configuration'}
+        </button>
+        {saved && saveFlash && (
+          <span className="text-xs text-[#a2abc1]">Last saved: just now</span>
+        )}
+      </div>
     </div>
   )
 }

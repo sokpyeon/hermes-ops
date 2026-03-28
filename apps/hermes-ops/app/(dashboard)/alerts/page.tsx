@@ -298,7 +298,7 @@ export default function AlertsPage() {
           <button
             key={alert.id}
             onClick={() => handleClick(alert)}
-            className={`flex w-full items-start gap-3 border-l-2 px-4 py-3 text-left transition-colors hover:bg-[#3f485a]/15 ${severityBorder(alert.severity)} ${
+            className={`flex w-full items-start gap-3 border-l-[3px] px-4 py-3 text-left transition-colors hover:bg-[#3f485a]/15 ${severityBorder(alert.severity)} ${
               alert.isRead ? 'bg-[#141a25]' : 'bg-[#1d2637]'
             }`}
           >

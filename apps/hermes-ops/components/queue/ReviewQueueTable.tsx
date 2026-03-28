@@ -126,7 +126,7 @@ export function ReviewQueueTable({ items, selectedId, onSelect }: ReviewQueueTab
 
                 {/* Title */}
                 <td className="px-4 py-3">
-                  <span className="font-medium text-[#dce5fd]">{item.clusterTitle ?? 'Untitled'}</span>
+                  <span className="font-medium text-[#dce5fd]">{item.clusterTitle ?? 'Unlinked Cluster'}</span>
                   {item.clusterCategory && (
                     <span className="ml-2 text-[10px] uppercase tracking-wider text-[#3f485a]">
                       {item.clusterCategory}
@@ -192,7 +192,7 @@ export function ReviewQueueTable({ items, selectedId, onSelect }: ReviewQueueTab
                       <button
                         onClick={() => assignToSelf(item.id)}
                         className="p-1 text-[#a2abc1] transition-colors hover:bg-[#3f485a] hover:text-[#a4c9ff]"
-                        title="Assign to self"
+                        title="Assign to desk"
                       >
                         <UserPlus className="h-3.5 w-3.5" />
                       </button>
@@ -206,7 +206,7 @@ export function ReviewQueueTable({ items, selectedId, onSelect }: ReviewQueueTab
                       <button
                         onClick={() => markReviewed(item.id)}
                         className="p-1 text-[#a2abc1] transition-colors hover:bg-[#3f485a] hover:text-[#20c472]"
-                        title="Mark reviewed"
+                        title="Mark Reviewed"
                       >
                         <CheckCircle className="h-3.5 w-3.5" />
                       </button>
