@@ -107,7 +107,7 @@ export function RadarFilters({ filters, params, onChange }: RadarFiltersProps) {
           <select
             value={currentSort}
             onChange={(e) => update('sort', e.target.value)}
-            className="rounded-lg border border-[#1e293b] bg-[#0a0f1a] px-3 py-1.5 text-xs text-white outline-none transition-colors focus:border-[#38bdf8]"
+            className="rounded-lg border border-[#1e293b] bg-[#0a0f1a] px-3 py-1.5 text-xs text-white outline-none transition-colors focus:border-[#2d7ff9]"
           >
             {sortOptions.map((o) => (
               <option key={o.value} value={o.value}>

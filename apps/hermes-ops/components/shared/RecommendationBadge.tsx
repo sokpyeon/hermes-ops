@@ -47,7 +47,7 @@ const recommendationConfig: Record<
   widen: {
     label: 'Widen',
     icon: Maximize2,
-    color: 'bg-sky-500/15 text-sky-400 border-sky-500/30',
+    color: 'bg-[#2d7ff9]/15 text-[#2d7ff9] border-[#2d7ff9]/30',
   },
   limit: {
     label: 'Limit',

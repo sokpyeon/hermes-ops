@@ -26,7 +26,7 @@ type NavItem = {
 const navItems: NavItem[] = [
   { label: 'Radar', href: '/radar', icon: Radar },
   { label: 'Queue', href: '/queue', icon: ListChecks },
-  { label: 'Thesis', href: null, icon: BookOpen, disabled: true },
+  { label: 'Thesis', href: '/thesis', icon: BookOpen },
   { label: 'Alerts', href: '/alerts', icon: Bell },
   { label: 'Exposure', href: '/exposure', icon: Network },
   { label: 'Signals', href: '/signals', icon: Radio },
@@ -46,7 +46,7 @@ export default function SideNav() {
     >
       {/* Logo */}
       <div className="flex items-center gap-2 px-4 h-14 border-b border-[#1e293b] shrink-0">
-        <div className="flex items-center justify-center w-8 h-8 rounded bg-[#38bdf8]/20 text-[#38bdf8] font-bold text-sm shrink-0">
+        <div className="flex items-center justify-center w-8 h-8 rounded bg-[#2d7ff9]/20 text-[#2d7ff9] font-bold text-sm shrink-0">
           H
         </div>
         {!collapsed && (
@@ -90,7 +90,7 @@ export default function SideNav() {
               className={cn(
                 'flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors',
                 isActive
-                  ? 'text-[#38bdf8] bg-[#38bdf8]/10'
+                  ? 'text-[#2d7ff9] bg-[#2d7ff9]/10'
                   : 'text-[#94a3b8] hover:text-[#e2e8f0] hover:bg-[#111827]'
               )}
               title={collapsed ? item.label : undefined}

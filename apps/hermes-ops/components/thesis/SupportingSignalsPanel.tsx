@@ -8,7 +8,7 @@ interface SupportingSignalsPanelProps {
 }
 
 const reliabilityColors: Record<string, string> = {
-  elite: 'bg-sky-400',
+  elite: 'bg-[#2d7ff9]',
   high: 'bg-emerald-400',
   medium: 'bg-yellow-400',
   low: 'bg-red-400',

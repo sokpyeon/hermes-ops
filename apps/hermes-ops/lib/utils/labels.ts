@@ -42,18 +42,19 @@ export function fragilityLabel(score: number): string {
 }
 
 export function scoreColor(score: number): string {
-  if (score >= 80) return '#ef4444'
+  if (score >= 90) return '#ff1a1a'
+  if (score >= 75) return '#e84040'
   if (score >= 60) return '#f97316'
-  if (score >= 40) return '#eab308'
-  return '#22c55e'
+  if (score >= 40) return '#e8a020'
+  return '#20c472'
 }
 
 export function inverseScoreColor(score: number): string {
   // For trust/confidence where higher is better
-  if (score >= 80) return '#22c55e'
-  if (score >= 60) return '#38bdf8'
-  if (score >= 40) return '#eab308'
-  return '#ef4444'
+  if (score >= 75) return '#20c472'
+  if (score >= 60) return '#2d7ff9'
+  if (score >= 40) return '#e8a020'
+  return '#e84040'
 }
 
 export function statusLabel(status: string): string {

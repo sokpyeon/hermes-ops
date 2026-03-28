@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { UserPlus, Eye, AlertTriangle } from 'lucide-react'
 import { ThesisCluster } from '@/lib/types/domain'
 import { StatusBadge } from '@/components/shared/StatusBadge'
@@ -21,6 +22,7 @@ function timeAgo(date: string): string {
 }
 
 export function MarketRadarTable({ items }: MarketRadarTableProps) {
+  const router = useRouter()
   return (
     <div className="overflow-hidden rounded-lg border border-[#1e293b] bg-[#111827]">
       <div className="overflow-x-auto">
@@ -69,7 +71,8 @@ export function MarketRadarTable({ items }: MarketRadarTableProps) {
             {items.map((item) => (
               <tr
                 key={item.id}
-                className="border-b border-[#1e293b] transition-colors hover:bg-[#1a2332]"
+                className="border-b border-[#1e293b] transition-colors hover:bg-[#1a2332] cursor-pointer"
+                onClick={() => router.push(`/thesis/${item.id}`)}
               >
                 <td className="px-3 py-2.5">
                   <StatusBadge status={item.status} />
@@ -77,7 +80,7 @@ export function MarketRadarTable({ items }: MarketRadarTableProps) {
                 <td className="px-3 py-2.5">
                   <Link
                     href={`/thesis/${item.id}`}
-                    className="text-sm font-medium text-[#e2e8f0] hover:text-[#38bdf8] transition-colors"
+                    className="text-sm font-medium text-[#e2e8f0] hover:text-[#2d7ff9] transition-colors"
                   >
                     {item.title}
                   </Link>
@@ -115,14 +118,14 @@ export function MarketRadarTable({ items }: MarketRadarTableProps) {
                   <div className="flex items-center gap-1">
                     <button
                       onClick={(e) => e.stopPropagation()}
-                      className="rounded p-1 text-[#64748b] transition-colors hover:bg-[#1e293b] hover:text-[#38bdf8]"
+                      className="rounded p-1 text-[#64748b] transition-colors hover:bg-[#1e293b] hover:text-[#2d7ff9]"
                       title="Assign"
                     >
                       <UserPlus className="h-3.5 w-3.5" />
                     </button>
                     <button
                       onClick={(e) => e.stopPropagation()}
-                      className="rounded p-1 text-[#64748b] transition-colors hover:bg-[#1e293b] hover:text-[#38bdf8]"
+                      className="rounded p-1 text-[#64748b] transition-colors hover:bg-[#1e293b] hover:text-[#2d7ff9]"
                       title="Monitor"
                     >
                       <Eye className="h-3.5 w-3.5" />

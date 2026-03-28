@@ -14,7 +14,7 @@ function getTrustLabel(score: number): string {
 }
 
 function getTrustColor(score: number): { bar: string; text: string } {
-  if (score >= 80) return { bar: 'bg-sky-500', text: 'text-sky-400' }
+  if (score >= 80) return { bar: 'bg-[#2d7ff9]', text: 'text-[#2d7ff9]' }
   if (score >= 60) return { bar: 'bg-emerald-500', text: 'text-emerald-400' }
   if (score >= 40) return { bar: 'bg-yellow-500', text: 'text-yellow-400' }
   return { bar: 'bg-red-500', text: 'text-red-400' }

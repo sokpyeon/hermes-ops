@@ -12,184 +12,54 @@ import type {
 } from '@/lib/types/domain'
 
 // ---------------------------------------------------------------------------
-// Helpers
+// Helpers — use a fixed base time to avoid hydration mismatches
 // ---------------------------------------------------------------------------
 
-/** Return an ISO-8601 timestamp `hoursAgo` hours before "now". */
-function ago(hoursAgo: number): string {
-  const d = new Date()
-  d.setHours(d.getHours() - hoursAgo)
-  return d.toISOString()
+const BASE_TIME = new Date('2026-03-27T12:00:00Z').getTime()
+
+function hoursAgo(h: number): string {
+  return new Date(BASE_TIME - h * 3600000).toISOString()
+}
+
+function minutesAgo(m: number): string {
+  return new Date(BASE_TIME - m * 60000).toISOString()
 }
 
 // ---------------------------------------------------------------------------
-// Sources
+// Sources (15)
 // ---------------------------------------------------------------------------
 
-export const mockSources: Source[] = [
-  {
-    id: 'source-espn-injury',
-    name: 'ESPN Injury Feed',
-    type: 'official',
-    leagueOrDomain: 'NBA',
-    url: 'https://espn.com/injuries',
-    reliabilityTier: 'elite',
-    sourceTrustScore: 96,
-    latencyClass: 'instant',
-  },
-  {
-    id: 'source-nba-wire',
-    name: 'NBA Official Wire',
-    type: 'official',
-    leagueOrDomain: 'NBA',
-    url: 'https://nba.com/transactions',
-    reliabilityTier: 'elite',
-    sourceTrustScore: 98,
-    latencyClass: 'fast',
-  },
-  {
-    id: 'source-nfl-wire',
-    name: 'NFL Transaction Wire',
-    type: 'official',
-    leagueOrDomain: 'NFL',
-    url: 'https://nfl.com/transactions',
-    reliabilityTier: 'elite',
-    sourceTrustScore: 97,
-    latencyClass: 'fast',
-  },
-  {
-    id: 'source-pinnacle',
-    name: 'Pinnacle Line Monitor',
-    type: 'market',
-    leagueOrDomain: 'Multi',
-    url: 'https://pinnacle.com',
-    reliabilityTier: 'high',
-    sourceTrustScore: 91,
-    latencyClass: 'instant',
-  },
-  {
-    id: 'source-consensus',
-    name: 'Consensus Market Tracker',
-    type: 'market',
-    leagueOrDomain: 'Multi',
-    reliabilityTier: 'high',
-    sourceTrustScore: 85,
-    latencyClass: 'fast',
-  },
-  {
-    id: 'source-betfair',
-    name: 'Betfair Exchange Feed',
-    type: 'market',
-    leagueOrDomain: 'Multi',
-    url: 'https://betfair.com',
-    reliabilityTier: 'high',
-    sourceTrustScore: 89,
-    latencyClass: 'instant',
-  },
-  {
-    id: 'source-action',
-    name: 'Action Network',
-    type: 'news',
-    leagueOrDomain: 'Multi',
-    url: 'https://actionnetwork.com',
-    reliabilityTier: 'medium',
-    sourceTrustScore: 74,
-    latencyClass: 'fast',
-  },
-  {
-    id: 'source-athletic',
-    name: 'The Athletic',
-    type: 'news',
-    leagueOrDomain: 'Multi',
-    url: 'https://theathletic.com',
-    reliabilityTier: 'high',
-    sourceTrustScore: 88,
-    latencyClass: 'delayed',
-  },
-  {
-    id: 'source-twitter',
-    name: 'Twitter/X Beat Reporters',
-    type: 'social',
-    leagueOrDomain: 'Multi',
-    url: 'https://x.com',
-    reliabilityTier: 'medium',
-    sourceTrustScore: 62,
-    latencyClass: 'instant',
-  },
-  {
-    id: 'source-reddit',
-    name: 'Reddit r/sportsbook',
-    type: 'social',
-    leagueOrDomain: 'Multi',
-    url: 'https://reddit.com/r/sportsbook',
-    reliabilityTier: 'low',
-    sourceTrustScore: 38,
-    latencyClass: 'delayed',
-  },
-  {
-    id: 'source-polymarket',
-    name: 'Polymarket Feed',
-    type: 'market',
-    leagueOrDomain: 'Politics',
-    url: 'https://polymarket.com',
-    reliabilityTier: 'high',
-    sourceTrustScore: 86,
-    latencyClass: 'instant',
-  },
-  {
-    id: 'source-predictit',
-    name: 'PredictIt Data',
-    type: 'market',
-    leagueOrDomain: 'Politics',
-    url: 'https://predictit.org',
-    reliabilityTier: 'medium',
-    sourceTrustScore: 72,
-    latencyClass: 'delayed',
-  },
-  {
-    id: 'source-internal',
-    name: 'Internal Model v4.2',
-    type: 'internal',
-    leagueOrDomain: 'Multi',
-    reliabilityTier: 'elite',
-    sourceTrustScore: 94,
-    latencyClass: 'instant',
-  },
-  {
-    id: 'source-sharp',
-    name: 'Sharp Money Tracker',
-    type: 'analytics',
-    leagueOrDomain: 'Multi',
-    reliabilityTier: 'high',
-    sourceTrustScore: 83,
-    latencyClass: 'fast',
-  },
-  {
-    id: 'source-vegas',
-    name: 'Vegas Insider',
-    type: 'analytics',
-    leagueOrDomain: 'Multi',
-    url: 'https://vegasinsider.com',
-    reliabilityTier: 'medium',
-    sourceTrustScore: 68,
-    latencyClass: 'delayed',
-  },
+const mockSources: Source[] = [
+  { id: 'src-1', name: 'ESPN Injury Feed', type: 'official', reliabilityTier: 'elite', sourceTrustScore: 95, latencyClass: 'instant' },
+  { id: 'src-2', name: 'NBA Official Wire', type: 'official', reliabilityTier: 'elite', sourceTrustScore: 98, latencyClass: 'fast' },
+  { id: 'src-3', name: 'NFL Transaction Wire', type: 'official', reliabilityTier: 'elite', sourceTrustScore: 97, latencyClass: 'fast' },
+  { id: 'src-4', name: 'Pinnacle Line Monitor', type: 'market', reliabilityTier: 'high', sourceTrustScore: 88, latencyClass: 'instant' },
+  { id: 'src-5', name: 'Consensus Market Tracker', type: 'market', reliabilityTier: 'high', sourceTrustScore: 82, latencyClass: 'fast' },
+  { id: 'src-6', name: 'Betfair Exchange Feed', type: 'market', reliabilityTier: 'high', sourceTrustScore: 85, latencyClass: 'instant' },
+  { id: 'src-7', name: 'Action Network', type: 'news', reliabilityTier: 'medium', sourceTrustScore: 72, latencyClass: 'fast' },
+  { id: 'src-8', name: 'The Athletic', type: 'news', reliabilityTier: 'high', sourceTrustScore: 84, latencyClass: 'delayed' },
+  { id: 'src-9', name: 'X Beat Reporters', type: 'social', reliabilityTier: 'medium', sourceTrustScore: 62, latencyClass: 'instant' },
+  { id: 'src-10', name: 'Reddit r/sportsbook', type: 'social', reliabilityTier: 'low', sourceTrustScore: 35, latencyClass: 'delayed' },
+  { id: 'src-11', name: 'Polymarket Feed', type: 'market', reliabilityTier: 'high', sourceTrustScore: 80, latencyClass: 'instant' },
+  { id: 'src-12', name: 'PredictIt Data', type: 'market', reliabilityTier: 'medium', sourceTrustScore: 68, latencyClass: 'delayed' },
+  { id: 'src-13', name: 'Internal Model v4.2', type: 'internal', reliabilityTier: 'elite', sourceTrustScore: 92, latencyClass: 'instant' },
+  { id: 'src-14', name: 'Sharp Money Tracker', type: 'analytics', reliabilityTier: 'high', sourceTrustScore: 86, latencyClass: 'fast' },
+  { id: 'src-15', name: 'Vegas Insider', type: 'analytics', reliabilityTier: 'medium', sourceTrustScore: 70, latencyClass: 'delayed' },
 ]
 
 // ---------------------------------------------------------------------------
-// Thesis Clusters
+// Thesis Clusters (16)
 // ---------------------------------------------------------------------------
 
-export const mockClusters: ThesisCluster[] = [
-  // ── NBA ──────────────────────────────────────────────────────────────────
+const mockClusters: ThesisCluster[] = [
+  // ── NBA (5) ──────────────────────────────────────────────────────────────
   {
     id: 'cluster-1',
     title: 'Injury Confirmation Without Full Market Reprice — Jaylen Brown Knee',
-    summary:
-      'ESPN confirmed Jaylen Brown will miss Game 4 with a right knee contusion. Pinnacle and Betfair totals have adjusted, but player-prop and alt-line markets remain stale. Exposure is concentrated in correlated props.',
+    summary: 'Confirmed knee injury for Jaylen Brown has triggered partial market adjustment on game spread and totals, but player prop markets and derivative same-game parlays remain largely unresponsive. High-trust official source confirmation with minimal contradiction.',
     category: 'NBA',
-    eventId: 'event-nba-bos-mia-g4',
-    entityIds: ['entity-jaylen-brown', 'entity-bos', 'entity-mia'],
+    eventId: 'event-1',
+    entityIds: ['entity-1-1', 'entity-1-2'],
     marketIds: ['market-1-1', 'market-1-2', 'market-1-3'],
     signalIds: ['signal-1-1', 'signal-1-2', 'signal-1-3', 'signal-1-4'],
     vulnerabilityScore: 82,
@@ -201,17 +71,16 @@ export const mockClusters: ThesisCluster[] = [
     exposureSensitivityScore: 76,
     status: 'review_now',
     recommendation: 'review_now',
-    createdAt: ago(6),
-    updatedAt: ago(0.5),
+    createdAt: hoursAgo(4),
+    updatedAt: minutesAgo(45),
   },
   {
     id: 'cluster-2',
     title: 'Correlated Prop Risk Expansion — Playoff Guard Minutes',
-    summary:
-      'Guard minutes in the DAL/OKC series are trending 8% above regular-season averages. Player prop lines for assists, rebounds, and points have not absorbed the minutes uplift, creating a correlated tail across 14 open markets.',
+    summary: 'Projected increase in guard minutes during playoff overtime-heavy series creates compounding exposure across points, assists, and three-point prop markets with insufficient correlation adjustment.',
     category: 'NBA',
-    eventId: 'event-nba-dal-okc-series',
-    entityIds: ['entity-luka', 'entity-shai', 'entity-dal', 'entity-okc'],
+    eventId: 'event-2',
+    entityIds: ['entity-2-1', 'entity-2-2'],
     marketIds: ['market-2-1', 'market-2-2', 'market-2-3'],
     signalIds: ['signal-2-1', 'signal-2-2', 'signal-2-3'],
     vulnerabilityScore: 71,
@@ -223,17 +92,16 @@ export const mockClusters: ThesisCluster[] = [
     exposureSensitivityScore: 83,
     status: 'monitor_closely',
     recommendation: 'limit',
-    createdAt: ago(10),
-    updatedAt: ago(1.2),
+    createdAt: hoursAgo(8),
+    updatedAt: hoursAgo(1),
   },
   {
     id: 'cluster-3',
     title: 'Late Official Confirmation vs Social Consensus — Lineup Change',
-    summary:
-      'Multiple beat reporters on X/Twitter have indicated Paolo Banchero will return to the starting lineup tonight, but the NBA official wire has not confirmed. Market is pricing in his return; if the wire delays or contradicts, lines revert.',
+    summary: 'Beat reporter social consensus has identified a probable starting lineup change 90 minutes before tip, but official confirmation remains pending. Market has partially adjusted based on social signals alone.',
     category: 'NBA',
-    eventId: 'event-nba-orl-cle',
-    entityIds: ['entity-banchero', 'entity-orl', 'entity-cle'],
+    eventId: 'event-3',
+    entityIds: ['entity-3-1', 'entity-3-2'],
     marketIds: ['market-3-1', 'market-3-2'],
     signalIds: ['signal-3-1', 'signal-3-2', 'signal-3-3', 'signal-3-4'],
     vulnerabilityScore: 64,
@@ -245,19 +113,18 @@ export const mockClusters: ThesisCluster[] = [
     exposureSensitivityScore: 42,
     status: 'monitor_closely',
     recommendation: 'monitor',
-    createdAt: ago(4),
-    updatedAt: ago(0.8),
+    createdAt: hoursAgo(3),
+    updatedAt: minutesAgo(30),
   },
   {
     id: 'cluster-4',
     title: 'Stale Total After Pace Shift — BOS/MIL Game 3',
-    summary:
-      'Milwaukee switched to a slower half-court offense in Games 1-2. Game total still reflects pre-series pace projections. Internal model projects 6.5 points lower than the current posted line.',
+    summary: 'Coaching staff comments and practice footage indicate a significant pace adjustment for Game 3. Current total of 218.5 does not reflect the anticipated shift toward half-court offensive sets.',
     category: 'NBA',
-    eventId: 'event-nba-bos-mil-g3',
-    entityIds: ['entity-bos', 'entity-mil'],
+    eventId: 'event-4',
+    entityIds: ['entity-4-1', 'entity-4-2'],
     marketIds: ['market-4-1', 'market-4-2', 'market-4-3'],
-    signalIds: ['signal-4-1', 'signal-4-2', 'signal-4-3', 'signal-4-4'],
+    signalIds: ['signal-4-1', 'signal-4-2', 'signal-4-3'],
     vulnerabilityScore: 77,
     urgencyScore: 72,
     confidenceScore: 74,
@@ -267,17 +134,16 @@ export const mockClusters: ThesisCluster[] = [
     exposureSensitivityScore: 68,
     status: 'review_now',
     recommendation: 'reprice',
-    createdAt: ago(8),
-    updatedAt: ago(1),
+    createdAt: hoursAgo(6),
+    updatedAt: hoursAgo(1.5),
   },
   {
     id: 'cluster-5',
     title: 'Model Divergence on Series Price — DAL/OKC',
-    summary:
-      'Internal model v4.2 prices DAL series win probability at 58%, while consensus market sits at 44%. High contradiction between model and market; unclear which side is stale.',
+    summary: 'Internal model assigns 58% series win probability to Dallas, while market consensus sits near 44%. Significant divergence driven by different injury return assumptions.',
     category: 'NBA',
-    eventId: 'event-nba-dal-okc-series',
-    entityIds: ['entity-dal', 'entity-okc'],
+    eventId: 'event-5',
+    entityIds: ['entity-5-1', 'entity-5-2'],
     marketIds: ['market-5-1', 'market-5-2'],
     signalIds: ['signal-5-1', 'signal-5-2', 'signal-5-3'],
     vulnerabilityScore: 55,
@@ -289,21 +155,20 @@ export const mockClusters: ThesisCluster[] = [
     exposureSensitivityScore: 35,
     status: 'hold',
     recommendation: 'monitor',
-    createdAt: ago(14),
-    updatedAt: ago(3),
+    createdAt: hoursAgo(12),
+    updatedAt: hoursAgo(3),
   },
 
-  // ── NFL ──────────────────────────────────────────────────────────────────
+  // ── NFL (4) ──────────────────────────────────────────────────────────────
   {
     id: 'cluster-6',
     title: 'Quarterback Availability Ambiguity — Week 14 SNF',
-    summary:
-      'Starting QB listed as questionable for SNF. Wednesday practice was limited, Thursday was DNP, Friday upgrade to limited. Conflicting reports from beat reporters and team sources. Spread and totals exposure is very high.',
+    summary: 'Starting QB listed as questionable with conflicting practice participation reports. Backup QB pricing not yet reflected in prop markets. Line movement expected to accelerate once status is confirmed.',
     category: 'NFL',
-    eventId: 'event-nfl-snf-week14',
-    entityIds: ['entity-mahomes', 'entity-kc', 'entity-buf'],
-    marketIds: ['market-6-1', 'market-6-2', 'market-6-3', 'market-6-4'],
-    signalIds: ['signal-6-1', 'signal-6-2', 'signal-6-3', 'signal-6-4', 'signal-6-5'],
+    eventId: 'event-6',
+    entityIds: ['entity-6-1', 'entity-6-2'],
+    marketIds: ['market-6-1', 'market-6-2', 'market-6-3'],
+    signalIds: ['signal-6-1', 'signal-6-2', 'signal-6-3', 'signal-6-4'],
     vulnerabilityScore: 86,
     urgencyScore: 88,
     confidenceScore: 58,
@@ -313,17 +178,16 @@ export const mockClusters: ThesisCluster[] = [
     exposureSensitivityScore: 91,
     status: 'review_now',
     recommendation: 'review_now',
-    createdAt: ago(18),
-    updatedAt: ago(0.3),
+    createdAt: hoursAgo(5),
+    updatedAt: minutesAgo(20),
   },
   {
     id: 'cluster-7',
     title: 'Weather Model Impact Not Priced — DEN/BUF Totals',
-    summary:
-      'NOAA severe-weather model projects 25mph sustained winds with gusts to 40mph at kickoff. Current totals have not moved from indoor-equivalent levels. Historical under-rate in similar conditions is 78%.',
+    summary: 'Updated NOAA weather models project sustained 25+ mph winds with snow at kickoff. Historical data shows 15-20% reduction in scoring under similar conditions. Current total has not adjusted.',
     category: 'NFL',
-    eventId: 'event-nfl-den-buf',
-    entityIds: ['entity-den', 'entity-buf'],
+    eventId: 'event-7',
+    entityIds: ['entity-7-1', 'entity-7-2'],
     marketIds: ['market-7-1', 'market-7-2'],
     signalIds: ['signal-7-1', 'signal-7-2', 'signal-7-3'],
     vulnerabilityScore: 68,
@@ -335,19 +199,18 @@ export const mockClusters: ThesisCluster[] = [
     exposureSensitivityScore: 54,
     status: 'monitor_closely',
     recommendation: 'reprice',
-    createdAt: ago(12),
-    updatedAt: ago(2),
+    createdAt: hoursAgo(7),
+    updatedAt: hoursAgo(2),
   },
   {
     id: 'cluster-8',
     title: 'Sharp Money vs Public Consensus Divergence — TNF',
-    summary:
-      'Sharp trackers show 72% of money on ATL +3.5, while 68% of tickets are on NO -3.5. Classic sharp-vs-public split with no line movement toward the sharp side yet.',
+    summary: 'Sharp action has moved the line 1.5 points against heavy public money. Typical sharp-public divergence pattern but no clear catalyst identified yet.',
     category: 'NFL',
-    eventId: 'event-nfl-tnf-atl-no',
-    entityIds: ['entity-atl', 'entity-no'],
-    marketIds: ['market-8-1', 'market-8-2'],
-    signalIds: ['signal-8-1', 'signal-8-2', 'signal-8-3', 'signal-8-4'],
+    eventId: 'event-8',
+    entityIds: ['entity-8-1', 'entity-8-2'],
+    marketIds: ['market-8-1', 'market-8-2', 'market-8-3'],
+    signalIds: ['signal-8-1', 'signal-8-2', 'signal-8-3'],
     vulnerabilityScore: 62,
     urgencyScore: 48,
     confidenceScore: 66,
@@ -357,17 +220,16 @@ export const mockClusters: ThesisCluster[] = [
     exposureSensitivityScore: 45,
     status: 'low_priority',
     recommendation: 'monitor',
-    createdAt: ago(20),
-    updatedAt: ago(4),
+    createdAt: hoursAgo(10),
+    updatedAt: hoursAgo(4),
   },
   {
     id: 'cluster-9',
-    title: 'Coaching Change Ripple — Offensive Line Props',
-    summary:
-      'New OC hire in CHI is expected to shift from zone to gap-blocking scheme. Rushing props and OL-adjacent markets have not adjusted. Impact is moderate but diffuse across skill positions.',
+    title: 'Coaching Change Ripple — Offensive Coordinator Impact',
+    summary: 'Mid-season offensive coordinator change affecting scheme and personnel usage. Impact on skill position props and team totals remains uncertain with limited data from new play-caller.',
     category: 'NFL',
-    eventId: 'event-nfl-chi-week15',
-    entityIds: ['entity-chi'],
+    eventId: 'event-9',
+    entityIds: ['entity-9-1', 'entity-9-2'],
     marketIds: ['market-9-1', 'market-9-2'],
     signalIds: ['signal-9-1', 'signal-9-2', 'signal-9-3'],
     vulnerabilityScore: 59,
@@ -379,19 +241,18 @@ export const mockClusters: ThesisCluster[] = [
     exposureSensitivityScore: 38,
     status: 'low_priority',
     recommendation: 'no_action',
-    createdAt: ago(22),
-    updatedAt: ago(6),
+    createdAt: hoursAgo(18),
+    updatedAt: hoursAgo(6),
   },
 
-  // ── Politics ─────────────────────────────────────────────────────────────
+  // ── Politics (4) ─────────────────────────────────────────────────────────
   {
     id: 'cluster-10',
     title: 'Narrative Lag vs Signal Shift — Fed Rate Cut June',
-    summary:
-      'New CPI and jobs data released in the last 12 hours both point away from a June cut. Polymarket still prices June cut at 62%, but Betfair has dropped to 48%. Narrative lag is widening as news outlets repeat the old consensus.',
-    category: 'Politics',
-    eventId: 'event-pol-fed-june',
-    entityIds: ['entity-fed', 'entity-usd'],
+    summary: 'Fresh employment data contradicts the dominant June rate cut narrative. Market pricing remains anchored to prior expectation despite material shift in underlying economic indicators.',
+    category: 'Macro',
+    eventId: 'event-10',
+    entityIds: ['entity-10-1', 'entity-10-2'],
     marketIds: ['market-10-1', 'market-10-2', 'market-10-3'],
     signalIds: ['signal-10-1', 'signal-10-2', 'signal-10-3', 'signal-10-4'],
     vulnerabilityScore: 88,
@@ -403,19 +264,18 @@ export const mockClusters: ThesisCluster[] = [
     exposureSensitivityScore: 85,
     status: 'review_now',
     recommendation: 'escalate',
-    createdAt: ago(11),
-    updatedAt: ago(0.4),
+    createdAt: hoursAgo(3),
+    updatedAt: minutesAgo(15),
   },
   {
     id: 'cluster-11',
     title: 'Conviction Collapse — UK Election Polling Divergence',
-    summary:
-      'Three major UK polls released in the last 48 hours show a 12-point spread in projected Labour lead. YouGov, Ipsos, and Savanta are fundamentally disagreeing on methodology. Markets are frozen around stale consensus.',
+    summary: 'Three major polls released within 24 hours show directionally opposing shifts. No single narrative holds sufficient trust. Market makers should wait for convergence before significant position changes.',
     category: 'Politics',
-    eventId: 'event-pol-uk-election',
-    entityIds: ['entity-labour', 'entity-tory'],
+    eventId: 'event-11',
+    entityIds: ['entity-11-1', 'entity-11-2'],
     marketIds: ['market-11-1', 'market-11-2'],
-    signalIds: ['signal-11-1', 'signal-11-2', 'signal-11-3'],
+    signalIds: ['signal-11-1', 'signal-11-2', 'signal-11-3', 'signal-11-4', 'signal-11-5'],
     vulnerabilityScore: 74,
     urgencyScore: 62,
     confidenceScore: 45,
@@ -424,18 +284,17 @@ export const mockClusters: ThesisCluster[] = [
     fragilityScore: 82,
     exposureSensitivityScore: 65,
     status: 'hold',
-    recommendation: 'monitor',
-    createdAt: ago(16),
-    updatedAt: ago(5),
+    recommendation: 'no_action',
+    createdAt: hoursAgo(14),
+    updatedAt: hoursAgo(2),
   },
   {
     id: 'cluster-12',
     title: 'Resolution Ambiguity Risk — Executive Order Timing',
-    summary:
-      'A Polymarket contract on "Executive Order signed by March 31" has ambiguous resolution criteria. Legal interpretations differ on whether a signing ceremony vs. Federal Register publication counts. Spread is wide.',
+    summary: 'Market resolution criteria depend on executive order signing timing, but legal analysis suggests potential for delayed implementation that falls outside the settlement window.',
     category: 'Politics',
-    eventId: 'event-pol-eo-timing',
-    entityIds: ['entity-potus'],
+    eventId: 'event-12',
+    entityIds: ['entity-12-1', 'entity-12-2'],
     marketIds: ['market-12-1', 'market-12-2', 'market-12-3'],
     signalIds: ['signal-12-1', 'signal-12-2', 'signal-12-3'],
     vulnerabilityScore: 66,
@@ -447,17 +306,16 @@ export const mockClusters: ThesisCluster[] = [
     exposureSensitivityScore: 52,
     status: 'monitor_closely',
     recommendation: 'widen',
-    createdAt: ago(9),
-    updatedAt: ago(2.5),
+    createdAt: hoursAgo(9),
+    updatedAt: hoursAgo(1),
   },
   {
     id: 'cluster-13',
     title: 'Social Sentiment Overweight — Primary Nomination Market',
-    summary:
-      'X/Twitter sentiment on a dark-horse primary candidate has surged 400% in 48 hours. Prediction markets have ticked up 3 cents, but fundamentals (endorsements, polling, fundraising) show no change. Risk of sentiment-driven mispricing.',
+    summary: 'Social media sentiment surge for an underdog candidate is driving volume but lacks institutional polling support or elite endorsement signals.',
     category: 'Politics',
-    eventId: 'event-pol-primary',
-    entityIds: ['entity-candidate-x'],
+    eventId: 'event-13',
+    entityIds: ['entity-13-1', 'entity-13-2'],
     marketIds: ['market-13-1', 'market-13-2'],
     signalIds: ['signal-13-1', 'signal-13-2', 'signal-13-3'],
     vulnerabilityScore: 52,
@@ -468,20 +326,19 @@ export const mockClusters: ThesisCluster[] = [
     fragilityScore: 70,
     exposureSensitivityScore: 28,
     status: 'hold',
-    recommendation: 'monitor',
-    createdAt: ago(20),
-    updatedAt: ago(8),
+    recommendation: 'no_action',
+    createdAt: hoursAgo(20),
+    updatedAt: hoursAgo(5),
   },
 
-  // ── Macro ────────────────────────────────────────────────────────────────
+  // ── Macro (3) ────────────────────────────────────────────────────────────
   {
     id: 'cluster-14',
     title: 'Cross-Market Contagion — Oil Shock Derivative Exposure',
-    summary:
-      'Brent crude spiked 8% on OPEC+ surprise cut. Derivative event markets (airline earnings, inflation bets, gas-price contracts) have partial repricing. Correlated exposure across 6 market types totals $2.4M notional.',
+    summary: 'Sudden oil price spike creates cascading exposure across energy-correlated event markets, transportation sector props, and inflation-linked political outcome markets.',
     category: 'Macro',
-    eventId: 'event-macro-oil-shock',
-    entityIds: ['entity-opec', 'entity-brent'],
+    eventId: 'event-14',
+    entityIds: ['entity-14-1', 'entity-14-2'],
     marketIds: ['market-14-1', 'market-14-2', 'market-14-3'],
     signalIds: ['signal-14-1', 'signal-14-2', 'signal-14-3', 'signal-14-4'],
     vulnerabilityScore: 79,
@@ -493,17 +350,16 @@ export const mockClusters: ThesisCluster[] = [
     exposureSensitivityScore: 88,
     status: 'review_now',
     recommendation: 'limit',
-    createdAt: ago(7),
-    updatedAt: ago(0.6),
+    createdAt: hoursAgo(2),
+    updatedAt: minutesAgo(10),
   },
   {
     id: 'cluster-15',
     title: 'Stale Crypto Correlation — BTC/ETF Event Market',
-    summary:
-      'BTC dropped 6% in the last 18 hours on exchange outflow data. Correlated event markets (ETF approval date, SEC action timing) have not repriced. Low liquidity in event markets amplifies the lag.',
+    summary: 'Bitcoin spot ETF approval market pricing has diverged from underlying BTC price action and regulatory signal flow. Historical correlation breaking down.',
     category: 'Macro',
-    eventId: 'event-macro-btc-etf',
-    entityIds: ['entity-btc', 'entity-sec'],
+    eventId: 'event-15',
+    entityIds: ['entity-15-1', 'entity-15-2'],
     marketIds: ['market-15-1', 'market-15-2'],
     signalIds: ['signal-15-1', 'signal-15-2', 'signal-15-3'],
     vulnerabilityScore: 61,
@@ -515,17 +371,16 @@ export const mockClusters: ThesisCluster[] = [
     exposureSensitivityScore: 42,
     status: 'monitor_closely',
     recommendation: 'monitor',
-    createdAt: ago(15),
-    updatedAt: ago(3),
+    createdAt: hoursAgo(16),
+    updatedAt: hoursAgo(3),
   },
   {
     id: 'cluster-16',
     title: 'Earnings Season Volatility Underpriced — Tech Sector',
-    summary:
-      'Historical analysis shows Q1 tech earnings vol has been underpriced in 7 of the last 10 years. Current implied vol across tech-sector event markets is 15% below the 5-year average. Low urgency but persistent edge.',
+    summary: 'Options-implied volatility for tech earnings season sits below historical average despite elevated geopolitical uncertainty and regulatory headwinds.',
     category: 'Macro',
-    eventId: 'event-macro-tech-earnings',
-    entityIds: ['entity-tech-sector'],
+    eventId: 'event-16',
+    entityIds: ['entity-16-1', 'entity-16-2'],
     marketIds: ['market-16-1', 'market-16-2'],
     signalIds: ['signal-16-1', 'signal-16-2', 'signal-16-3'],
     vulnerabilityScore: 56,
@@ -537,840 +392,797 @@ export const mockClusters: ThesisCluster[] = [
     exposureSensitivityScore: 35,
     status: 'low_priority',
     recommendation: 'no_action',
-    createdAt: ago(23),
-    updatedAt: ago(10),
+    createdAt: hoursAgo(22),
+    updatedAt: hoursAgo(8),
   },
 ]
 
 // ---------------------------------------------------------------------------
-// Markets
+// Markets (~40)
 // ---------------------------------------------------------------------------
 
-export const mockMarkets: Market[] = [
-  // Cluster 1 — Jaylen Brown injury
-  { id: 'market-1-1', sportsbook: 'Pinnacle', eventId: 'event-nba-bos-mia-g4', marketType: 'spread', line: -5.5, price: -110, status: 'open', limitState: 'normal', updatedAt: ago(0.5) },
-  { id: 'market-1-2', sportsbook: 'DraftKings', eventId: 'event-nba-bos-mia-g4', marketType: 'player_prop', line: 'Derrick White O 22.5 pts', price: -105, status: 'watch', limitState: 'reduced', updatedAt: ago(2) },
-  { id: 'market-1-3', sportsbook: 'FanDuel', eventId: 'event-nba-bos-mia-g4', marketType: 'total', line: 209.5, price: -110, status: 'open', limitState: 'normal', updatedAt: ago(1) },
+const mockMarkets: Market[] = [
+  // cluster-1: Jaylen Brown Injury
+  { id: 'market-1-1', sportsbook: 'FanDuel', eventId: 'event-1', marketType: 'Game Spread', line: -4.5, price: -110, status: 'open', updatedAt: minutesAgo(45) },
+  { id: 'market-1-2', sportsbook: 'DraftKings', eventId: 'event-1', marketType: 'Player Props - Points', line: 22.5, price: -115, status: 'watch', limitState: 'reduced', updatedAt: hoursAgo(2) },
+  { id: 'market-1-3', sportsbook: 'BetMGM', eventId: 'event-1', marketType: 'Same-Game Parlay Derivative', line: 'SGP', price: '+320', status: 'open', updatedAt: hoursAgo(3) },
 
-  // Cluster 2 — Guard minutes
-  { id: 'market-2-1', sportsbook: 'Pinnacle', eventId: 'event-nba-dal-okc-series', marketType: 'player_prop', line: 'Luka Doncic O 32.5 pts', price: -115, status: 'open', limitState: 'normal', updatedAt: ago(1.5) },
-  { id: 'market-2-2', sportsbook: 'BetMGM', eventId: 'event-nba-dal-okc-series', marketType: 'player_prop', line: 'SGA O 28.5 pts', price: -108, status: 'watch', limitState: 'reduced', updatedAt: ago(2) },
-  { id: 'market-2-3', sportsbook: 'DraftKings', eventId: 'event-nba-dal-okc-series', marketType: 'player_prop', line: 'Luka O 9.5 ast', price: +105, status: 'open', limitState: 'normal', updatedAt: ago(3) },
+  // cluster-2: Playoff Guard Minutes
+  { id: 'market-2-1', sportsbook: 'FanDuel', eventId: 'event-2', marketType: 'Player Props - Points', line: 28.5, price: -108, status: 'open', updatedAt: hoursAgo(1) },
+  { id: 'market-2-2', sportsbook: 'DraftKings', eventId: 'event-2', marketType: 'Player Props - Assists', line: 8.5, price: -120, status: 'watch', limitState: 'reduced', updatedAt: hoursAgo(2) },
+  { id: 'market-2-3', sportsbook: 'Caesars', eventId: 'event-2', marketType: 'Player Props - Threes', line: 3.5, price: +130, status: 'open', updatedAt: hoursAgo(3) },
 
-  // Cluster 3 — Lineup change
-  { id: 'market-3-1', sportsbook: 'FanDuel', eventId: 'event-nba-orl-cle', marketType: 'spread', line: 3.5, price: -110, status: 'open', limitState: 'normal', updatedAt: ago(1) },
-  { id: 'market-3-2', sportsbook: 'Pinnacle', eventId: 'event-nba-orl-cle', marketType: 'moneyline', line: 'ORL', price: +145, status: 'open', limitState: 'normal', updatedAt: ago(1.2) },
+  // cluster-3: Lineup Change
+  { id: 'market-3-1', sportsbook: 'FanDuel', eventId: 'event-3', marketType: 'Game Spread', line: -2.5, price: -105, status: 'open', updatedAt: minutesAgo(30) },
+  { id: 'market-3-2', sportsbook: 'DraftKings', eventId: 'event-3', marketType: 'Game Total', line: 224.5, price: -110, status: 'open', updatedAt: minutesAgo(45) },
 
-  // Cluster 4 — Pace shift
-  { id: 'market-4-1', sportsbook: 'Pinnacle', eventId: 'event-nba-bos-mil-g3', marketType: 'total', line: 222.5, price: -110, status: 'open', limitState: 'normal', updatedAt: ago(1) },
-  { id: 'market-4-2', sportsbook: 'Caesars', eventId: 'event-nba-bos-mil-g3', marketType: 'total', line: 223, price: -110, status: 'open', limitState: 'normal', updatedAt: ago(2) },
-  { id: 'market-4-3', sportsbook: 'BetMGM', eventId: 'event-nba-bos-mil-g3', marketType: 'alt_total', line: 'U 216.5', price: +120, status: 'watch', limitState: 'reduced', updatedAt: ago(3) },
+  // cluster-4: BOS/MIL Pace Shift
+  { id: 'market-4-1', sportsbook: 'Pinnacle', eventId: 'event-4', marketType: 'Game Total', line: 218.5, price: -105, status: 'watch', updatedAt: hoursAgo(2) },
+  { id: 'market-4-2', sportsbook: 'FanDuel', eventId: 'event-4', marketType: 'First Half Total', line: 110.5, price: -110, status: 'open', updatedAt: hoursAgo(3) },
+  { id: 'market-4-3', sportsbook: 'DraftKings', eventId: 'event-4', marketType: 'Team Total — BOS', line: 112.5, price: -112, status: 'open', updatedAt: hoursAgo(4) },
 
-  // Cluster 5 — Series price
-  { id: 'market-5-1', sportsbook: 'Pinnacle', eventId: 'event-nba-dal-okc-series', marketType: 'series', line: 'DAL wins series', price: +135, status: 'open', limitState: 'normal', updatedAt: ago(4) },
-  { id: 'market-5-2', sportsbook: 'Betfair', eventId: 'event-nba-dal-okc-series', marketType: 'series', line: 'DAL wins series', price: +128, status: 'open', limitState: 'normal', updatedAt: ago(5) },
+  // cluster-5: DAL/OKC Series
+  { id: 'market-5-1', sportsbook: 'FanDuel', eventId: 'event-5', marketType: 'Series Price — DAL', line: '+135', price: '+135', status: 'open', updatedAt: hoursAgo(5) },
+  { id: 'market-5-2', sportsbook: 'DraftKings', eventId: 'event-5', marketType: 'Series Price — OKC', line: '-155', price: '-155', status: 'open', updatedAt: hoursAgo(5) },
 
-  // Cluster 6 — QB availability
-  { id: 'market-6-1', sportsbook: 'Pinnacle', eventId: 'event-nfl-snf-week14', marketType: 'spread', line: -3, price: -110, status: 'watch', limitState: 'reduced', updatedAt: ago(0.5) },
-  { id: 'market-6-2', sportsbook: 'DraftKings', eventId: 'event-nfl-snf-week14', marketType: 'total', line: 48.5, price: -110, status: 'watch', limitState: 'reduced', updatedAt: ago(0.5) },
-  { id: 'market-6-3', sportsbook: 'FanDuel', eventId: 'event-nfl-snf-week14', marketType: 'moneyline', line: 'KC', price: -155, status: 'open', limitState: 'normal', updatedAt: ago(1) },
-  { id: 'market-6-4', sportsbook: 'BetMGM', eventId: 'event-nfl-snf-week14', marketType: 'player_prop', line: 'Mahomes O 275.5 yds', price: -112, status: 'suspended', limitState: 'high-risk', updatedAt: ago(0.3) },
+  // cluster-6: QB Availability SNF
+  { id: 'market-6-1', sportsbook: 'FanDuel', eventId: 'event-6', marketType: 'Game Spread', line: -3.0, price: -110, status: 'watch', limitState: 'reduced', updatedAt: minutesAgo(20) },
+  { id: 'market-6-2', sportsbook: 'DraftKings', eventId: 'event-6', marketType: 'Player Props - Pass Yards', line: 265.5, price: -110, status: 'suspended', limitState: 'high-risk', updatedAt: minutesAgo(10) },
+  { id: 'market-6-3', sportsbook: 'BetMGM', eventId: 'event-6', marketType: 'Game Moneyline', line: '-150', price: '-150', status: 'watch', updatedAt: minutesAgo(30) },
 
-  // Cluster 7 — Weather
-  { id: 'market-7-1', sportsbook: 'Pinnacle', eventId: 'event-nfl-den-buf', marketType: 'total', line: 45.5, price: -110, status: 'open', limitState: 'normal', updatedAt: ago(2) },
-  { id: 'market-7-2', sportsbook: 'Caesars', eventId: 'event-nfl-den-buf', marketType: 'total', line: 46, price: -110, status: 'open', limitState: 'normal', updatedAt: ago(3) },
+  // cluster-7: Weather DEN/BUF
+  { id: 'market-7-1', sportsbook: 'Pinnacle', eventId: 'event-7', marketType: 'Game Total', line: 44.5, price: -110, status: 'open', updatedAt: hoursAgo(4) },
+  { id: 'market-7-2', sportsbook: 'FanDuel', eventId: 'event-7', marketType: 'First Half Total', line: 22.5, price: -108, status: 'open', updatedAt: hoursAgo(5) },
 
-  // Cluster 8 — Sharp vs public
-  { id: 'market-8-1', sportsbook: 'Pinnacle', eventId: 'event-nfl-tnf-atl-no', marketType: 'spread', line: 3.5, price: -110, status: 'open', limitState: 'normal', updatedAt: ago(4) },
-  { id: 'market-8-2', sportsbook: 'DraftKings', eventId: 'event-nfl-tnf-atl-no', marketType: 'moneyline', line: 'ATL', price: +148, status: 'open', limitState: 'normal', updatedAt: ago(5) },
+  // cluster-8: Sharp vs Public TNF
+  { id: 'market-8-1', sportsbook: 'Pinnacle', eventId: 'event-8', marketType: 'Game Spread', line: -1.5, price: -102, status: 'open', updatedAt: hoursAgo(3) },
+  { id: 'market-8-2', sportsbook: 'FanDuel', eventId: 'event-8', marketType: 'Game Spread', line: -3.0, price: -110, status: 'open', updatedAt: hoursAgo(6) },
+  { id: 'market-8-3', sportsbook: 'DraftKings', eventId: 'event-8', marketType: 'Game Total', line: 46.5, price: -110, status: 'open', updatedAt: hoursAgo(5) },
 
-  // Cluster 9 — Coaching change
-  { id: 'market-9-1', sportsbook: 'FanDuel', eventId: 'event-nfl-chi-week15', marketType: 'player_prop', line: 'CHI RB O 72.5 rush yds', price: -110, status: 'open', limitState: 'normal', updatedAt: ago(6) },
-  { id: 'market-9-2', sportsbook: 'BetMGM', eventId: 'event-nfl-chi-week15', marketType: 'team_total', line: 'CHI O 19.5', price: -105, status: 'open', limitState: 'normal', updatedAt: ago(7) },
+  // cluster-9: OC Change
+  { id: 'market-9-1', sportsbook: 'FanDuel', eventId: 'event-9', marketType: 'Team Total', line: 22.5, price: -110, status: 'open', updatedAt: hoursAgo(8) },
+  { id: 'market-9-2', sportsbook: 'DraftKings', eventId: 'event-9', marketType: 'Player Props - Rush Yards', line: 72.5, price: -115, status: 'open', updatedAt: hoursAgo(10) },
 
-  // Cluster 10 — Fed rate cut
-  { id: 'market-10-1', sportsbook: 'Polymarket', eventId: 'event-pol-fed-june', marketType: 'binary', line: 'June rate cut YES', price: 0.62, status: 'open', limitState: 'normal', updatedAt: ago(0.5) },
-  { id: 'market-10-2', sportsbook: 'Betfair', eventId: 'event-pol-fed-june', marketType: 'binary', line: 'June rate cut YES', price: 0.48, status: 'open', limitState: 'normal', updatedAt: ago(0.4) },
-  { id: 'market-10-3', sportsbook: 'PredictIt', eventId: 'event-pol-fed-june', marketType: 'binary', line: 'June rate cut YES', price: 0.58, status: 'open', limitState: 'normal', updatedAt: ago(2) },
+  // cluster-10: Fed Rate Cut
+  { id: 'market-10-1', sportsbook: 'Polymarket', eventId: 'event-10', marketType: 'Fed Rate Cut June — Yes', line: 62, price: 62, status: 'open', updatedAt: minutesAgo(15) },
+  { id: 'market-10-2', sportsbook: 'PredictIt', eventId: 'event-10', marketType: 'Fed Rate Cut June — Yes', line: 65, price: 65, status: 'open', updatedAt: minutesAgo(40) },
+  { id: 'market-10-3', sportsbook: 'Kalshi', eventId: 'event-10', marketType: 'Fed Rate Cut June — No', line: 38, price: 38, status: 'open', updatedAt: minutesAgo(20) },
 
-  // Cluster 11 — UK election
-  { id: 'market-11-1', sportsbook: 'Betfair', eventId: 'event-pol-uk-election', marketType: 'binary', line: 'Labour majority', price: 0.72, status: 'open', limitState: 'normal', updatedAt: ago(5) },
-  { id: 'market-11-2', sportsbook: 'Polymarket', eventId: 'event-pol-uk-election', marketType: 'binary', line: 'Labour majority', price: 0.74, status: 'open', limitState: 'normal', updatedAt: ago(6) },
+  // cluster-11: UK Election
+  { id: 'market-11-1', sportsbook: 'Betfair', eventId: 'event-11', marketType: 'Next PM — Party A', line: 1.45, price: 1.45, status: 'open', updatedAt: hoursAgo(2) },
+  { id: 'market-11-2', sportsbook: 'Polymarket', eventId: 'event-11', marketType: 'UK Election Majority', line: 58, price: 58, status: 'open', updatedAt: hoursAgo(3) },
 
-  // Cluster 12 — EO timing
-  { id: 'market-12-1', sportsbook: 'Polymarket', eventId: 'event-pol-eo-timing', marketType: 'binary', line: 'EO signed by Mar 31 YES', price: 0.55, status: 'open', limitState: 'normal', updatedAt: ago(2) },
-  { id: 'market-12-2', sportsbook: 'PredictIt', eventId: 'event-pol-eo-timing', marketType: 'binary', line: 'EO signed by Mar 31 YES', price: 0.48, status: 'open', limitState: 'normal', updatedAt: ago(3) },
-  { id: 'market-12-3', sportsbook: 'Betfair', eventId: 'event-pol-eo-timing', marketType: 'binary', line: 'EO signed by Mar 31 YES', price: 0.52, status: 'open', limitState: 'normal', updatedAt: ago(4) },
+  // cluster-12: Executive Order
+  { id: 'market-12-1', sportsbook: 'Polymarket', eventId: 'event-12', marketType: 'EO Signed by March 31', line: 72, price: 72, status: 'watch', updatedAt: hoursAgo(1) },
+  { id: 'market-12-2', sportsbook: 'Kalshi', eventId: 'event-12', marketType: 'EO Signed by March 31', line: 68, price: 68, status: 'open', updatedAt: hoursAgo(2) },
+  { id: 'market-12-3', sportsbook: 'PredictIt', eventId: 'event-12', marketType: 'EO Implementation Q1', line: 55, price: 55, status: 'open', updatedAt: hoursAgo(4) },
 
-  // Cluster 13 — Primary sentiment
-  { id: 'market-13-1', sportsbook: 'Polymarket', eventId: 'event-pol-primary', marketType: 'binary', line: 'Candidate X nomination YES', price: 0.08, status: 'open', limitState: 'normal', updatedAt: ago(8) },
-  { id: 'market-13-2', sportsbook: 'PredictIt', eventId: 'event-pol-primary', marketType: 'binary', line: 'Candidate X nomination YES', price: 0.06, status: 'open', limitState: 'normal', updatedAt: ago(10) },
+  // cluster-13: Primary Nomination
+  { id: 'market-13-1', sportsbook: 'Polymarket', eventId: 'event-13', marketType: 'Nomination — Underdog', line: 8, price: 8, status: 'open', updatedAt: hoursAgo(4) },
+  { id: 'market-13-2', sportsbook: 'PredictIt', eventId: 'event-13', marketType: 'Nomination — Underdog', line: 12, price: 12, status: 'open', updatedAt: hoursAgo(6) },
 
-  // Cluster 14 — Oil shock
-  { id: 'market-14-1', sportsbook: 'Polymarket', eventId: 'event-macro-oil-shock', marketType: 'binary', line: 'Brent > $95 by April YES', price: 0.42, status: 'open', limitState: 'normal', updatedAt: ago(1) },
-  { id: 'market-14-2', sportsbook: 'Betfair', eventId: 'event-macro-oil-shock', marketType: 'binary', line: 'Airline earnings miss Q2 YES', price: 0.58, status: 'watch', limitState: 'reduced', updatedAt: ago(1.5) },
-  { id: 'market-14-3', sportsbook: 'PredictIt', eventId: 'event-macro-oil-shock', marketType: 'binary', line: 'US gas price > $4.50 June YES', price: 0.35, status: 'open', limitState: 'normal', updatedAt: ago(3) },
+  // cluster-14: Oil Shock
+  { id: 'market-14-1', sportsbook: 'Polymarket', eventId: 'event-14', marketType: 'Oil Above $95 by EOQ', line: 42, price: 42, status: 'watch', updatedAt: minutesAgo(10) },
+  { id: 'market-14-2', sportsbook: 'Kalshi', eventId: 'event-14', marketType: 'Gasoline Price Spike', line: 55, price: 55, status: 'open', updatedAt: minutesAgo(25) },
+  { id: 'market-14-3', sportsbook: 'PredictIt', eventId: 'event-14', marketType: 'Inflation Above 3.5%', line: 38, price: 38, status: 'open', updatedAt: hoursAgo(1) },
 
-  // Cluster 15 — Crypto correlation
-  { id: 'market-15-1', sportsbook: 'Polymarket', eventId: 'event-macro-btc-etf', marketType: 'binary', line: 'BTC ETF approved by Q2 YES', price: 0.68, status: 'open', limitState: 'normal', updatedAt: ago(3) },
-  { id: 'market-15-2', sportsbook: 'Betfair', eventId: 'event-macro-btc-etf', marketType: 'binary', line: 'SEC action by April YES', price: 0.45, status: 'open', limitState: 'normal', updatedAt: ago(5) },
+  // cluster-15: BTC/ETF
+  { id: 'market-15-1', sportsbook: 'Polymarket', eventId: 'event-15', marketType: 'BTC Spot ETF Approved Q1', line: 82, price: 82, status: 'open', updatedAt: hoursAgo(3) },
+  { id: 'market-15-2', sportsbook: 'Kalshi', eventId: 'event-15', marketType: 'BTC Above 80k EOQ', line: 48, price: 48, status: 'open', updatedAt: hoursAgo(5) },
 
-  // Cluster 16 — Tech earnings vol
-  { id: 'market-16-1', sportsbook: 'Polymarket', eventId: 'event-macro-tech-earnings', marketType: 'binary', line: 'AAPL earnings beat Q1 YES', price: 0.72, status: 'open', limitState: 'normal', updatedAt: ago(10) },
-  { id: 'market-16-2', sportsbook: 'PredictIt', eventId: 'event-macro-tech-earnings', marketType: 'binary', line: 'Tech sector vol spike Q1 YES', price: 0.38, status: 'open', limitState: 'normal', updatedAt: ago(12) },
+  // cluster-16: Tech Earnings
+  { id: 'market-16-1', sportsbook: 'Kalshi', eventId: 'event-16', marketType: 'NASDAQ +5% Next Month', line: 28, price: 28, status: 'open', updatedAt: hoursAgo(8) },
+  { id: 'market-16-2', sportsbook: 'Polymarket', eventId: 'event-16', marketType: 'Tech Earnings Beat Rate > 70%', line: 62, price: 62, status: 'open', updatedAt: hoursAgo(10) },
 ]
 
 // ---------------------------------------------------------------------------
-// Signals
+// Signals (~60)
 // ---------------------------------------------------------------------------
 
-export const mockSignals: Signal[] = [
-  // Cluster 1
-  { id: 'signal-1-1', sourceId: 'source-espn-injury', entityIds: ['entity-jaylen-brown'], marketIds: ['market-1-1', 'market-1-2', 'market-1-3'], eventId: 'event-nba-bos-mia-g4', title: 'Jaylen Brown OUT — right knee contusion', summary: 'ESPN injury report confirms Brown will not play in Game 4. MRI showed no structural damage but he is day-to-day.', signalType: 'injury', timestamp: ago(3), noveltyScore: 95, relevanceScore: 92, trustScore: 96 },
-  { id: 'signal-1-2', sourceId: 'source-pinnacle', entityIds: ['entity-bos'], marketIds: ['market-1-1'], eventId: 'event-nba-bos-mia-g4', title: 'Pinnacle BOS spread moves -7 to -5.5', summary: 'Spread adjusted 1.5 points after Brown news. Alt lines and props remain stale.', signalType: 'movement', timestamp: ago(2.5), noveltyScore: 80, relevanceScore: 88, trustScore: 91 },
-  { id: 'signal-1-3', sourceId: 'source-internal', entityIds: ['entity-bos', 'entity-mia'], marketIds: ['market-1-1', 'market-1-3'], eventId: 'event-nba-bos-mia-g4', title: 'Model reprices BOS -4 without Brown', summary: 'Internal model v4.2 projects BOS -4 with Brown out, implying current -5.5 still overvalues BOS.', signalType: 'model', timestamp: ago(2), noveltyScore: 85, relevanceScore: 90, trustScore: 94 },
-  { id: 'signal-1-4', sourceId: 'source-twitter', entityIds: ['entity-jaylen-brown'], marketIds: ['market-1-2'], eventId: 'event-nba-bos-mia-g4', title: 'Beat reporter: Brown seen walking without brace', summary: '@ShamsCharania reports Brown leaving facility without a brace. Could return Game 5.', signalType: 'rumor', timestamp: ago(1), noveltyScore: 70, relevanceScore: 65, trustScore: 62 },
+const mockSignals: Signal[] = [
+  // cluster-1
+  { id: 'signal-1-1', sourceId: 'src-1', entityIds: ['entity-1-1'], marketIds: ['market-1-1'], eventId: 'event-1', title: 'Brown listed out with knee injury', summary: 'Official injury report confirms Brown will miss tonight\'s game with left knee soreness.', signalType: 'injury', timestamp: minutesAgo(90), noveltyScore: 92, relevanceScore: 95, trustScore: 96 },
+  { id: 'signal-1-2', sourceId: 'src-2', entityIds: ['entity-1-1'], marketIds: ['market-1-1', 'market-1-2'], eventId: 'event-1', title: 'NBA official injury designation — OUT', summary: 'NBA Wire confirms Jaylen Brown officially listed as OUT for tonight.', signalType: 'status', timestamp: minutesAgo(80), noveltyScore: 45, relevanceScore: 90, trustScore: 98 },
+  { id: 'signal-1-3', sourceId: 'src-9', entityIds: ['entity-1-1'], marketIds: ['market-1-2'], eventId: 'event-1', title: 'Beat reporter: Brown missed shootaround', summary: 'Celtics beat reporter confirms Brown was absent from morning shootaround, knee wrapped.', signalType: 'rumor', timestamp: hoursAgo(4), noveltyScore: 88, relevanceScore: 82, trustScore: 62 },
+  { id: 'signal-1-4', sourceId: 'src-4', entityIds: ['entity-1-2'], marketIds: ['market-1-1'], eventId: 'event-1', title: 'Pinnacle spread moves to -4.5', summary: 'Pinnacle adjusted spread from -6.5 to -4.5 following injury confirmation.', signalType: 'movement', timestamp: hoursAgo(3), noveltyScore: 78, relevanceScore: 88, trustScore: 88 },
 
-  // Cluster 2
-  { id: 'signal-2-1', sourceId: 'source-internal', entityIds: ['entity-luka', 'entity-shai'], marketIds: ['market-2-1', 'market-2-2'], eventId: 'event-nba-dal-okc-series', title: 'Guard minutes trending +8% in DAL/OKC', summary: 'Internal tracking shows playoff guard minutes consistently above regular-season baseline.', signalType: 'model', timestamp: ago(4), noveltyScore: 72, relevanceScore: 78, trustScore: 94 },
-  { id: 'signal-2-2', sourceId: 'source-sharp', entityIds: ['entity-luka'], marketIds: ['market-2-1', 'market-2-3'], eventId: 'event-nba-dal-okc-series', title: 'Sharp action on Luka overs across books', summary: 'Sharp money tracker shows coordinated over action on Luka points and assists across 4 books.', signalType: 'movement', timestamp: ago(3), noveltyScore: 68, relevanceScore: 82, trustScore: 83 },
-  { id: 'signal-2-3', sourceId: 'source-action', entityIds: ['entity-dal', 'entity-okc'], marketIds: ['market-2-2'], eventId: 'event-nba-dal-okc-series', title: 'Action Network: playoff prop inefficiency report', summary: 'Analysis piece highlighting systematic prop mispricing in playoff series with minutes creep.', signalType: 'news', timestamp: ago(6), noveltyScore: 55, relevanceScore: 72, trustScore: 74 },
+  // cluster-2
+  { id: 'signal-2-1', sourceId: 'src-13', entityIds: ['entity-2-1'], marketIds: ['market-2-1', 'market-2-2'], eventId: 'event-2', title: 'Model projects 38+ min for guards in OT-heavy series', summary: 'Internal model simulations project guards averaging 38.2 minutes in series with 30%+ OT probability.', signalType: 'model', timestamp: hoursAgo(2), noveltyScore: 75, relevanceScore: 82, trustScore: 92 },
+  { id: 'signal-2-2', sourceId: 'src-14', entityIds: ['entity-2-1', 'entity-2-2'], marketIds: ['market-2-1', 'market-2-2', 'market-2-3'], eventId: 'event-2', title: 'Prop correlation gap identified', summary: 'Sharp money tracker flags insufficient correlation adjustment across linked guard props.', signalType: 'internal', timestamp: hoursAgo(3), noveltyScore: 82, relevanceScore: 78, trustScore: 86 },
+  { id: 'signal-2-3', sourceId: 'src-8', entityIds: ['entity-2-1'], marketIds: ['market-2-1'], eventId: 'event-2', title: 'Athletic: playoff minutes trending up across league', summary: 'The Athletic analysis shows playoff starters averaging 3.4 more minutes than regular season.', signalType: 'news', timestamp: hoursAgo(6), noveltyScore: 55, relevanceScore: 65, trustScore: 84 },
 
-  // Cluster 3
-  { id: 'signal-3-1', sourceId: 'source-twitter', entityIds: ['entity-banchero'], marketIds: ['market-3-1'], eventId: 'event-nba-orl-cle', title: 'Multiple reporters: Banchero starting tonight', summary: 'Three ORL beat reporters on X confirm Banchero is expected in the starting lineup.', signalType: 'rumor', timestamp: ago(2), noveltyScore: 82, relevanceScore: 85, trustScore: 62 },
-  { id: 'signal-3-2', sourceId: 'source-nba-wire', entityIds: ['entity-banchero', 'entity-orl'], marketIds: ['market-3-1', 'market-3-2'], eventId: 'event-nba-orl-cle', title: 'NBA wire: no lineup update yet for ORL', summary: 'Official injury report still lists Banchero as questionable. No upgrade.', signalType: 'status', timestamp: ago(1.5), noveltyScore: 60, relevanceScore: 80, trustScore: 98 },
-  { id: 'signal-3-3', sourceId: 'source-pinnacle', entityIds: ['entity-orl'], marketIds: ['market-3-1', 'market-3-2'], eventId: 'event-nba-orl-cle', title: 'Pinnacle moves ORL line as if Banchero plays', summary: 'Line moved from +6 to +3.5 suggesting market is pricing in Banchero return.', signalType: 'movement', timestamp: ago(1.2), noveltyScore: 75, relevanceScore: 88, trustScore: 91 },
-  { id: 'signal-3-4', sourceId: 'source-reddit', entityIds: ['entity-banchero'], marketIds: ['market-3-1'], eventId: 'event-nba-orl-cle', title: 'Reddit discussion: Banchero warmup video circulating', summary: 'Users sharing video of Banchero in full warmups. Unverified source.', signalType: 'rumor', timestamp: ago(0.8), noveltyScore: 40, relevanceScore: 55, trustScore: 38 },
+  // cluster-3
+  { id: 'signal-3-1', sourceId: 'src-9', entityIds: ['entity-3-1'], marketIds: ['market-3-1'], eventId: 'event-3', title: 'Beat reporter: expected lineup swap', summary: 'Two beat reporters independently report likely starting lineup change with bench player moving to starting five.', signalType: 'rumor', timestamp: minutesAgo(90), noveltyScore: 85, relevanceScore: 78, trustScore: 58 },
+  { id: 'signal-3-2', sourceId: 'src-10', entityIds: ['entity-3-1'], marketIds: ['market-3-1'], eventId: 'event-3', title: 'Reddit discussion on lineup speculation', summary: 'r/sportsbook thread aggregates social signals pointing to lineup change. Low individual reliability.', signalType: 'rumor', timestamp: minutesAgo(60), noveltyScore: 30, relevanceScore: 45, trustScore: 32 },
+  { id: 'signal-3-3', sourceId: 'src-4', entityIds: ['entity-3-2'], marketIds: ['market-3-1'], eventId: 'event-3', title: 'Pinnacle line holds steady', summary: 'Pinnacle has not adjusted the spread, suggesting sharp market not yet convinced on lineup change.', signalType: 'movement', timestamp: minutesAgo(45), noveltyScore: 60, relevanceScore: 72, trustScore: 85 },
+  { id: 'signal-3-4', sourceId: 'src-7', entityIds: ['entity-3-1'], marketIds: ['market-3-2'], eventId: 'event-3', title: 'Action Network: market starting to react', summary: 'Total has shifted 1 point at two books, suggesting partial social-driven adjustment.', signalType: 'movement', timestamp: minutesAgo(30), noveltyScore: 65, relevanceScore: 70, trustScore: 72 },
 
-  // Cluster 4
-  { id: 'signal-4-1', sourceId: 'source-internal', entityIds: ['entity-bos', 'entity-mil'], marketIds: ['market-4-1', 'market-4-2'], eventId: 'event-nba-bos-mil-g3', title: 'Model: MIL pace down 6.2 possessions/game in series', summary: 'Internal pace model shows MIL running 6.2 fewer possessions than regular season, depressing scoring.', signalType: 'model', timestamp: ago(3), noveltyScore: 88, relevanceScore: 90, trustScore: 94 },
-  { id: 'signal-4-2', sourceId: 'source-athletic', entityIds: ['entity-mil'], marketIds: ['market-4-1'], eventId: 'event-nba-bos-mil-g3', title: 'The Athletic: Doc Rivers adopting grind-it-out style', summary: 'Detailed analysis of Rivers\' half-court offense and its impact on game pace and scoring.', signalType: 'news', timestamp: ago(5), noveltyScore: 65, relevanceScore: 78, trustScore: 88 },
-  { id: 'signal-4-3', sourceId: 'source-consensus', entityIds: ['entity-bos', 'entity-mil'], marketIds: ['market-4-1', 'market-4-2', 'market-4-3'], eventId: 'event-nba-bos-mil-g3', title: 'Consensus total stuck at 222-223 range', summary: 'Market consensus has not moved totals despite two low-scoring games in the series.', signalType: 'movement', timestamp: ago(2), noveltyScore: 72, relevanceScore: 85, trustScore: 85 },
-  { id: 'signal-4-4', sourceId: 'source-sharp', entityIds: ['entity-bos', 'entity-mil'], marketIds: ['market-4-3'], eventId: 'event-nba-bos-mil-g3', title: 'Sharp under action building on alt totals', summary: 'Sharp money tracker shows 65% of money flowing to under on alt totals.', signalType: 'movement', timestamp: ago(1.5), noveltyScore: 78, relevanceScore: 82, trustScore: 83 },
+  // cluster-4
+  { id: 'signal-4-1', sourceId: 'src-8', entityIds: ['entity-4-1'], marketIds: ['market-4-1'], eventId: 'event-4', title: 'Athletic: Mazzulla hints at pace change', summary: 'Post-practice quotes from Mazzulla emphasize half-court execution and limiting transition opportunities for MIL.', signalType: 'news', timestamp: hoursAgo(5), noveltyScore: 88, relevanceScore: 85, trustScore: 82 },
+  { id: 'signal-4-2', sourceId: 'src-13', entityIds: ['entity-4-1', 'entity-4-2'], marketIds: ['market-4-1', 'market-4-2'], eventId: 'event-4', title: 'Model: pace-adjusted total projects 211.3', summary: 'Internal model projects total of 211.3 under half-court-heavy scheme, 7.2 points below current line.', signalType: 'model', timestamp: hoursAgo(3), noveltyScore: 80, relevanceScore: 92, trustScore: 92 },
+  { id: 'signal-4-3', sourceId: 'src-4', entityIds: ['entity-4-2'], marketIds: ['market-4-1'], eventId: 'event-4', title: 'Pinnacle total unchanged at 218.5', summary: 'Pinnacle market has not moved despite pace shift signals, suggesting stale pricing.', signalType: 'movement', timestamp: hoursAgo(2), noveltyScore: 70, relevanceScore: 80, trustScore: 88 },
 
-  // Cluster 5
-  { id: 'signal-5-1', sourceId: 'source-internal', entityIds: ['entity-dal', 'entity-okc'], marketIds: ['market-5-1', 'market-5-2'], eventId: 'event-nba-dal-okc-series', title: 'Model: DAL series win prob 58% vs market 44%', summary: 'Internal model v4.2 shows 14-point divergence from market consensus on series outcome.', signalType: 'model', timestamp: ago(6), noveltyScore: 82, relevanceScore: 85, trustScore: 94 },
-  { id: 'signal-5-2', sourceId: 'source-betfair', entityIds: ['entity-dal', 'entity-okc'], marketIds: ['market-5-2'], eventId: 'event-nba-dal-okc-series', title: 'Betfair exchange: DAL drifting from +120 to +128', summary: 'Exchange price shows DAL series price drifting outward over 48 hours.', signalType: 'movement', timestamp: ago(5), noveltyScore: 55, relevanceScore: 72, trustScore: 89 },
-  { id: 'signal-5-3', sourceId: 'source-vegas', entityIds: ['entity-dal', 'entity-okc'], marketIds: ['market-5-1'], eventId: 'event-nba-dal-okc-series', title: 'Vegas consensus leans OKC despite home-court shift', summary: 'Vegas Insider reporting majority of books hold OKC as series favorite despite DAL taking HCA.', signalType: 'news', timestamp: ago(8), noveltyScore: 45, relevanceScore: 68, trustScore: 68 },
+  // cluster-5
+  { id: 'signal-5-1', sourceId: 'src-13', entityIds: ['entity-5-1'], marketIds: ['market-5-1'], eventId: 'event-5', title: 'Model: DAL 58% series win prob', summary: 'Internal model assigns 58% to Dallas based on projected injury return timeline for key player.', signalType: 'model', timestamp: hoursAgo(6), noveltyScore: 72, relevanceScore: 80, trustScore: 92 },
+  { id: 'signal-5-2', sourceId: 'src-5', entityIds: ['entity-5-1', 'entity-5-2'], marketIds: ['market-5-1', 'market-5-2'], eventId: 'event-5', title: 'Market consensus: OKC -155', summary: 'Consensus tracker shows market pricing OKC at ~60% implied probability, 14 points above internal model.', signalType: 'movement', timestamp: hoursAgo(5), noveltyScore: 55, relevanceScore: 75, trustScore: 82 },
+  { id: 'signal-5-3', sourceId: 'src-9', entityIds: ['entity-5-1'], marketIds: ['market-5-1'], eventId: 'event-5', title: 'Reporter: key DAL player progressing in rehab', summary: 'Beat reporter tweets video of player doing on-court drills. Return timeline may be accelerating.', signalType: 'rumor', timestamp: hoursAgo(4), noveltyScore: 78, relevanceScore: 72, trustScore: 58 },
 
-  // Cluster 6
-  { id: 'signal-6-1', sourceId: 'source-nfl-wire', entityIds: ['entity-mahomes'], marketIds: ['market-6-1', 'market-6-2', 'market-6-3', 'market-6-4'], eventId: 'event-nfl-snf-week14', title: 'NFL wire: Mahomes listed questionable', summary: 'Official injury report lists Mahomes as questionable with right ankle. LP/DNP/LP practice pattern.', signalType: 'status', timestamp: ago(6), noveltyScore: 90, relevanceScore: 95, trustScore: 97 },
-  { id: 'signal-6-2', sourceId: 'source-twitter', entityIds: ['entity-mahomes', 'entity-kc'], marketIds: ['market-6-1', 'market-6-4'], eventId: 'event-nfl-snf-week14', title: 'Beat reporter: Mahomes looked good in Friday practice', summary: '@RapSheet says Mahomes participated in 11-on-11 drills and "looked like himself."', signalType: 'rumor', timestamp: ago(3), noveltyScore: 78, relevanceScore: 88, trustScore: 62 },
-  { id: 'signal-6-3', sourceId: 'source-twitter', entityIds: ['entity-mahomes', 'entity-kc'], marketIds: ['market-6-1'], eventId: 'event-nfl-snf-week14', title: 'Conflicting report: Mahomes ankle "not right"', summary: 'Local KC reporter says sources indicate Mahomes ankle is not 100% and game-time decision likely.', signalType: 'rumor', timestamp: ago(2), noveltyScore: 75, relevanceScore: 85, trustScore: 55 },
-  { id: 'signal-6-4', sourceId: 'source-pinnacle', entityIds: ['entity-kc', 'entity-buf'], marketIds: ['market-6-1', 'market-6-2'], eventId: 'event-nfl-snf-week14', title: 'Pinnacle spread volatile: -3 to -2 to -3', summary: 'Spread oscillating as market reacts to conflicting reports. Unusual for Pinnacle.', signalType: 'movement', timestamp: ago(1), noveltyScore: 82, relevanceScore: 90, trustScore: 91 },
-  { id: 'signal-6-5', sourceId: 'source-sharp', entityIds: ['entity-kc', 'entity-buf'], marketIds: ['market-6-1', 'market-6-2'], eventId: 'event-nfl-snf-week14', title: 'Sharp money sitting on sidelines for SNF', summary: 'Unusual absence of sharp action suggesting professionals waiting for clarity on QB status.', signalType: 'movement', timestamp: ago(0.5), noveltyScore: 70, relevanceScore: 78, trustScore: 83 },
+  // cluster-6
+  { id: 'signal-6-1', sourceId: 'src-3', entityIds: ['entity-6-1'], marketIds: ['market-6-1'], eventId: 'event-6', title: 'QB listed questionable on official report', summary: 'NFL injury report lists starting QB as questionable with ankle designation.', signalType: 'injury', timestamp: hoursAgo(4), noveltyScore: 90, relevanceScore: 95, trustScore: 97 },
+  { id: 'signal-6-2', sourceId: 'src-9', entityIds: ['entity-6-1'], marketIds: ['market-6-2'], eventId: 'event-6', title: 'Reporter: QB limited in Friday practice', summary: 'Beat reporter notes QB was limited participant in Friday practice, did not throw deep routes.', signalType: 'injury', timestamp: hoursAgo(3), noveltyScore: 78, relevanceScore: 88, trustScore: 60 },
+  { id: 'signal-6-3', sourceId: 'src-7', entityIds: ['entity-6-1'], marketIds: ['market-6-1', 'market-6-2'], eventId: 'event-6', title: 'Action Network: conflicting practice reports', summary: 'Two reporters give differing accounts of practice participation level. Ambiguity remains high.', signalType: 'news', timestamp: hoursAgo(2), noveltyScore: 72, relevanceScore: 82, trustScore: 70 },
+  { id: 'signal-6-4', sourceId: 'src-14', entityIds: ['entity-6-2'], marketIds: ['market-6-2'], eventId: 'event-6', title: 'Backup QB prop exposure flagged', summary: 'Sharp money tracker identifies zero backup QB prop pricing despite questionable starter designation.', signalType: 'internal', timestamp: minutesAgo(45), noveltyScore: 85, relevanceScore: 90, trustScore: 86 },
 
-  // Cluster 7
-  { id: 'signal-7-1', sourceId: 'source-internal', entityIds: ['entity-den', 'entity-buf'], marketIds: ['market-7-1', 'market-7-2'], eventId: 'event-nfl-den-buf', title: 'Weather model: 25mph sustained, gusts to 40', summary: 'NOAA integration shows severe wind conditions at Highmark Stadium at kickoff. Historical under rate 78%.', signalType: 'model', timestamp: ago(4), noveltyScore: 88, relevanceScore: 85, trustScore: 94 },
-  { id: 'signal-7-2', sourceId: 'source-action', entityIds: ['entity-den', 'entity-buf'], marketIds: ['market-7-1'], eventId: 'event-nfl-den-buf', title: 'Action Network: totals flat despite weather forecast', summary: 'Article noting totals have not moved despite worsening weather outlook.', signalType: 'news', timestamp: ago(3), noveltyScore: 65, relevanceScore: 78, trustScore: 74 },
-  { id: 'signal-7-3', sourceId: 'source-vegas', entityIds: ['entity-den', 'entity-buf'], marketIds: ['market-7-1', 'market-7-2'], eventId: 'event-nfl-den-buf', title: 'Vegas totals anchored at 45.5-46 range', summary: 'Vegas Insider consensus shows no movement on DEN/BUF total despite weather data.', signalType: 'movement', timestamp: ago(2), noveltyScore: 55, relevanceScore: 72, trustScore: 68 },
+  // cluster-7
+  { id: 'signal-7-1', sourceId: 'src-13', entityIds: ['entity-7-1', 'entity-7-2'], marketIds: ['market-7-1'], eventId: 'event-7', title: 'NOAA model: 25+ mph winds at kickoff', summary: 'Updated NOAA forecast projects sustained 25-30 mph winds with snow beginning 2 hours before kickoff.', signalType: 'model', timestamp: hoursAgo(4), noveltyScore: 88, relevanceScore: 90, trustScore: 92 },
+  { id: 'signal-7-2', sourceId: 'src-13', entityIds: ['entity-7-1', 'entity-7-2'], marketIds: ['market-7-1', 'market-7-2'], eventId: 'event-7', title: 'Historical weather-scoring analysis', summary: 'Internal model shows 15-20% scoring reduction in games with 25+ mph sustained winds. Implies total closer to 37-38.', signalType: 'model', timestamp: hoursAgo(3), noveltyScore: 75, relevanceScore: 85, trustScore: 92 },
+  { id: 'signal-7-3', sourceId: 'src-15', entityIds: ['entity-7-1'], marketIds: ['market-7-1'], eventId: 'event-7', title: 'Vegas Insider: total still 44.5', summary: 'No movement detected on totals at major books. Weather data not yet priced in.', signalType: 'movement', timestamp: hoursAgo(2), noveltyScore: 60, relevanceScore: 70, trustScore: 70 },
 
-  // Cluster 8
-  { id: 'signal-8-1', sourceId: 'source-sharp', entityIds: ['entity-atl'], marketIds: ['market-8-1'], eventId: 'event-nfl-tnf-atl-no', title: 'Sharp money: 72% of dollars on ATL +3.5', summary: 'Sharp money tracker shows lopsided dollar-side action on ATL despite ticket split favoring NO.', signalType: 'movement', timestamp: ago(6), noveltyScore: 72, relevanceScore: 80, trustScore: 83 },
-  { id: 'signal-8-2', sourceId: 'source-consensus', entityIds: ['entity-atl', 'entity-no'], marketIds: ['market-8-1'], eventId: 'event-nfl-tnf-atl-no', title: 'Public: 68% of tickets on NO -3.5', summary: 'Consensus market data shows public heavily favoring NO on the spread.', signalType: 'movement', timestamp: ago(5), noveltyScore: 55, relevanceScore: 75, trustScore: 85 },
-  { id: 'signal-8-3', sourceId: 'source-pinnacle', entityIds: ['entity-atl', 'entity-no'], marketIds: ['market-8-1', 'market-8-2'], eventId: 'event-nfl-tnf-atl-no', title: 'Pinnacle line unmoved at 3.5', summary: 'Despite sharp/public split, the line has not moved. Could indicate balanced book or resistance.', signalType: 'movement', timestamp: ago(4), noveltyScore: 60, relevanceScore: 72, trustScore: 91 },
-  { id: 'signal-8-4', sourceId: 'source-action', entityIds: ['entity-atl', 'entity-no'], marketIds: ['market-8-1'], eventId: 'event-nfl-tnf-atl-no', title: 'Action Network: "this is a classic sharp trap"', summary: 'Editorial analysis suggesting the sharp/public divergence signals a potential sharp side play.', signalType: 'news', timestamp: ago(3), noveltyScore: 48, relevanceScore: 65, trustScore: 74 },
+  // cluster-8
+  { id: 'signal-8-1', sourceId: 'src-14', entityIds: ['entity-8-1', 'entity-8-2'], marketIds: ['market-8-1'], eventId: 'event-8', title: 'Sharp money moving line against public', summary: 'Sharp money tracker shows coordinated sharp action moving Pinnacle line 1.5 pts against 72% public side.', signalType: 'movement', timestamp: hoursAgo(6), noveltyScore: 78, relevanceScore: 75, trustScore: 86 },
+  { id: 'signal-8-2', sourceId: 'src-5', entityIds: ['entity-8-1'], marketIds: ['market-8-1', 'market-8-2'], eventId: 'event-8', title: 'Consensus: 72% public on home team', summary: 'Consensus tracker shows heavy public action on home team spread while line moves opposite direction.', signalType: 'movement', timestamp: hoursAgo(5), noveltyScore: 55, relevanceScore: 68, trustScore: 82 },
+  { id: 'signal-8-3', sourceId: 'src-10', entityIds: ['entity-8-1'], marketIds: ['market-8-2'], eventId: 'event-8', title: 'Reddit thread: possible injury not yet reported', summary: 'Unverified Reddit post claims home team starter was seen in walking boot. No official confirmation.', signalType: 'rumor', timestamp: hoursAgo(4), noveltyScore: 65, relevanceScore: 55, trustScore: 28 },
 
-  // Cluster 9
-  { id: 'signal-9-1', sourceId: 'source-nfl-wire', entityIds: ['entity-chi'], marketIds: ['market-9-1', 'market-9-2'], eventId: 'event-nfl-chi-week15', title: 'NFL wire: CHI hires new OC from gap-scheme background', summary: 'Official transaction confirms new OC hire. Known for power run game and gap blocking.', signalType: 'news', timestamp: ago(18), noveltyScore: 85, relevanceScore: 72, trustScore: 97 },
-  { id: 'signal-9-2', sourceId: 'source-athletic', entityIds: ['entity-chi'], marketIds: ['market-9-1'], eventId: 'event-nfl-chi-week15', title: 'The Athletic: scheme change could boost RB production', summary: 'In-depth analysis of how gap-scheme shift could benefit CHI rushing attack in remaining games.', signalType: 'news', timestamp: ago(12), noveltyScore: 62, relevanceScore: 68, trustScore: 88 },
-  { id: 'signal-9-3', sourceId: 'source-internal', entityIds: ['entity-chi'], marketIds: ['market-9-1', 'market-9-2'], eventId: 'event-nfl-chi-week15', title: 'Model: CHI rushing props undervalued by 4-6%', summary: 'Internal model projects moderate uplift to CHI rushing production under new scheme.', signalType: 'model', timestamp: ago(8), noveltyScore: 70, relevanceScore: 75, trustScore: 94 },
+  // cluster-9
+  { id: 'signal-9-1', sourceId: 'src-3', entityIds: ['entity-9-1'], marketIds: ['market-9-1'], eventId: 'event-9', title: 'OC fired mid-season', summary: 'NFL transaction wire confirms offensive coordinator has been relieved of duties effective immediately.', signalType: 'news', timestamp: hoursAgo(18), noveltyScore: 95, relevanceScore: 85, trustScore: 97 },
+  { id: 'signal-9-2', sourceId: 'src-8', entityIds: ['entity-9-1', 'entity-9-2'], marketIds: ['market-9-1', 'market-9-2'], eventId: 'event-9', title: 'Athletic: scheme change expected under new OC', summary: 'Detailed analysis projects shift from spread concepts to power run game under interim coordinator.', signalType: 'news', timestamp: hoursAgo(12), noveltyScore: 72, relevanceScore: 78, trustScore: 84 },
+  { id: 'signal-9-3', sourceId: 'src-15', entityIds: ['entity-9-2'], marketIds: ['market-9-2'], eventId: 'event-9', title: 'Vegas Insider: props unchanged', summary: 'Skill position props have not adjusted to reflect potential scheme change. Market appears slow to react.', signalType: 'movement', timestamp: hoursAgo(8), noveltyScore: 55, relevanceScore: 62, trustScore: 70 },
 
-  // Cluster 10
-  { id: 'signal-10-1', sourceId: 'source-polymarket', entityIds: ['entity-fed'], marketIds: ['market-10-1'], eventId: 'event-pol-fed-june', title: 'Polymarket: June cut still at 62 cents', summary: 'Despite new data, Polymarket contract has barely moved. Slow repricing or narrative stickiness.', signalType: 'movement', timestamp: ago(1), noveltyScore: 78, relevanceScore: 92, trustScore: 86 },
-  { id: 'signal-10-2', sourceId: 'source-betfair', entityIds: ['entity-fed'], marketIds: ['market-10-2'], eventId: 'event-pol-fed-june', title: 'Betfair: June cut drops to 48 cents', summary: 'Betfair exchange reacting faster to new CPI data. 14-cent gap with Polymarket.', signalType: 'movement', timestamp: ago(0.8), noveltyScore: 85, relevanceScore: 90, trustScore: 89 },
-  { id: 'signal-10-3', sourceId: 'source-internal', entityIds: ['entity-fed', 'entity-usd'], marketIds: ['market-10-1', 'market-10-2', 'market-10-3'], eventId: 'event-pol-fed-june', title: 'Model: June cut probability drops to 38%', summary: 'Internal macro model incorporating new CPI and jobs data projects 38% probability, down from 55%.', signalType: 'model', timestamp: ago(0.5), noveltyScore: 92, relevanceScore: 95, trustScore: 94 },
-  { id: 'signal-10-4', sourceId: 'source-twitter', entityIds: ['entity-fed'], marketIds: ['market-10-1'], eventId: 'event-pol-fed-june', title: 'Fed watchers on X still talking June cut', summary: 'Prominent Fed accounts on X continue to frame June cut as base case despite data shift.', signalType: 'rumor', timestamp: ago(0.4), noveltyScore: 55, relevanceScore: 72, trustScore: 55 },
+  // cluster-10
+  { id: 'signal-10-1', sourceId: 'src-13', entityIds: ['entity-10-1'], marketIds: ['market-10-1'], eventId: 'event-10', title: 'Employment data: +312K jobs, above consensus', summary: 'BLS non-farm payrolls report significantly beats expectations. Labor market tighter than rate-cut narrative implies.', signalType: 'model', timestamp: hoursAgo(3), noveltyScore: 95, relevanceScore: 95, trustScore: 95 },
+  { id: 'signal-10-2', sourceId: 'src-11', entityIds: ['entity-10-1'], marketIds: ['market-10-1', 'market-10-2'], eventId: 'event-10', title: 'Polymarket: June cut still at 62%', summary: 'Polymarket pricing largely unchanged despite jobs report. Narrative anchoring evident.', signalType: 'movement', timestamp: hoursAgo(2), noveltyScore: 80, relevanceScore: 88, trustScore: 80 },
+  { id: 'signal-10-3', sourceId: 'src-6', entityIds: ['entity-10-2'], marketIds: ['market-10-3'], eventId: 'event-10', title: 'Betfair fed funds futures imply lower cut odds', summary: 'Betfair exchange activity shows institutional money repricing rate path. Divergence from prediction markets widening.', signalType: 'movement', timestamp: hoursAgo(1), noveltyScore: 85, relevanceScore: 90, trustScore: 85 },
+  { id: 'signal-10-4', sourceId: 'src-8', entityIds: ['entity-10-1'], marketIds: ['market-10-1'], eventId: 'event-10', title: 'Athletic: Fed governors hawkish in post-data commentary', summary: 'Two Fed governors make hawkish public remarks following jobs data. Tone shift from prior messaging.', signalType: 'news', timestamp: minutesAgo(45), noveltyScore: 82, relevanceScore: 85, trustScore: 84 },
 
-  // Cluster 11
-  { id: 'signal-11-1', sourceId: 'source-polymarket', entityIds: ['entity-labour', 'entity-tory'], marketIds: ['market-11-1', 'market-11-2'], eventId: 'event-pol-uk-election', title: 'Polymarket: Labour majority flat at 74 cents', summary: 'Market has not moved despite wildly divergent polling data released in last 48 hours.', signalType: 'movement', timestamp: ago(5), noveltyScore: 60, relevanceScore: 78, trustScore: 86 },
-  { id: 'signal-11-2', sourceId: 'source-twitter', entityIds: ['entity-labour'], marketIds: ['market-11-1'], eventId: 'event-pol-uk-election', title: 'UK political commentators debating poll methodology', summary: 'Active debate on X about YouGov vs Ipsos weighting methods. No consensus emerging.', signalType: 'rumor', timestamp: ago(3), noveltyScore: 55, relevanceScore: 65, trustScore: 55 },
-  { id: 'signal-11-3', sourceId: 'source-betfair', entityIds: ['entity-labour', 'entity-tory'], marketIds: ['market-11-1'], eventId: 'event-pol-uk-election', title: 'Betfair liquidity thin on UK election markets', summary: 'Exchange volume on UK election contracts dropped 40% as uncertainty increased.', signalType: 'movement', timestamp: ago(4), noveltyScore: 68, relevanceScore: 72, trustScore: 89 },
+  // cluster-11
+  { id: 'signal-11-1', sourceId: 'src-8', entityIds: ['entity-11-1'], marketIds: ['market-11-1'], eventId: 'event-11', title: 'YouGov poll: Party A +6', summary: 'YouGov poll shows Party A leading by 6 points, a 3-point swing from prior week.', signalType: 'news', timestamp: hoursAgo(10), noveltyScore: 82, relevanceScore: 85, trustScore: 78 },
+  { id: 'signal-11-2', sourceId: 'src-7', entityIds: ['entity-11-1'], marketIds: ['market-11-1'], eventId: 'event-11', title: 'Survation poll: Party A +2', summary: 'Survation poll shows much narrower lead, contradicting YouGov trend.', signalType: 'news', timestamp: hoursAgo(8), noveltyScore: 78, relevanceScore: 82, trustScore: 72 },
+  { id: 'signal-11-3', sourceId: 'src-7', entityIds: ['entity-11-2'], marketIds: ['market-11-2'], eventId: 'event-11', title: 'Redfield poll: Party B gains 4 points', summary: 'Third poll shows directionally opposite movement, with Party B surging. Maximum polling divergence.', signalType: 'news', timestamp: hoursAgo(6), noveltyScore: 85, relevanceScore: 80, trustScore: 68 },
+  { id: 'signal-11-4', sourceId: 'src-11', entityIds: ['entity-11-1'], marketIds: ['market-11-1', 'market-11-2'], eventId: 'event-11', title: 'Polymarket volume spikes on divergence', summary: 'Trading volume up 340% as market participants react to contradictory polling signals.', signalType: 'movement', timestamp: hoursAgo(4), noveltyScore: 72, relevanceScore: 75, trustScore: 80 },
+  { id: 'signal-11-5', sourceId: 'src-12', entityIds: ['entity-11-1'], marketIds: ['market-11-2'], eventId: 'event-11', title: 'PredictIt: majority market swings', summary: 'PredictIt majority market moved 8 cents in 4 hours before partial reversion. High fragility.', signalType: 'movement', timestamp: hoursAgo(3), noveltyScore: 68, relevanceScore: 70, trustScore: 68 },
 
-  // Cluster 12
-  { id: 'signal-12-1', sourceId: 'source-polymarket', entityIds: ['entity-potus'], marketIds: ['market-12-1'], eventId: 'event-pol-eo-timing', title: 'Polymarket: EO contract at 55 cents with wide spread', summary: 'Bid-ask spread widened to 8 cents as resolution ambiguity concerns grow.', signalType: 'movement', timestamp: ago(3), noveltyScore: 72, relevanceScore: 80, trustScore: 86 },
-  { id: 'signal-12-2', sourceId: 'source-twitter', entityIds: ['entity-potus'], marketIds: ['market-12-1', 'market-12-2'], eventId: 'event-pol-eo-timing', title: 'Legal analysts disagree on "signed" definition', summary: 'Prominent legal accounts on X debating whether signing ceremony vs. Federal Register counts.', signalType: 'rumor', timestamp: ago(2), noveltyScore: 78, relevanceScore: 75, trustScore: 55 },
-  { id: 'signal-12-3', sourceId: 'source-predictit', entityIds: ['entity-potus'], marketIds: ['market-12-2'], eventId: 'event-pol-eo-timing', title: 'PredictIt: EO contract lower at 48 cents', summary: 'PredictIt pricing in more skepticism about resolution criteria being met.', signalType: 'movement', timestamp: ago(2.5), noveltyScore: 55, relevanceScore: 72, trustScore: 72 },
+  // cluster-12
+  { id: 'signal-12-1', sourceId: 'src-8', entityIds: ['entity-12-1'], marketIds: ['market-12-1'], eventId: 'event-12', title: 'Legal analysis: implementation may be delayed', summary: 'Constitutional law experts note potential for injunction that delays implementation beyond settlement window.', signalType: 'news', timestamp: hoursAgo(6), noveltyScore: 80, relevanceScore: 85, trustScore: 82 },
+  { id: 'signal-12-2', sourceId: 'src-11', entityIds: ['entity-12-1'], marketIds: ['market-12-1', 'market-12-2'], eventId: 'event-12', title: 'Polymarket: signing market vs implementation market diverge', summary: 'Signing market at 72% while implementation market sits at 55%, reflecting legal uncertainty gap.', signalType: 'movement', timestamp: hoursAgo(3), noveltyScore: 75, relevanceScore: 80, trustScore: 80 },
+  { id: 'signal-12-3', sourceId: 'src-9', entityIds: ['entity-12-2'], marketIds: ['market-12-3'], eventId: 'event-12', title: 'WH reporter: signing expected this week', summary: 'White House correspondent reports signing ceremony being planned. No official confirmation yet.', signalType: 'rumor', timestamp: hoursAgo(1), noveltyScore: 82, relevanceScore: 78, trustScore: 58 },
 
-  // Cluster 13
-  { id: 'signal-13-1', sourceId: 'source-twitter', entityIds: ['entity-candidate-x'], marketIds: ['market-13-1'], eventId: 'event-pol-primary', title: 'X/Twitter: candidate sentiment surges 400%', summary: 'Viral tweet thread and podcast appearance drove massive social media engagement for dark-horse candidate.', signalType: 'rumor', timestamp: ago(10), noveltyScore: 82, relevanceScore: 60, trustScore: 45 },
-  { id: 'signal-13-2', sourceId: 'source-polymarket', entityIds: ['entity-candidate-x'], marketIds: ['market-13-1'], eventId: 'event-pol-primary', title: 'Polymarket: candidate ticks up 3 cents', summary: 'Small price movement potentially driven by social sentiment rather than fundamentals.', signalType: 'movement', timestamp: ago(8), noveltyScore: 55, relevanceScore: 65, trustScore: 86 },
-  { id: 'signal-13-3', sourceId: 'source-internal', entityIds: ['entity-candidate-x'], marketIds: ['market-13-1', 'market-13-2'], eventId: 'event-pol-primary', title: 'Model: fundamentals unchanged, sentiment overweight', summary: 'Internal model shows no change in endorsements, polling, or fundraising. Social-only signal.', signalType: 'model', timestamp: ago(6), noveltyScore: 68, relevanceScore: 75, trustScore: 94 },
+  // cluster-13
+  { id: 'signal-13-1', sourceId: 'src-9', entityIds: ['entity-13-1'], marketIds: ['market-13-1'], eventId: 'event-13', title: 'Social media surge for underdog candidate', summary: 'Candidate\'s viral moment generates 2M+ views and trending hashtag. Social sentiment sharply positive.', signalType: 'rumor', timestamp: hoursAgo(12), noveltyScore: 78, relevanceScore: 65, trustScore: 38 },
+  { id: 'signal-13-2', sourceId: 'src-10', entityIds: ['entity-13-1'], marketIds: ['market-13-1', 'market-13-2'], eventId: 'event-13', title: 'Reddit: prediction market manipulation concerns', summary: 'Discussion thread alleges coordinated buying on prediction markets timed with social campaign.', signalType: 'rumor', timestamp: hoursAgo(8), noveltyScore: 62, relevanceScore: 55, trustScore: 30 },
+  { id: 'signal-13-3', sourceId: 'src-12', entityIds: ['entity-13-1'], marketIds: ['market-13-2'], eventId: 'event-13', title: 'PredictIt volume spike without polling support', summary: 'PredictIt shares doubled in price on volume but no major poll shows candidate above 5%.', signalType: 'movement', timestamp: hoursAgo(5), noveltyScore: 72, relevanceScore: 68, trustScore: 65 },
 
-  // Cluster 14
-  { id: 'signal-14-1', sourceId: 'source-betfair', entityIds: ['entity-opec', 'entity-brent'], marketIds: ['market-14-1'], eventId: 'event-macro-oil-shock', title: 'Betfair: Brent >$95 contract jumps to 42 cents', summary: 'OPEC+ surprise production cut drives sharp repricing on oil price event markets.', signalType: 'movement', timestamp: ago(2), noveltyScore: 90, relevanceScore: 92, trustScore: 89 },
-  { id: 'signal-14-2', sourceId: 'source-internal', entityIds: ['entity-opec', 'entity-brent'], marketIds: ['market-14-1', 'market-14-2', 'market-14-3'], eventId: 'event-macro-oil-shock', title: 'Model: contagion map shows 6 correlated markets', summary: 'Internal correlation model identifies airline earnings, inflation bets, and gas price contracts as exposed.', signalType: 'model', timestamp: ago(1.5), noveltyScore: 88, relevanceScore: 95, trustScore: 94 },
-  { id: 'signal-14-3', sourceId: 'source-action', entityIds: ['entity-opec'], marketIds: ['market-14-2'], eventId: 'event-macro-oil-shock', title: 'Action Network: airline earnings markets lag', summary: 'Analysis noting derivative markets have only partially repriced after oil shock.', signalType: 'news', timestamp: ago(1), noveltyScore: 72, relevanceScore: 82, trustScore: 74 },
-  { id: 'signal-14-4', sourceId: 'source-sharp', entityIds: ['entity-brent'], marketIds: ['market-14-1', 'market-14-3'], eventId: 'event-macro-oil-shock', title: 'Sharp action flowing into oil-adjacent event markets', summary: 'Sharp money tracker detects coordinated buying in gas price and energy sector event markets.', signalType: 'movement', timestamp: ago(0.8), noveltyScore: 80, relevanceScore: 85, trustScore: 83 },
+  // cluster-14
+  { id: 'signal-14-1', sourceId: 'src-6', entityIds: ['entity-14-1'], marketIds: ['market-14-1'], eventId: 'event-14', title: 'Brent crude spikes 8% on supply disruption', summary: 'Brent crude jumps to $94.50 following reports of major pipeline disruption in Middle East.', signalType: 'movement', timestamp: hoursAgo(2), noveltyScore: 95, relevanceScore: 92, trustScore: 85 },
+  { id: 'signal-14-2', sourceId: 'src-13', entityIds: ['entity-14-1', 'entity-14-2'], marketIds: ['market-14-1', 'market-14-2', 'market-14-3'], eventId: 'event-14', title: 'Model: cascading exposure across 3 market clusters', summary: 'Internal model identifies correlated exposure across oil, transportation, and inflation event markets totaling significant notional.', signalType: 'model', timestamp: hoursAgo(1.5), noveltyScore: 88, relevanceScore: 95, trustScore: 92 },
+  { id: 'signal-14-3', sourceId: 'src-7', entityIds: ['entity-14-2'], marketIds: ['market-14-2'], eventId: 'event-14', title: 'Action Network: gasoline price markets lagging', summary: 'Gasoline price event markets have not adjusted to reflect crude oil spike. Repricing lag identified.', signalType: 'news', timestamp: hoursAgo(1), noveltyScore: 75, relevanceScore: 80, trustScore: 72 },
+  { id: 'signal-14-4', sourceId: 'src-11', entityIds: ['entity-14-1'], marketIds: ['market-14-3'], eventId: 'event-14', title: 'Polymarket inflation market stable', summary: 'Inflation markets have not moved despite oil shock. Either market is discounting the move or has not caught up.', signalType: 'movement', timestamp: minutesAgo(30), noveltyScore: 70, relevanceScore: 78, trustScore: 80 },
 
-  // Cluster 15
-  { id: 'signal-15-1', sourceId: 'source-polymarket', entityIds: ['entity-btc', 'entity-sec'], marketIds: ['market-15-1'], eventId: 'event-macro-btc-etf', title: 'Polymarket: BTC ETF approval flat at 68 cents', summary: 'ETF approval contract has not moved despite 6% BTC decline and exchange outflow spike.', signalType: 'movement', timestamp: ago(5), noveltyScore: 72, relevanceScore: 78, trustScore: 86 },
-  { id: 'signal-15-2', sourceId: 'source-internal', entityIds: ['entity-btc'], marketIds: ['market-15-1', 'market-15-2'], eventId: 'event-macro-btc-etf', title: 'Model: BTC/event-market correlation broken', summary: 'Internal model detects breakdown in historical BTC price / ETF-approval-odds correlation.', signalType: 'model', timestamp: ago(3), noveltyScore: 78, relevanceScore: 82, trustScore: 94 },
-  { id: 'signal-15-3', sourceId: 'source-reddit', entityIds: ['entity-btc', 'entity-sec'], marketIds: ['market-15-1'], eventId: 'event-macro-btc-etf', title: 'Reddit: speculation about SEC timeline change', summary: 'r/sportsbook thread discussing potential SEC delay. Unsubstantiated but gaining traction.', signalType: 'rumor', timestamp: ago(4), noveltyScore: 45, relevanceScore: 55, trustScore: 38 },
+  // cluster-15
+  { id: 'signal-15-1', sourceId: 'src-11', entityIds: ['entity-15-1'], marketIds: ['market-15-1'], eventId: 'event-15', title: 'Polymarket: BTC ETF approval at 82%', summary: 'Approval market remains elevated despite recent BTC price weakness. Correlation breaking down.', signalType: 'movement', timestamp: hoursAgo(6), noveltyScore: 65, relevanceScore: 75, trustScore: 80 },
+  { id: 'signal-15-2', sourceId: 'src-6', entityIds: ['entity-15-2'], marketIds: ['market-15-2'], eventId: 'event-15', title: 'BTC drops 6% in 24 hours', summary: 'Bitcoin spot price falls from $82k to $77k without clear fundamental catalyst. Approval market does not follow.', signalType: 'movement', timestamp: hoursAgo(4), noveltyScore: 72, relevanceScore: 80, trustScore: 85 },
+  { id: 'signal-15-3', sourceId: 'src-13', entityIds: ['entity-15-1', 'entity-15-2'], marketIds: ['market-15-1', 'market-15-2'], eventId: 'event-15', title: 'Model: historical correlation r=0.72 now r=0.31', summary: 'Internal correlation tracker shows BTC price / ETF approval market correlation has broken down from 0.72 to 0.31 over past week.', signalType: 'model', timestamp: hoursAgo(3), noveltyScore: 80, relevanceScore: 85, trustScore: 92 },
 
-  // Cluster 16
-  { id: 'signal-16-1', sourceId: 'source-internal', entityIds: ['entity-tech-sector'], marketIds: ['market-16-1', 'market-16-2'], eventId: 'event-macro-tech-earnings', title: 'Model: Q1 tech earnings vol underpriced by 15%', summary: 'Historical analysis of last 10 years shows systematic underpricing of Q1 tech earnings volatility.', signalType: 'model', timestamp: ago(18), noveltyScore: 65, relevanceScore: 72, trustScore: 94 },
-  { id: 'signal-16-2', sourceId: 'source-vegas', entityIds: ['entity-tech-sector'], marketIds: ['market-16-1'], eventId: 'event-macro-tech-earnings', title: 'Vegas: AAPL earnings beat priced at 72%', summary: 'Consensus pricing on AAPL earnings beat is in line with historical average but vol is not.', signalType: 'movement', timestamp: ago(12), noveltyScore: 42, relevanceScore: 60, trustScore: 68 },
-  { id: 'signal-16-3', sourceId: 'source-athletic', entityIds: ['entity-tech-sector'], marketIds: ['market-16-2'], eventId: 'event-macro-tech-earnings', title: 'The Athletic: "event markets miss earnings vol"', summary: 'Long-form piece on how event market pricing systematically underweights earnings season volatility.', signalType: 'news', timestamp: ago(15), noveltyScore: 55, relevanceScore: 65, trustScore: 88 },
+  // cluster-16
+  { id: 'signal-16-1', sourceId: 'src-13', entityIds: ['entity-16-1'], marketIds: ['market-16-1'], eventId: 'event-16', title: 'Model: implied vol 18% vs historical avg 24%', summary: 'Options-implied volatility for mega-cap tech earnings sits at 18%, well below 5-year average of 24%.', signalType: 'model', timestamp: hoursAgo(12), noveltyScore: 70, relevanceScore: 75, trustScore: 92 },
+  { id: 'signal-16-2', sourceId: 'src-8', entityIds: ['entity-16-1', 'entity-16-2'], marketIds: ['market-16-1', 'market-16-2'], eventId: 'event-16', title: 'Athletic: regulatory headwinds for big tech', summary: 'Analysis highlights pending antitrust actions and new AI regulation proposals that could impact earnings guidance.', signalType: 'news', timestamp: hoursAgo(10), noveltyScore: 55, relevanceScore: 62, trustScore: 84 },
+  { id: 'signal-16-3', sourceId: 'src-15', entityIds: ['entity-16-2'], marketIds: ['market-16-2'], eventId: 'event-16', title: 'Vegas Insider: earnings beat rate market quiet', summary: 'Low trading volume on tech earnings beat rate markets. Participants appear complacent.', signalType: 'movement', timestamp: hoursAgo(8), noveltyScore: 45, relevanceScore: 55, trustScore: 70 },
 ]
 
 // ---------------------------------------------------------------------------
-// Evidence
+// Evidence (~60)
 // ---------------------------------------------------------------------------
 
-export const mockEvidence: EvidenceItem[] = [
-  // Cluster 1
-  { id: 'evidence-1-1', clusterId: 'cluster-1', sourceId: 'source-espn-injury', signalId: 'signal-1-1', stance: 'supports', weight: 0.95, summary: 'Official ESPN injury confirmation — Brown OUT for Game 4.', timestamp: ago(3) },
-  { id: 'evidence-1-2', clusterId: 'cluster-1', sourceId: 'source-pinnacle', signalId: 'signal-1-2', stance: 'supports', weight: 0.82, summary: 'Pinnacle spread adjustment confirms partial market response.', timestamp: ago(2.5) },
-  { id: 'evidence-1-3', clusterId: 'cluster-1', sourceId: 'source-internal', signalId: 'signal-1-3', stance: 'supports', weight: 0.88, summary: 'Internal model confirms further repricing needed beyond current adjustment.', timestamp: ago(2) },
-  { id: 'evidence-1-4', clusterId: 'cluster-1', sourceId: 'source-twitter', signalId: 'signal-1-4', stance: 'contradicts', weight: 0.35, summary: 'Brace-free sighting suggests injury may be less severe, potentially softening urgency.', timestamp: ago(1) },
+const mockEvidence: EvidenceItem[] = [
+  // cluster-1
+  { id: 'ev-1-1', clusterId: 'cluster-1', sourceId: 'src-1', signalId: 'signal-1-1', stance: 'supports', weight: 0.95, summary: 'Official ESPN injury feed confirms Brown OUT — highest reliability tier.', timestamp: minutesAgo(90) },
+  { id: 'ev-1-2', clusterId: 'cluster-1', sourceId: 'src-2', signalId: 'signal-1-2', stance: 'supports', weight: 0.98, summary: 'NBA Wire official designation corroborates injury status.', timestamp: minutesAgo(80) },
+  { id: 'ev-1-3', clusterId: 'cluster-1', sourceId: 'src-9', signalId: 'signal-1-3', stance: 'supports', weight: 0.55, summary: 'Beat reporter social signal preceded official confirmation — directionally consistent.', timestamp: hoursAgo(4) },
+  { id: 'ev-1-4', clusterId: 'cluster-1', sourceId: 'src-10', signalId: 'signal-1-3', stance: 'contradicts', weight: 0.2, summary: 'Reddit user claims injury is precautionary rest, not structural. Low reliability.', timestamp: hoursAgo(3) },
 
-  // Cluster 2
-  { id: 'evidence-2-1', clusterId: 'cluster-2', sourceId: 'source-internal', signalId: 'signal-2-1', stance: 'supports', weight: 0.85, summary: 'Internal minutes data confirms guard usage uplift in playoff games.', timestamp: ago(4) },
-  { id: 'evidence-2-2', clusterId: 'cluster-2', sourceId: 'source-sharp', signalId: 'signal-2-2', stance: 'supports', weight: 0.72, summary: 'Sharp money flow on overs confirms market awareness of the inefficiency.', timestamp: ago(3) },
-  { id: 'evidence-2-3', clusterId: 'cluster-2', sourceId: 'source-action', signalId: 'signal-2-3', stance: 'neutral', weight: 0.55, summary: 'Action Network analysis provides context but no actionable new data.', timestamp: ago(6) },
+  // cluster-2
+  { id: 'ev-2-1', clusterId: 'cluster-2', sourceId: 'src-13', signalId: 'signal-2-1', stance: 'supports', weight: 0.88, summary: 'Internal model projects elevated minutes with high confidence.', timestamp: hoursAgo(2) },
+  { id: 'ev-2-2', clusterId: 'cluster-2', sourceId: 'src-14', signalId: 'signal-2-2', stance: 'supports', weight: 0.82, summary: 'Sharp money tracker confirms correlation gap in prop pricing.', timestamp: hoursAgo(3) },
+  { id: 'ev-2-3', clusterId: 'cluster-2', sourceId: 'src-8', signalId: 'signal-2-3', stance: 'supports', weight: 0.65, summary: 'League-wide playoff minutes data supports the thesis directionally.', timestamp: hoursAgo(6) },
+  { id: 'ev-2-4', clusterId: 'cluster-2', sourceId: 'src-15', signalId: 'signal-2-3', stance: 'contradicts', weight: 0.35, summary: 'Vegas Insider analysis suggests coaching rotations may cap guard minutes in blowout scenarios.', timestamp: hoursAgo(4) },
 
-  // Cluster 3
-  { id: 'evidence-3-1', clusterId: 'cluster-3', sourceId: 'source-twitter', signalId: 'signal-3-1', stance: 'supports', weight: 0.62, summary: 'Multiple beat reporters aligned on Banchero return, but trust tier is medium.', timestamp: ago(2) },
-  { id: 'evidence-3-2', clusterId: 'cluster-3', sourceId: 'source-nba-wire', signalId: 'signal-3-2', stance: 'contradicts', weight: 0.90, summary: 'Official wire still lists questionable — direct contradiction to social consensus.', timestamp: ago(1.5) },
-  { id: 'evidence-3-3', clusterId: 'cluster-3', sourceId: 'source-pinnacle', signalId: 'signal-3-3', stance: 'supports', weight: 0.78, summary: 'Pinnacle line move suggests market already pricing in the return.', timestamp: ago(1.2) },
-  { id: 'evidence-3-4', clusterId: 'cluster-3', sourceId: 'source-reddit', signalId: 'signal-3-4', stance: 'neutral', weight: 0.20, summary: 'Unverified warmup video — low weight, low trust.', timestamp: ago(0.8) },
+  // cluster-3
+  { id: 'ev-3-1', clusterId: 'cluster-3', sourceId: 'src-9', signalId: 'signal-3-1', stance: 'supports', weight: 0.58, summary: 'Two independent beat reporters align on lineup change. Medium reliability.', timestamp: minutesAgo(90) },
+  { id: 'ev-3-2', clusterId: 'cluster-3', sourceId: 'src-10', signalId: 'signal-3-2', stance: 'supports', weight: 0.25, summary: 'Social aggregation consistent with beat reporters but adds no unique information.', timestamp: minutesAgo(60) },
+  { id: 'ev-3-3', clusterId: 'cluster-3', sourceId: 'src-4', signalId: 'signal-3-3', stance: 'contradicts', weight: 0.78, summary: 'Pinnacle not moving suggests sharp money is not convinced. Strong counter-signal.', timestamp: minutesAgo(45) },
+  { id: 'ev-3-4', clusterId: 'cluster-3', sourceId: 'src-7', signalId: 'signal-3-4', stance: 'neutral', weight: 0.45, summary: 'Partial market adjustment is ambiguous — could reflect social noise rather than conviction.', timestamp: minutesAgo(30) },
 
-  // Cluster 4
-  { id: 'evidence-4-1', clusterId: 'cluster-4', sourceId: 'source-internal', signalId: 'signal-4-1', stance: 'supports', weight: 0.92, summary: 'Model pace data is the strongest evidence for total repricing.', timestamp: ago(3) },
-  { id: 'evidence-4-2', clusterId: 'cluster-4', sourceId: 'source-athletic', signalId: 'signal-4-2', stance: 'supports', weight: 0.72, summary: 'Qualitative analysis confirms pace shift is intentional coaching decision.', timestamp: ago(5) },
-  { id: 'evidence-4-3', clusterId: 'cluster-4', sourceId: 'source-consensus', signalId: 'signal-4-3', stance: 'supports', weight: 0.68, summary: 'Stale consensus total reinforces the repricing thesis.', timestamp: ago(2) },
-  { id: 'evidence-4-4', clusterId: 'cluster-4', sourceId: 'source-sharp', signalId: 'signal-4-4', stance: 'supports', weight: 0.75, summary: 'Sharp under action aligns with model projection.', timestamp: ago(1.5) },
+  // cluster-4
+  { id: 'ev-4-1', clusterId: 'cluster-4', sourceId: 'src-8', signalId: 'signal-4-1', stance: 'supports', weight: 0.82, summary: 'Direct coaching quotes provide strong evidence of intentional pace shift.', timestamp: hoursAgo(5) },
+  { id: 'ev-4-2', clusterId: 'cluster-4', sourceId: 'src-13', signalId: 'signal-4-2', stance: 'supports', weight: 0.90, summary: 'Internal model quantifies the expected scoring impact with high confidence.', timestamp: hoursAgo(3) },
+  { id: 'ev-4-3', clusterId: 'cluster-4', sourceId: 'src-4', signalId: 'signal-4-3', stance: 'supports', weight: 0.72, summary: 'Stale Pinnacle line confirms the thesis — market has not yet incorporated pace data.', timestamp: hoursAgo(2) },
+  { id: 'ev-4-4', clusterId: 'cluster-4', sourceId: 'src-10', signalId: 'signal-4-2', stance: 'contradicts', weight: 0.18, summary: 'Reddit poster argues MIL will push pace regardless of BOS approach. Speculative.', timestamp: hoursAgo(1) },
 
-  // Cluster 5
-  { id: 'evidence-5-1', clusterId: 'cluster-5', sourceId: 'source-internal', signalId: 'signal-5-1', stance: 'supports', weight: 0.85, summary: 'Model shows significant divergence from market — but model could also be wrong.', timestamp: ago(6) },
-  { id: 'evidence-5-2', clusterId: 'cluster-5', sourceId: 'source-betfair', signalId: 'signal-5-2', stance: 'contradicts', weight: 0.72, summary: 'Exchange drift away from DAL contradicts model view.', timestamp: ago(5) },
-  { id: 'evidence-5-3', clusterId: 'cluster-5', sourceId: 'source-vegas', signalId: 'signal-5-3', stance: 'contradicts', weight: 0.58, summary: 'Vegas consensus also contradicts internal model on DAL series.', timestamp: ago(8) },
+  // cluster-5
+  { id: 'ev-5-1', clusterId: 'cluster-5', sourceId: 'src-13', signalId: 'signal-5-1', stance: 'supports', weight: 0.85, summary: 'Internal model series price is well-calibrated historically. 14-point divergence is significant.', timestamp: hoursAgo(6) },
+  { id: 'ev-5-2', clusterId: 'cluster-5', sourceId: 'src-5', signalId: 'signal-5-2', stance: 'contradicts', weight: 0.75, summary: 'Consensus market disagrees — implies market has information or weighting model lacks.', timestamp: hoursAgo(5) },
+  { id: 'ev-5-3', clusterId: 'cluster-5', sourceId: 'src-9', signalId: 'signal-5-3', stance: 'neutral', weight: 0.40, summary: 'Rehab video is encouraging but not conclusive on return timeline.', timestamp: hoursAgo(4) },
 
-  // Cluster 6
-  { id: 'evidence-6-1', clusterId: 'cluster-6', sourceId: 'source-nfl-wire', signalId: 'signal-6-1', stance: 'neutral', weight: 0.88, summary: 'Official questionable status is ambiguous — could go either way.', timestamp: ago(6) },
-  { id: 'evidence-6-2', clusterId: 'cluster-6', sourceId: 'source-twitter', signalId: 'signal-6-2', stance: 'supports', weight: 0.55, summary: 'Positive practice report suggests QB plays, but trust is moderate.', timestamp: ago(3) },
-  { id: 'evidence-6-3', clusterId: 'cluster-6', sourceId: 'source-twitter', signalId: 'signal-6-3', stance: 'contradicts', weight: 0.50, summary: 'Conflicting report raises doubt about QB availability.', timestamp: ago(2) },
-  { id: 'evidence-6-4', clusterId: 'cluster-6', sourceId: 'source-pinnacle', signalId: 'signal-6-4', stance: 'neutral', weight: 0.78, summary: 'Line volatility confirms market uncertainty, no directional clarity.', timestamp: ago(1) },
-  { id: 'evidence-6-5', clusterId: 'cluster-6', sourceId: 'source-sharp', signalId: 'signal-6-5', stance: 'neutral', weight: 0.65, summary: 'Sharp inactivity signals uncertainty, not direction.', timestamp: ago(0.5) },
+  // cluster-6
+  { id: 'ev-6-1', clusterId: 'cluster-6', sourceId: 'src-3', signalId: 'signal-6-1', stance: 'supports', weight: 0.92, summary: 'Official injury report is the gold standard. QB is genuinely questionable.', timestamp: hoursAgo(4) },
+  { id: 'ev-6-2', clusterId: 'cluster-6', sourceId: 'src-9', signalId: 'signal-6-2', stance: 'supports', weight: 0.55, summary: 'Limited practice participation supports concern about availability.', timestamp: hoursAgo(3) },
+  { id: 'ev-6-3', clusterId: 'cluster-6', sourceId: 'src-7', signalId: 'signal-6-3', stance: 'contradicts', weight: 0.45, summary: 'Conflicting practice reports inject uncertainty — one reporter saw full participation.', timestamp: hoursAgo(2) },
+  { id: 'ev-6-4', clusterId: 'cluster-6', sourceId: 'src-14', signalId: 'signal-6-4', stance: 'supports', weight: 0.82, summary: 'Absence of backup QB pricing confirms prop market has not adjusted for possibility.', timestamp: minutesAgo(45) },
 
-  // Cluster 7
-  { id: 'evidence-7-1', clusterId: 'cluster-7', sourceId: 'source-internal', signalId: 'signal-7-1', stance: 'supports', weight: 0.92, summary: 'Weather model data strongly supports total repricing downward.', timestamp: ago(4) },
-  { id: 'evidence-7-2', clusterId: 'cluster-7', sourceId: 'source-action', signalId: 'signal-7-2', stance: 'supports', weight: 0.65, summary: 'Confirms market has not reacted to weather data.', timestamp: ago(3) },
-  { id: 'evidence-7-3', clusterId: 'cluster-7', sourceId: 'source-vegas', signalId: 'signal-7-3', stance: 'supports', weight: 0.58, summary: 'Vegas anchoring confirms the stale-total thesis.', timestamp: ago(2) },
+  // cluster-7
+  { id: 'ev-7-1', clusterId: 'cluster-7', sourceId: 'src-13', signalId: 'signal-7-1', stance: 'supports', weight: 0.90, summary: 'NOAA forecast is highly reliable for game-time weather projection at this lead time.', timestamp: hoursAgo(4) },
+  { id: 'ev-7-2', clusterId: 'cluster-7', sourceId: 'src-13', signalId: 'signal-7-2', stance: 'supports', weight: 0.88, summary: 'Historical data strongly supports scoring reduction under these wind conditions.', timestamp: hoursAgo(3) },
+  { id: 'ev-7-3', clusterId: 'cluster-7', sourceId: 'src-15', signalId: 'signal-7-3', stance: 'supports', weight: 0.65, summary: 'Unchanged totals at major books confirm market has not priced in weather data.', timestamp: hoursAgo(2) },
 
-  // Cluster 8
-  { id: 'evidence-8-1', clusterId: 'cluster-8', sourceId: 'source-sharp', signalId: 'signal-8-1', stance: 'supports', weight: 0.78, summary: 'Sharp money on ATL side is a meaningful signal.', timestamp: ago(6) },
-  { id: 'evidence-8-2', clusterId: 'cluster-8', sourceId: 'source-consensus', signalId: 'signal-8-2', stance: 'contradicts', weight: 0.62, summary: 'Public on NO side contradicts sharp signal.', timestamp: ago(5) },
-  { id: 'evidence-8-3', clusterId: 'cluster-8', sourceId: 'source-pinnacle', signalId: 'signal-8-3', stance: 'neutral', weight: 0.72, summary: 'Pinnacle not moving suggests balanced or resistant line.', timestamp: ago(4) },
+  // cluster-8
+  { id: 'ev-8-1', clusterId: 'cluster-8', sourceId: 'src-14', signalId: 'signal-8-1', stance: 'supports', weight: 0.80, summary: 'Sharp money divergence pattern is well-established and typically resolves toward sharp side.', timestamp: hoursAgo(6) },
+  { id: 'ev-8-2', clusterId: 'cluster-8', sourceId: 'src-5', signalId: 'signal-8-2', stance: 'supports', weight: 0.70, summary: 'Public percentage confirms one-sided public action creating the divergence.', timestamp: hoursAgo(5) },
+  { id: 'ev-8-3', clusterId: 'cluster-8', sourceId: 'src-10', signalId: 'signal-8-3', stance: 'neutral', weight: 0.15, summary: 'Reddit injury rumor is unverified. Could explain sharp action but too unreliable to weight.', timestamp: hoursAgo(4) },
+  { id: 'ev-8-4', clusterId: 'cluster-8', sourceId: 'src-7', signalId: 'signal-8-2', stance: 'contradicts', weight: 0.40, summary: 'Action Network notes that similar sharp-public patterns have false positive rate of ~35%.', timestamp: hoursAgo(3) },
 
-  // Cluster 9
-  { id: 'evidence-9-1', clusterId: 'cluster-9', sourceId: 'source-nfl-wire', signalId: 'signal-9-1', stance: 'supports', weight: 0.82, summary: 'Official hire confirms scheme-change catalyst.', timestamp: ago(18) },
-  { id: 'evidence-9-2', clusterId: 'cluster-9', sourceId: 'source-athletic', signalId: 'signal-9-2', stance: 'supports', weight: 0.68, summary: 'Analysis supports the scheme-to-production thesis.', timestamp: ago(12) },
-  { id: 'evidence-9-3', clusterId: 'cluster-9', sourceId: 'source-internal', signalId: 'signal-9-3', stance: 'supports', weight: 0.75, summary: 'Model confirms moderate uplift but impact is diffuse.', timestamp: ago(8) },
+  // cluster-9
+  { id: 'ev-9-1', clusterId: 'cluster-9', sourceId: 'src-3', signalId: 'signal-9-1', stance: 'supports', weight: 0.90, summary: 'Official transaction confirms OC change. Impact is the uncertain part, not the event.', timestamp: hoursAgo(18) },
+  { id: 'ev-9-2', clusterId: 'cluster-9', sourceId: 'src-8', signalId: 'signal-9-2', stance: 'supports', weight: 0.72, summary: 'Scheme change analysis is directionally sound but based on limited interim OC data.', timestamp: hoursAgo(12) },
+  { id: 'ev-9-3', clusterId: 'cluster-9', sourceId: 'src-15', signalId: 'signal-9-3', stance: 'neutral', weight: 0.50, summary: 'Unchanged props could indicate market skepticism about scheme impact or simply slow repricing.', timestamp: hoursAgo(8) },
 
-  // Cluster 10
-  { id: 'evidence-10-1', clusterId: 'cluster-10', sourceId: 'source-polymarket', signalId: 'signal-10-1', stance: 'contradicts', weight: 0.72, summary: 'Polymarket still pricing in June cut — contradicts new data.', timestamp: ago(1) },
-  { id: 'evidence-10-2', clusterId: 'cluster-10', sourceId: 'source-betfair', signalId: 'signal-10-2', stance: 'supports', weight: 0.82, summary: 'Betfair repricing aligns with data shift.', timestamp: ago(0.8) },
-  { id: 'evidence-10-3', clusterId: 'cluster-10', sourceId: 'source-internal', signalId: 'signal-10-3', stance: 'supports', weight: 0.90, summary: 'Internal model is the strongest evidence against June cut.', timestamp: ago(0.5) },
-  { id: 'evidence-10-4', clusterId: 'cluster-10', sourceId: 'source-twitter', signalId: 'signal-10-4', stance: 'contradicts', weight: 0.35, summary: 'Social narrative still supports June cut but trust is low.', timestamp: ago(0.4) },
+  // cluster-10
+  { id: 'ev-10-1', clusterId: 'cluster-10', sourceId: 'src-13', signalId: 'signal-10-1', stance: 'supports', weight: 0.95, summary: 'BLS data is the definitive source. Strong beat materially shifts rate path outlook.', timestamp: hoursAgo(3) },
+  { id: 'ev-10-2', clusterId: 'cluster-10', sourceId: 'src-11', signalId: 'signal-10-2', stance: 'contradicts', weight: 0.55, summary: 'Polymarket stability contradicts the thesis — either market knows something or is slow.', timestamp: hoursAgo(2) },
+  { id: 'ev-10-3', clusterId: 'cluster-10', sourceId: 'src-6', signalId: 'signal-10-3', stance: 'supports', weight: 0.82, summary: 'Betfair institutional flow confirms smart money is repricing rate path.', timestamp: hoursAgo(1) },
+  { id: 'ev-10-4', clusterId: 'cluster-10', sourceId: 'src-8', signalId: 'signal-10-4', stance: 'supports', weight: 0.78, summary: 'Fed governor commentary reinforces hawkish interpretation of data.', timestamp: minutesAgo(45) },
 
-  // Cluster 11
-  { id: 'evidence-11-1', clusterId: 'cluster-11', sourceId: 'source-polymarket', signalId: 'signal-11-1', stance: 'neutral', weight: 0.65, summary: 'Market stasis itself is evidence of conviction collapse.', timestamp: ago(5) },
-  { id: 'evidence-11-2', clusterId: 'cluster-11', sourceId: 'source-twitter', signalId: 'signal-11-2', stance: 'neutral', weight: 0.40, summary: 'Methodology debate adds noise but no clarity.', timestamp: ago(3) },
-  { id: 'evidence-11-3', clusterId: 'cluster-11', sourceId: 'source-betfair', signalId: 'signal-11-3', stance: 'supports', weight: 0.72, summary: 'Thin liquidity confirms market uncertainty.', timestamp: ago(4) },
+  // cluster-11
+  { id: 'ev-11-1', clusterId: 'cluster-11', sourceId: 'src-8', signalId: 'signal-11-1', stance: 'supports', weight: 0.65, summary: 'YouGov poll supports Party A narrative but is only one data point.', timestamp: hoursAgo(10) },
+  { id: 'ev-11-2', clusterId: 'cluster-11', sourceId: 'src-7', signalId: 'signal-11-2', stance: 'contradicts', weight: 0.60, summary: 'Survation poll contradicts the magnitude of the YouGov lead.', timestamp: hoursAgo(8) },
+  { id: 'ev-11-3', clusterId: 'cluster-11', sourceId: 'src-7', signalId: 'signal-11-3', stance: 'contradicts', weight: 0.65, summary: 'Redfield poll directly contradicts both other polls with Party B gains.', timestamp: hoursAgo(6) },
+  { id: 'ev-11-4', clusterId: 'cluster-11', sourceId: 'src-11', signalId: 'signal-11-4', stance: 'neutral', weight: 0.45, summary: 'Volume spike reflects uncertainty, not directional conviction.', timestamp: hoursAgo(4) },
 
-  // Cluster 12
-  { id: 'evidence-12-1', clusterId: 'cluster-12', sourceId: 'source-polymarket', signalId: 'signal-12-1', stance: 'supports', weight: 0.75, summary: 'Wide spread on Polymarket confirms resolution ambiguity risk.', timestamp: ago(3) },
-  { id: 'evidence-12-2', clusterId: 'cluster-12', sourceId: 'source-twitter', signalId: 'signal-12-2', stance: 'supports', weight: 0.55, summary: 'Legal disagreement adds to ambiguity thesis.', timestamp: ago(2) },
-  { id: 'evidence-12-3', clusterId: 'cluster-12', sourceId: 'source-predictit', signalId: 'signal-12-3', stance: 'neutral', weight: 0.60, summary: 'PredictIt price divergence is consistent with ambiguity.', timestamp: ago(2.5) },
+  // cluster-12
+  { id: 'ev-12-1', clusterId: 'cluster-12', sourceId: 'src-8', signalId: 'signal-12-1', stance: 'supports', weight: 0.78, summary: 'Legal analysis from credible source raises legitimate resolution risk.', timestamp: hoursAgo(6) },
+  { id: 'ev-12-2', clusterId: 'cluster-12', sourceId: 'src-11', signalId: 'signal-12-2', stance: 'supports', weight: 0.72, summary: 'Market divergence between signing and implementation confirms ambiguity is priced unevenly.', timestamp: hoursAgo(3) },
+  { id: 'ev-12-3', clusterId: 'cluster-12', sourceId: 'src-9', signalId: 'signal-12-3', stance: 'contradicts', weight: 0.42, summary: 'WH reporter suggests signing is imminent, which would reduce timing risk.', timestamp: hoursAgo(1) },
 
-  // Cluster 13
-  { id: 'evidence-13-1', clusterId: 'cluster-13', sourceId: 'source-twitter', signalId: 'signal-13-1', stance: 'supports', weight: 0.45, summary: 'Social surge is real but trust in social signals is low.', timestamp: ago(10) },
-  { id: 'evidence-13-2', clusterId: 'cluster-13', sourceId: 'source-polymarket', signalId: 'signal-13-2', stance: 'neutral', weight: 0.55, summary: 'Small market move could be noise or signal — unclear.', timestamp: ago(8) },
-  { id: 'evidence-13-3', clusterId: 'cluster-13', sourceId: 'source-internal', signalId: 'signal-13-3', stance: 'contradicts', weight: 0.88, summary: 'Model shows zero fundamental change — strong contradicts social-driven move.', timestamp: ago(6) },
+  // cluster-13
+  { id: 'ev-13-1', clusterId: 'cluster-13', sourceId: 'src-9', signalId: 'signal-13-1', stance: 'supports', weight: 0.35, summary: 'Social media surge is real but historically poor predictor of primary outcomes.', timestamp: hoursAgo(12) },
+  { id: 'ev-13-2', clusterId: 'cluster-13', sourceId: 'src-10', signalId: 'signal-13-2', stance: 'contradicts', weight: 0.25, summary: 'Manipulation concerns further undermine the legitimacy of the price signal.', timestamp: hoursAgo(8) },
+  { id: 'ev-13-3', clusterId: 'cluster-13', sourceId: 'src-12', signalId: 'signal-13-3', stance: 'neutral', weight: 0.50, summary: 'Volume spike without polling support is inconclusive — could be noise or early signal.', timestamp: hoursAgo(5) },
 
-  // Cluster 14
-  { id: 'evidence-14-1', clusterId: 'cluster-14', sourceId: 'source-betfair', signalId: 'signal-14-1', stance: 'supports', weight: 0.85, summary: 'Exchange repricing confirms oil shock is real market event.', timestamp: ago(2) },
-  { id: 'evidence-14-2', clusterId: 'cluster-14', sourceId: 'source-internal', signalId: 'signal-14-2', stance: 'supports', weight: 0.92, summary: 'Contagion model is strongest evidence for cross-market exposure.', timestamp: ago(1.5) },
-  { id: 'evidence-14-3', clusterId: 'cluster-14', sourceId: 'source-action', signalId: 'signal-14-3', stance: 'supports', weight: 0.68, summary: 'Third-party analysis confirms partial repricing in derivatives.', timestamp: ago(1) },
-  { id: 'evidence-14-4', clusterId: 'cluster-14', sourceId: 'source-sharp', signalId: 'signal-14-4', stance: 'supports', weight: 0.78, summary: 'Sharp flow into adjacent markets confirms informed money sees the opportunity.', timestamp: ago(0.8) },
+  // cluster-14
+  { id: 'ev-14-1', clusterId: 'cluster-14', sourceId: 'src-6', signalId: 'signal-14-1', stance: 'supports', weight: 0.88, summary: 'Brent crude price action is confirmed and significant. Supply disruption is verified.', timestamp: hoursAgo(2) },
+  { id: 'ev-14-2', clusterId: 'cluster-14', sourceId: 'src-13', signalId: 'signal-14-2', stance: 'supports', weight: 0.92, summary: 'Internal model correctly identifies cascading exposure paths across correlated markets.', timestamp: hoursAgo(1.5) },
+  { id: 'ev-14-3', clusterId: 'cluster-14', sourceId: 'src-7', signalId: 'signal-14-3', stance: 'supports', weight: 0.68, summary: 'Gasoline market lag is observable and actionable.', timestamp: hoursAgo(1) },
+  { id: 'ev-14-4', clusterId: 'cluster-14', sourceId: 'src-11', signalId: 'signal-14-4', stance: 'neutral', weight: 0.50, summary: 'Inflation market stability could reflect rational discounting of temporary shock or simply lag.', timestamp: minutesAgo(30) },
 
-  // Cluster 15
-  { id: 'evidence-15-1', clusterId: 'cluster-15', sourceId: 'source-polymarket', signalId: 'signal-15-1', stance: 'supports', weight: 0.72, summary: 'Polymarket stasis despite BTC drop confirms correlation breakdown.', timestamp: ago(5) },
-  { id: 'evidence-15-2', clusterId: 'cluster-15', sourceId: 'source-internal', signalId: 'signal-15-2', stance: 'supports', weight: 0.85, summary: 'Model confirms historical BTC/ETF-odds correlation is broken.', timestamp: ago(3) },
-  { id: 'evidence-15-3', clusterId: 'cluster-15', sourceId: 'source-reddit', signalId: 'signal-15-3', stance: 'neutral', weight: 0.25, summary: 'Reddit speculation is noise — no weight for thesis.', timestamp: ago(4) },
+  // cluster-15
+  { id: 'ev-15-1', clusterId: 'cluster-15', sourceId: 'src-11', signalId: 'signal-15-1', stance: 'supports', weight: 0.72, summary: 'Approval market elevation despite price weakness confirms correlation breakdown.', timestamp: hoursAgo(6) },
+  { id: 'ev-15-2', clusterId: 'cluster-15', sourceId: 'src-6', signalId: 'signal-15-2', stance: 'supports', weight: 0.78, summary: 'BTC price drop is material and historically would have moved approval market.', timestamp: hoursAgo(4) },
+  { id: 'ev-15-3', clusterId: 'cluster-15', sourceId: 'src-13', signalId: 'signal-15-3', stance: 'supports', weight: 0.85, summary: 'Quantitative correlation breakdown from 0.72 to 0.31 is statistically significant.', timestamp: hoursAgo(3) },
 
-  // Cluster 16
-  { id: 'evidence-16-1', clusterId: 'cluster-16', sourceId: 'source-internal', signalId: 'signal-16-1', stance: 'supports', weight: 0.82, summary: 'Historical vol analysis is compelling but not urgent.', timestamp: ago(18) },
-  { id: 'evidence-16-2', clusterId: 'cluster-16', sourceId: 'source-vegas', signalId: 'signal-16-2', stance: 'neutral', weight: 0.50, summary: 'Current pricing is within normal range; vol is the anomaly, not direction.', timestamp: ago(12) },
-  { id: 'evidence-16-3', clusterId: 'cluster-16', sourceId: 'source-athletic', signalId: 'signal-16-3', stance: 'supports', weight: 0.62, summary: 'Qualitative analysis aligns with quantitative vol model.', timestamp: ago(15) },
+  // cluster-16
+  { id: 'ev-16-1', clusterId: 'cluster-16', sourceId: 'src-13', signalId: 'signal-16-1', stance: 'supports', weight: 0.82, summary: 'Implied vol below historical average is a quantifiable observation. Whether it matters depends on realized vol.', timestamp: hoursAgo(12) },
+  { id: 'ev-16-2', clusterId: 'cluster-16', sourceId: 'src-8', signalId: 'signal-16-2', stance: 'supports', weight: 0.60, summary: 'Regulatory headwinds are real but their timing impact on this earnings cycle is uncertain.', timestamp: hoursAgo(10) },
+  { id: 'ev-16-3', clusterId: 'cluster-16', sourceId: 'src-15', signalId: 'signal-16-3', stance: 'neutral', weight: 0.40, summary: 'Low volume could mean complacency or simply that the market is correctly priced.', timestamp: hoursAgo(8) },
 ]
 
 // ---------------------------------------------------------------------------
-// Exposure Nodes
+// Exposure Nodes (~30)
 // ---------------------------------------------------------------------------
 
-export const mockExposure: ExposureNode[] = [
-  // Cluster 1
-  { id: 'exposure-1-1', clusterId: 'cluster-1', marketId: 'market-1-1', exposureType: 'main', severity: 72, direction: 'short' },
-  { id: 'exposure-1-2', clusterId: 'cluster-1', marketId: 'market-1-2', exposureType: 'prop', severity: 85, direction: 'long' },
-  { id: 'exposure-1-3', clusterId: 'cluster-1', marketId: 'market-1-3', exposureType: 'main', severity: 65, direction: 'mixed' },
+const mockExposure: ExposureNode[] = [
+  // cluster-1
+  { id: 'exp-1-1', clusterId: 'cluster-1', marketId: 'market-1-1', exposureType: 'main', severity: 72, direction: 'short' },
+  { id: 'exp-1-2', clusterId: 'cluster-1', marketId: 'market-1-2', exposureType: 'prop', severity: 85, direction: 'long' },
+  { id: 'exp-1-3', clusterId: 'cluster-1', marketId: 'market-1-3', exposureType: 'parlay', severity: 90, direction: 'mixed' },
 
-  // Cluster 2
-  { id: 'exposure-2-1', clusterId: 'cluster-2', marketId: 'market-2-1', exposureType: 'prop', severity: 78, direction: 'long' },
-  { id: 'exposure-2-2', clusterId: 'cluster-2', marketId: 'market-2-2', exposureType: 'prop', severity: 82, direction: 'long' },
-  { id: 'exposure-2-3', clusterId: 'cluster-2', marketId: 'market-2-3', exposureType: 'prop', severity: 88, direction: 'long' },
+  // cluster-2
+  { id: 'exp-2-1', clusterId: 'cluster-2', marketId: 'market-2-1', exposureType: 'prop', severity: 78, direction: 'long' },
+  { id: 'exp-2-2', clusterId: 'cluster-2', marketId: 'market-2-2', exposureType: 'prop', severity: 82, direction: 'long' },
 
-  // Cluster 3
-  { id: 'exposure-3-1', clusterId: 'cluster-3', marketId: 'market-3-1', exposureType: 'main', severity: 45, direction: 'short' },
+  // cluster-3
+  { id: 'exp-3-1', clusterId: 'cluster-3', marketId: 'market-3-1', exposureType: 'main', severity: 45, direction: 'short' },
 
-  // Cluster 4
-  { id: 'exposure-4-1', clusterId: 'cluster-4', marketId: 'market-4-1', exposureType: 'main', severity: 70, direction: 'long' },
-  { id: 'exposure-4-2', clusterId: 'cluster-4', marketId: 'market-4-3', exposureType: 'derivative', severity: 62, direction: 'short' },
+  // cluster-4
+  { id: 'exp-4-1', clusterId: 'cluster-4', marketId: 'market-4-1', exposureType: 'main', severity: 68, direction: 'long' },
+  { id: 'exp-4-2', clusterId: 'cluster-4', marketId: 'market-4-2', exposureType: 'derivative', severity: 55, direction: 'long' },
 
-  // Cluster 5
-  { id: 'exposure-5-1', clusterId: 'cluster-5', marketId: 'market-5-1', exposureType: 'main', severity: 38, direction: 'long' },
+  // cluster-5
+  { id: 'exp-5-1', clusterId: 'cluster-5', marketId: 'market-5-1', exposureType: 'main', severity: 38, direction: 'short' },
 
-  // Cluster 6
-  { id: 'exposure-6-1', clusterId: 'cluster-6', marketId: 'market-6-1', exposureType: 'main', severity: 92, direction: 'short' },
-  { id: 'exposure-6-2', clusterId: 'cluster-6', marketId: 'market-6-2', exposureType: 'main', severity: 88, direction: 'long' },
-  { id: 'exposure-6-3', clusterId: 'cluster-6', marketId: 'market-6-4', exposureType: 'prop', severity: 95, direction: 'long' },
+  // cluster-6
+  { id: 'exp-6-1', clusterId: 'cluster-6', marketId: 'market-6-1', exposureType: 'main', severity: 88, direction: 'short' },
+  { id: 'exp-6-2', clusterId: 'cluster-6', marketId: 'market-6-2', exposureType: 'prop', severity: 92, direction: 'long' },
+  { id: 'exp-6-3', clusterId: 'cluster-6', marketId: 'market-6-3', exposureType: 'main', severity: 75, direction: 'mixed' },
 
-  // Cluster 7
-  { id: 'exposure-7-1', clusterId: 'cluster-7', marketId: 'market-7-1', exposureType: 'main', severity: 58, direction: 'long' },
+  // cluster-7
+  { id: 'exp-7-1', clusterId: 'cluster-7', marketId: 'market-7-1', exposureType: 'main', severity: 58, direction: 'long' },
 
-  // Cluster 8
-  { id: 'exposure-8-1', clusterId: 'cluster-8', marketId: 'market-8-1', exposureType: 'main', severity: 48, direction: 'mixed' },
+  // cluster-8
+  { id: 'exp-8-1', clusterId: 'cluster-8', marketId: 'market-8-1', exposureType: 'main', severity: 48, direction: 'short' },
+  { id: 'exp-8-2', clusterId: 'cluster-8', marketId: 'market-8-2', exposureType: 'main', severity: 42, direction: 'short' },
 
-  // Cluster 9
-  { id: 'exposure-9-1', clusterId: 'cluster-9', marketId: 'market-9-1', exposureType: 'prop', severity: 35, direction: 'long' },
+  // cluster-9
+  { id: 'exp-9-1', clusterId: 'cluster-9', marketId: 'market-9-1', exposureType: 'main', severity: 35, direction: 'mixed' },
 
-  // Cluster 10
-  { id: 'exposure-10-1', clusterId: 'cluster-10', marketId: 'market-10-1', exposureType: 'main', severity: 88, direction: 'long' },
-  { id: 'exposure-10-2', clusterId: 'cluster-10', marketId: 'market-10-2', exposureType: 'main', severity: 82, direction: 'long' },
+  // cluster-10
+  { id: 'exp-10-1', clusterId: 'cluster-10', marketId: 'market-10-1', exposureType: 'main', severity: 82, direction: 'long' },
+  { id: 'exp-10-2', clusterId: 'cluster-10', marketId: 'market-10-2', exposureType: 'derivative', severity: 78, direction: 'long' },
 
-  // Cluster 11
-  { id: 'exposure-11-1', clusterId: 'cluster-11', marketId: 'market-11-1', exposureType: 'main', severity: 62, direction: 'long' },
+  // cluster-11
+  { id: 'exp-11-1', clusterId: 'cluster-11', marketId: 'market-11-1', exposureType: 'main', severity: 62, direction: 'mixed' },
+  { id: 'exp-11-2', clusterId: 'cluster-11', marketId: 'market-11-2', exposureType: 'derivative', severity: 58, direction: 'mixed' },
 
-  // Cluster 12
-  { id: 'exposure-12-1', clusterId: 'cluster-12', marketId: 'market-12-1', exposureType: 'main', severity: 55, direction: 'mixed' },
+  // cluster-12
+  { id: 'exp-12-1', clusterId: 'cluster-12', marketId: 'market-12-1', exposureType: 'main', severity: 55, direction: 'long' },
 
-  // Cluster 13
-  { id: 'exposure-13-1', clusterId: 'cluster-13', marketId: 'market-13-1', exposureType: 'main', severity: 28, direction: 'long' },
+  // cluster-13
+  { id: 'exp-13-1', clusterId: 'cluster-13', marketId: 'market-13-1', exposureType: 'main', severity: 28, direction: 'long' },
 
-  // Cluster 14
-  { id: 'exposure-14-1', clusterId: 'cluster-14', marketId: 'market-14-1', exposureType: 'main', severity: 85, direction: 'long' },
-  { id: 'exposure-14-2', clusterId: 'cluster-14', marketId: 'market-14-2', exposureType: 'derivative', severity: 78, direction: 'short' },
-  { id: 'exposure-14-3', clusterId: 'cluster-14', marketId: 'market-14-3', exposureType: 'derivative', severity: 72, direction: 'long' },
+  // cluster-14
+  { id: 'exp-14-1', clusterId: 'cluster-14', marketId: 'market-14-1', exposureType: 'main', severity: 85, direction: 'short' },
+  { id: 'exp-14-2', clusterId: 'cluster-14', marketId: 'market-14-2', exposureType: 'derivative', severity: 78, direction: 'short' },
+  { id: 'exp-14-3', clusterId: 'cluster-14', marketId: 'market-14-3', exposureType: 'derivative', severity: 72, direction: 'mixed' },
 
-  // Cluster 15
-  { id: 'exposure-15-1', clusterId: 'cluster-15', marketId: 'market-15-1', exposureType: 'main', severity: 45, direction: 'long' },
+  // cluster-15
+  { id: 'exp-15-1', clusterId: 'cluster-15', marketId: 'market-15-1', exposureType: 'main', severity: 45, direction: 'long' },
+  { id: 'exp-15-2', clusterId: 'cluster-15', marketId: 'market-15-2', exposureType: 'derivative', severity: 38, direction: 'long' },
 
-  // Cluster 16
-  { id: 'exposure-16-1', clusterId: 'cluster-16', marketId: 'market-16-1', exposureType: 'main', severity: 32, direction: 'mixed' },
+  // cluster-16
+  { id: 'exp-16-1', clusterId: 'cluster-16', marketId: 'market-16-1', exposureType: 'main', severity: 32, direction: 'mixed' },
 ]
 
 // ---------------------------------------------------------------------------
-// Review Items
+// Review Items (16)
 // ---------------------------------------------------------------------------
 
-export const mockReviewItems: ReviewItem[] = [
-  { id: 'review-1', clusterId: 'cluster-1', assignedTo: 'jchen', priority: 'critical', recommendation: 'review_now', status: 'reviewing', createdAt: ago(5), updatedAt: ago(0.5) },
-  { id: 'review-2', clusterId: 'cluster-2', assignedTo: 'agarcia', priority: 'high', recommendation: 'limit', status: 'assigned', createdAt: ago(9), updatedAt: ago(1.2) },
-  { id: 'review-3', clusterId: 'cluster-3', priority: 'medium', recommendation: 'monitor', status: 'unassigned', createdAt: ago(3.5), updatedAt: ago(0.8) },
-  { id: 'review-4', clusterId: 'cluster-4', assignedTo: 'mwilliams', priority: 'high', recommendation: 'reprice', status: 'reviewing', createdAt: ago(7), updatedAt: ago(1) },
-  { id: 'review-5', clusterId: 'cluster-5', priority: 'medium', recommendation: 'monitor', status: 'unassigned', createdAt: ago(13), updatedAt: ago(3) },
-  { id: 'review-6', clusterId: 'cluster-6', assignedTo: 'jchen', priority: 'critical', recommendation: 'review_now', status: 'assigned', createdAt: ago(17), updatedAt: ago(0.3) },
-  { id: 'review-7', clusterId: 'cluster-7', assignedTo: 'agarcia', priority: 'high', recommendation: 'reprice', status: 'assigned', createdAt: ago(11), updatedAt: ago(2) },
-  { id: 'review-8', clusterId: 'cluster-8', priority: 'low', recommendation: 'monitor', status: 'unassigned', createdAt: ago(19), updatedAt: ago(4) },
-  { id: 'review-9', clusterId: 'cluster-9', priority: 'low', recommendation: 'no_action', status: 'dismissed', createdAt: ago(21), updatedAt: ago(6) },
-  { id: 'review-10', clusterId: 'cluster-10', assignedTo: 'mwilliams', priority: 'critical', recommendation: 'escalate', status: 'reviewing', createdAt: ago(10), updatedAt: ago(0.4) },
-  { id: 'review-11', clusterId: 'cluster-11', priority: 'medium', recommendation: 'monitor', status: 'unassigned', createdAt: ago(15), updatedAt: ago(5) },
-  { id: 'review-12', clusterId: 'cluster-12', assignedTo: 'agarcia', priority: 'medium', recommendation: 'widen', status: 'assigned', createdAt: ago(8), updatedAt: ago(2.5) },
-  { id: 'review-13', clusterId: 'cluster-13', priority: 'low', recommendation: 'monitor', status: 'unassigned', createdAt: ago(19), updatedAt: ago(8) },
-  { id: 'review-14', clusterId: 'cluster-14', assignedTo: 'jchen', priority: 'critical', recommendation: 'limit', status: 'reviewing', createdAt: ago(6), updatedAt: ago(0.6) },
-  { id: 'review-15', clusterId: 'cluster-15', assignedTo: 'mwilliams', priority: 'medium', recommendation: 'monitor', status: 'assigned', createdAt: ago(14), updatedAt: ago(3) },
-  { id: 'review-16', clusterId: 'cluster-16', priority: 'low', recommendation: 'no_action', status: 'unassigned', createdAt: ago(22), updatedAt: ago(10) },
+const mockReviewItems: ReviewItem[] = [
+  { id: 'review-1', clusterId: 'cluster-1', assignedTo: 'jchen', priority: 'critical', recommendation: 'review_now', status: 'reviewing', createdAt: hoursAgo(2), updatedAt: minutesAgo(15) },
+  { id: 'review-2', clusterId: 'cluster-2', assignedTo: 'agarcia', priority: 'high', recommendation: 'limit', status: 'assigned', createdAt: hoursAgo(3), updatedAt: hoursAgo(1) },
+  { id: 'review-3', clusterId: 'cluster-3', priority: 'medium', recommendation: 'monitor', status: 'unassigned', createdAt: hoursAgo(2), updatedAt: minutesAgo(30) },
+  { id: 'review-4', clusterId: 'cluster-4', assignedTo: 'mwilliams', priority: 'high', recommendation: 'reprice', status: 'reviewing', createdAt: hoursAgo(4), updatedAt: hoursAgo(1) },
+  { id: 'review-5', clusterId: 'cluster-5', priority: 'medium', recommendation: 'monitor', status: 'unassigned', createdAt: hoursAgo(8), updatedAt: hoursAgo(3) },
+  { id: 'review-6', clusterId: 'cluster-6', assignedTo: 'jchen', priority: 'critical', recommendation: 'review_now', status: 'assigned', createdAt: hoursAgo(2), updatedAt: minutesAgo(20) },
+  { id: 'review-7', clusterId: 'cluster-7', assignedTo: 'agarcia', priority: 'high', recommendation: 'reprice', status: 'reviewing', createdAt: hoursAgo(5), updatedAt: hoursAgo(2) },
+  { id: 'review-8', clusterId: 'cluster-8', priority: 'low', recommendation: 'monitor', status: 'unassigned', createdAt: hoursAgo(8), updatedAt: hoursAgo(4) },
+  { id: 'review-9', clusterId: 'cluster-9', priority: 'low', recommendation: 'no_action', status: 'dismissed', createdAt: hoursAgo(16), updatedAt: hoursAgo(6) },
+  { id: 'review-10', clusterId: 'cluster-10', assignedTo: 'mwilliams', priority: 'critical', recommendation: 'escalate', status: 'reviewing', createdAt: hoursAgo(2), updatedAt: minutesAgo(15) },
+  { id: 'review-11', clusterId: 'cluster-11', priority: 'medium', recommendation: 'no_action', status: 'unassigned', createdAt: hoursAgo(10), updatedAt: hoursAgo(2) },
+  { id: 'review-12', clusterId: 'cluster-12', assignedTo: 'agarcia', priority: 'medium', recommendation: 'widen', status: 'assigned', createdAt: hoursAgo(6), updatedAt: hoursAgo(1) },
+  { id: 'review-13', clusterId: 'cluster-13', priority: 'low', recommendation: 'no_action', status: 'resolved', createdAt: hoursAgo(18), updatedAt: hoursAgo(5) },
+  { id: 'review-14', clusterId: 'cluster-14', assignedTo: 'jchen', priority: 'critical', recommendation: 'limit', status: 'reviewing', createdAt: hoursAgo(1.5), updatedAt: minutesAgo(10) },
+  { id: 'review-15', clusterId: 'cluster-15', priority: 'medium', recommendation: 'monitor', status: 'unassigned', createdAt: hoursAgo(12), updatedAt: hoursAgo(3) },
+  { id: 'review-16', clusterId: 'cluster-16', assignedTo: 'mwilliams', priority: 'low', recommendation: 'no_action', status: 'resolved', createdAt: hoursAgo(20), updatedAt: hoursAgo(8) },
 ]
 
 // ---------------------------------------------------------------------------
-// Alerts
+// Alerts (20)
 // ---------------------------------------------------------------------------
 
-export const mockAlerts: Alert[] = [
-  { id: 'alert-1', clusterId: 'cluster-1', type: 'stale_line', severity: 'critical', title: 'Stale player props after Brown OUT confirmation', body: 'DraftKings Derrick White O 22.5 pts prop has not repriced since Brown injury confirmed 3 hours ago.', isRead: false, createdAt: ago(2) },
-  { id: 'alert-2', clusterId: 'cluster-1', type: 'edge_spike', severity: 'high', title: 'Edge spike on BOS/MIA alt lines', body: 'Alt spread and alt total markets show 4-6% edge vs model after Brown news.', isRead: false, createdAt: ago(1.5) },
-  { id: 'alert-3', clusterId: 'cluster-6', type: 'contradiction_spike', severity: 'critical', title: 'Contradicting reports on Mahomes availability', body: 'Two tier-2 sources giving opposite signals on QB status. Spread oscillating.', isRead: false, createdAt: ago(1) },
-  { id: 'alert-4', clusterId: 'cluster-6', type: 'exposure_threshold', severity: 'critical', title: 'SNF exposure exceeds threshold', body: 'Combined spread + total + prop exposure on SNF game exceeds $850K. QB uncertainty amplifies risk.', isRead: false, createdAt: ago(0.5) },
-  { id: 'alert-5', clusterId: 'cluster-10', type: 'edge_spike', severity: 'critical', title: 'Fed rate cut market divergence widening', body: 'Polymarket-Betfair gap on June cut now 14 cents. Internal model at 38%. Escalation recommended.', isRead: false, createdAt: ago(0.4) },
-  { id: 'alert-6', clusterId: 'cluster-10', type: 'trust_collapse', severity: 'high', title: 'Narrative trust eroding on June cut', body: 'New data fundamentally contradicts dominant June-cut narrative. Trust in consensus dropping.', isRead: false, createdAt: ago(0.6) },
-  { id: 'alert-7', clusterId: 'cluster-4', type: 'stale_line', severity: 'high', title: 'BOS/MIL total stale after pace shift', body: 'Game total at 222.5 has not adjusted despite two consecutive low-scoring games and model projection.', isRead: false, createdAt: ago(1.5) },
-  { id: 'alert-8', clusterId: 'cluster-14', type: 'exposure_threshold', severity: 'critical', title: 'Oil shock cross-market exposure alert', body: 'Correlated exposure across 6 derivative markets totals $2.4M notional. Limit action recommended.', isRead: false, createdAt: ago(0.8) },
-  { id: 'alert-9', clusterId: 'cluster-14', type: 'edge_spike', severity: 'high', title: 'Derivative markets lagging oil repricing', body: 'Airline earnings and gas price contracts only partially repriced after 8% Brent spike.', isRead: true, createdAt: ago(1.2) },
-  { id: 'alert-10', clusterId: 'cluster-2', type: 'exposure_threshold', severity: 'high', title: 'Correlated prop exposure in DAL/OKC', body: 'Guard minutes uplift creates correlated risk across 14 open player prop markets.', isRead: true, createdAt: ago(2) },
-  { id: 'alert-11', clusterId: 'cluster-7', type: 'stale_line', severity: 'high', title: 'DEN/BUF total ignoring weather data', body: 'Total at 45.5-46 despite NOAA projecting 25mph sustained winds. Historical under rate 78%.', isRead: false, createdAt: ago(2.5) },
-  { id: 'alert-12', clusterId: 'cluster-3', type: 'confidence_upgrade', severity: 'medium', title: 'Social consensus strengthening on Banchero return', body: 'Third beat reporter confirms Banchero expected to start. Confidence rising but official wire silent.', isRead: true, createdAt: ago(1) },
-  { id: 'alert-13', clusterId: 'cluster-11', type: 'contradiction_spike', severity: 'medium', title: 'UK polling divergence at 12-point spread', body: 'YouGov, Ipsos, and Savanta showing wildly different results. Market frozen.', isRead: true, createdAt: ago(4) },
-  { id: 'alert-14', clusterId: 'cluster-12', type: 'review_sla', severity: 'medium', title: 'EO timing review approaching SLA', body: 'Review item for cluster-12 has been in assigned status for 6 hours without resolution.', isRead: false, createdAt: ago(2) },
-  { id: 'alert-15', clusterId: 'cluster-5', type: 'contradiction_spike', severity: 'medium', title: 'Model vs market divergence on DAL/OKC series', body: 'Internal model 14 points above market on DAL series win probability. High contradiction.', isRead: true, createdAt: ago(5) },
-  { id: 'alert-16', clusterId: 'cluster-8', type: 'status_change', severity: 'low', title: 'TNF sharp/public divergence noted', body: 'Sharp-vs-public split on TNF spread flagged for monitoring. No immediate action required.', isRead: true, createdAt: ago(5) },
-  { id: 'alert-17', clusterId: 'cluster-15', type: 'stale_line', severity: 'medium', title: 'BTC/ETF event markets stale', body: 'BTC down 6% but ETF approval and SEC action markets have not moved. Correlation broken.', isRead: false, createdAt: ago(3) },
-  { id: 'alert-18', clusterId: 'cluster-13', type: 'trust_collapse', severity: 'low', title: 'Social sentiment overweight on primary candidate', body: 'Social surge not backed by fundamentals. Trust in social-driven pricing is low.', isRead: true, createdAt: ago(7) },
-  { id: 'alert-19', clusterId: 'cluster-9', type: 'status_change', severity: 'low', title: 'CHI coaching change cluster dismissed', body: 'Review item dismissed — impact is moderate and diffuse. Monitoring only.', isRead: true, createdAt: ago(6) },
-  { id: 'alert-20', clusterId: 'cluster-16', type: 'confidence_upgrade', severity: 'low', title: 'Tech earnings vol thesis confidence stable', body: 'Historical analysis holds but no new catalysts. Low priority.', isRead: true, createdAt: ago(10) },
+const mockAlerts: Alert[] = [
+  { id: 'alert-1', clusterId: 'cluster-1', type: 'stale_line', severity: 'critical', title: 'Player props stale after injury confirmation', body: 'Brown player prop markets have not adjusted 90 minutes after official OUT designation. Exposure concentration in SGP derivatives.', isRead: false, createdAt: minutesAgo(60) },
+  { id: 'alert-2', clusterId: 'cluster-1', type: 'exposure_threshold', severity: 'high', title: 'SGP exposure exceeds threshold', body: 'Same-game parlay derivative exposure on BOS game exceeds risk threshold following lineup change.', isRead: false, createdAt: minutesAgo(45) },
+  { id: 'alert-3', clusterId: 'cluster-2', type: 'edge_spike', severity: 'high', title: 'Correlated prop edge expanding', body: 'Guard minutes projection creates expanding edge across 3 linked prop markets without corresponding limit adjustment.', isRead: false, createdAt: hoursAgo(1) },
+  { id: 'alert-4', clusterId: 'cluster-3', type: 'trust_collapse', severity: 'medium', title: 'Trust score below threshold on lineup cluster', body: 'Cluster trust at 48 driven by reliance on social signals without official confirmation. Consider waiting.', isRead: true, createdAt: minutesAgo(40) },
+  { id: 'alert-5', clusterId: 'cluster-4', type: 'stale_line', severity: 'high', title: 'BOS/MIL total stale vs pace model', body: 'Game total 218.5 diverges 7.2 points from pace-adjusted model projection. No market movement detected.', isRead: false, createdAt: hoursAgo(2) },
+  { id: 'alert-6', clusterId: 'cluster-5', type: 'contradiction_spike', severity: 'medium', title: 'Model-market divergence on DAL/OKC series', body: 'Internal model and market consensus differ by 14 percentage points on series outcome. Driven by injury return assumptions.', isRead: true, createdAt: hoursAgo(4) },
+  { id: 'alert-7', clusterId: 'cluster-6', type: 'status_change', severity: 'critical', title: 'QB availability — status escalated', body: 'Conflicting practice reports elevate uncertainty. Prop markets have zero backup QB pricing. Immediate desk review required.', isRead: false, createdAt: minutesAgo(25) },
+  { id: 'alert-8', clusterId: 'cluster-6', type: 'exposure_threshold', severity: 'critical', title: 'SNF prop exposure unhedged', body: 'Pass yards and TD prop exposure is fully unhedged against backup QB scenario. Exposure sensitivity at 91.', isRead: false, createdAt: minutesAgo(15) },
+  { id: 'alert-9', clusterId: 'cluster-7', type: 'stale_line', severity: 'high', title: 'Weather impact not reflected in DEN/BUF total', body: 'NOAA projects 25+ mph winds. Historical model shows 15-20% scoring reduction. Total unchanged at 44.5.', isRead: false, createdAt: hoursAgo(2) },
+  { id: 'alert-10', clusterId: 'cluster-8', type: 'edge_spike', severity: 'medium', title: 'Sharp-public divergence on TNF', body: 'Line moved 1.5 points against 72% public money. Pattern is typical but no catalyst identified.', isRead: true, createdAt: hoursAgo(5) },
+  { id: 'alert-11', clusterId: 'cluster-10', type: 'confidence_upgrade', severity: 'critical', title: 'Fed rate cut narrative contradicted by data', body: 'Strong jobs report materially shifts rate path. Prediction markets anchored to prior narrative. Escalation recommended.', isRead: false, createdAt: hoursAgo(2) },
+  { id: 'alert-12', clusterId: 'cluster-10', type: 'stale_line', severity: 'high', title: 'Polymarket rate cut pricing stale', body: 'June rate cut at 62% despite employment data contradicting the cut thesis. Institutional flow has repriced.', isRead: false, createdAt: minutesAgo(30) },
+  { id: 'alert-13', clusterId: 'cluster-11', type: 'contradiction_spike', severity: 'high', title: 'UK polling divergence at maximum', body: 'Three polls show directionally opposing results. Contradiction score at 78. Market fragility elevated.', isRead: false, createdAt: hoursAgo(3) },
+  { id: 'alert-14', clusterId: 'cluster-12', type: 'review_sla', severity: 'medium', title: 'Resolution ambiguity review pending', body: 'Executive order timing market has unresolved settlement criteria ambiguity. Legal review recommended.', isRead: true, createdAt: hoursAgo(4) },
+  { id: 'alert-15', clusterId: 'cluster-13', type: 'trust_collapse', severity: 'low', title: 'Social-driven nomination surge lacks fundamentals', body: 'Price movement driven entirely by social sentiment without institutional polling support. Trust at 35.', isRead: true, createdAt: hoursAgo(6) },
+  { id: 'alert-16', clusterId: 'cluster-14', type: 'exposure_threshold', severity: 'critical', title: 'Cross-market oil shock exposure', body: 'Cascading exposure identified across energy, transport, and inflation markets. Combined severity warrants immediate review.', isRead: false, createdAt: minutesAgo(20) },
+  { id: 'alert-17', clusterId: 'cluster-14', type: 'edge_spike', severity: 'high', title: 'Gasoline price market lag', body: 'Gasoline event markets have not adjusted to 8% crude oil spike. Repricing gap is widening.', isRead: false, createdAt: minutesAgo(15) },
+  { id: 'alert-18', clusterId: 'cluster-15', type: 'contradiction_spike', severity: 'medium', title: 'BTC/ETF correlation breakdown', body: 'Historical correlation between BTC price and ETF approval market has dropped from 0.72 to 0.31. Stale pricing possible.', isRead: true, createdAt: hoursAgo(3) },
+  { id: 'alert-19', clusterId: 'cluster-16', type: 'edge_spike', severity: 'low', title: 'Tech earnings vol below historical avg', body: 'Implied volatility at 18% vs 24% historical average. Potential underpricing of earnings uncertainty.', isRead: true, createdAt: hoursAgo(10) },
+  { id: 'alert-20', clusterId: 'cluster-4', type: 'status_change', severity: 'high', title: 'BOS/MIL cluster elevated to REVIEW NOW', body: 'Pace shift evidence density increased. Composite scoring now warrants desk review.', isRead: false, createdAt: hoursAgo(1.5) },
 ]
 
 // ---------------------------------------------------------------------------
-// Audit Records (6-8 per cluster)
+// Audit Records (128 = 8 engines x 16 clusters)
 // ---------------------------------------------------------------------------
 
-function makeAudit(
-  clusterId: string,
-  clusterNum: number,
-  entries: Array<{
-    engine: AuditRecord['engine']
-    action: string
-    reason: string
-    hoursAgo: number
-  }>,
-): AuditRecord[] {
-  return entries.map((e, i) => ({
-    id: `audit-${clusterNum}-${i + 1}`,
-    clusterId,
-    engine: e.engine,
-    action: e.action,
-    reason: e.reason,
-    timestamp: ago(e.hoursAgo),
-    traceHash: `0x${clusterNum.toString(16).padStart(2, '0')}${(i + 1).toString(16).padStart(2, '0')}${Math.random().toString(16).slice(2, 10)}`,
-  }))
+type EngineActions = Record<string, { action: string; reason: string }>
+
+const engineTemplates: Record<number, EngineActions> = {
+  1: {
+    mercury: { action: 'Normalized 6 incoming signals across 3 source classes', reason: 'Injury, status, and movement signals ingested from ESPN, NBA Wire, and Pinnacle' },
+    meteor: { action: 'Formed injury-market lag cluster linking 3 markets', reason: 'Detected unresponsive player prop and SGP markets after official injury confirmation' },
+    comet: { action: 'Reconstructed catalyst chain from injury confirmation to market lag', reason: 'Mapped shootaround absence -> official OUT -> spread adjust -> prop lag sequence' },
+    nebula: { action: 'Assigned high confidence with low fragility based on evidence density', reason: 'Elite-tier source confirmation with 4 supporting evidence items and 1 weak contradiction' },
+    pulsar: { action: 'Detected 1 low-weight contradictory signal from social source', reason: 'Reddit claim of precautionary rest conflicts with official designation' },
+    quasar: { action: 'Elevated vulnerability score to 82 based on market sensitivity analysis', reason: 'SGP and prop exposure concentrations amplify vulnerability beyond spread-only assessment' },
+    aurora: { action: 'Set status to REVIEW NOW based on composite scoring', reason: 'Vulnerability 82 + urgency 78 + confidence 85 exceed review threshold' },
+    heimdall: { action: 'Assigned trust 88 — high source diversity with elite-tier confirmation', reason: '3 source classes contributing; 2 elite-tier official sources anchor trust' },
+  },
+  2: {
+    mercury: { action: 'Normalized 5 incoming signals across 3 source classes', reason: 'Model, analytics, and news signals processed for guard minutes projection' },
+    meteor: { action: 'Formed correlated prop cluster affecting 3 linked markets', reason: 'Points, assists, and threes props identified as insufficiently correlated' },
+    comet: { action: 'Traced catalyst path from overtime probability to minutes expansion', reason: 'Series OT probability drives minutes which drives correlated prop exposure' },
+    nebula: { action: 'Assigned moderate confidence with elevated fragility', reason: 'Strong model support but projection depends on series going to overtime' },
+    pulsar: { action: 'Identified 1 contradictory signal on coaching rotation caps', reason: 'Analytics source suggests coaching may limit minutes even in OT scenarios' },
+    quasar: { action: 'Set vulnerability to 71 based on prop correlation sensitivity', reason: 'Correlated prop exposure creates compounding risk beyond individual market assessment' },
+    aurora: { action: 'Set status to MONITOR CLOSELY with limit recommendation', reason: 'Exposure sensitivity 83 warrants close monitoring; limit reduction advised' },
+    heimdall: { action: 'Assigned trust 72 — solid model backing, limited external confirmation', reason: 'Internal model is primary driver; external sources provide directional support only' },
+  },
+  3: {
+    mercury: { action: 'Normalized 4 incoming signals across 3 source classes', reason: 'Social, market, and news signals ingested for lineup speculation' },
+    meteor: { action: 'Grouped lineup signals with partial market reaction', reason: 'Connected beat reporter rumors with observed total shift at two books' },
+    comet: { action: 'Mapped social rumor propagation to partial market adjustment', reason: 'Timeline shows social -> Reddit -> soft market move without official trigger' },
+    nebula: { action: 'Assigned low confidence due to missing official confirmation', reason: 'Social consensus alone insufficient for high confidence in absence of official source' },
+    pulsar: { action: 'Flagged high contradiction — Pinnacle unmoved against social consensus', reason: 'Sharp market stability directly contradicts beat reporter lineup change claims' },
+    quasar: { action: 'Set vulnerability to 64 reflecting mixed signal quality', reason: 'Moderate vulnerability driven by potential for sudden official confirmation' },
+    aurora: { action: 'Set status to MONITOR CLOSELY pending official confirmation', reason: 'Cannot escalate without elite-tier source; must wait for official lineup release' },
+    heimdall: { action: 'Assigned trust 48 — social-dependent cluster lacks elite anchor', reason: 'No official or elite-tier source in the signal set; trust capped at medium' },
+  },
+  4: {
+    mercury: { action: 'Normalized 4 incoming signals across 3 source classes', reason: 'News, model, and market signals processed for pace shift analysis' },
+    meteor: { action: 'Formed pace-total cluster linking game total and half total', reason: 'Connected coaching comments with model projection and stale market line' },
+    comet: { action: 'Reconstructed catalyst from coaching quotes to model projection gap', reason: 'Practice comments -> scheme analysis -> model recalculation -> stale line identification' },
+    nebula: { action: 'Assigned high confidence based on coaching quote directness', reason: 'Direct quotes from head coach provide strong evidence for intentional pace change' },
+    pulsar: { action: 'Detected 1 weak contradiction from social source', reason: 'Reddit speculation about MIL forcing pace conflicts with BOS coaching intention' },
+    quasar: { action: 'Elevated vulnerability to 77 based on 7.2-point model divergence', reason: 'Large gap between model projection and market line creates significant vulnerability' },
+    aurora: { action: 'Set status to REVIEW NOW with reprice recommendation', reason: 'Model divergence magnitude and coaching evidence density justify immediate reprice review' },
+    heimdall: { action: 'Assigned trust 79 — strong news source with model corroboration', reason: 'Athletic coaching quotes corroborated by internal model; solid multi-source foundation' },
+  },
+  5: {
+    mercury: { action: 'Normalized 3 incoming signals across 3 source classes', reason: 'Model, market, and social signals processed for series price divergence' },
+    meteor: { action: 'Formed model-market divergence cluster on series pricing', reason: 'Identified 14-point probability gap between internal model and consensus market' },
+    comet: { action: 'Traced divergence to differing injury return assumptions', reason: 'Model incorporates accelerated return timeline that market has not adopted' },
+    nebula: { action: 'Assigned low confidence due to high assumption sensitivity', reason: 'Thesis depends on injury return timing — a single update could invalidate or confirm' },
+    pulsar: { action: 'Flagged high contradiction between model and consensus market', reason: 'Contradiction score 72 reflects fundamental disagreement on key input variable' },
+    quasar: { action: 'Set vulnerability to 55 reflecting moderate exposure', reason: 'Series market is lower-volume with limited derivative exposure' },
+    aurora: { action: 'Set status to HOLD pending injury update clarity', reason: 'Cannot act on model divergence until injury return timeline crystallizes' },
+    heimdall: { action: 'Assigned trust 56 — model is strong but market disagreement is meaningful', reason: 'Internal model reliability is high, but consensus market has independent information value' },
+  },
+  6: {
+    mercury: { action: 'Normalized 6 incoming signals across 4 source classes', reason: 'Official, social, news, and analytics signals for QB availability assessment' },
+    meteor: { action: 'Formed QB availability cluster linking spread, props, and moneyline', reason: 'Connected injury report with practice reports and missing backup QB pricing' },
+    comet: { action: 'Mapped ambiguity cascade from conflicting practice reports', reason: 'Official questionable -> limited practice -> conflicting reports -> market uncertainty' },
+    nebula: { action: 'Assigned moderate confidence reflecting genuine ambiguity', reason: 'Conflicting practice reports prevent confident determination of game-time status' },
+    pulsar: { action: 'Detected 2 contradictory signals on practice participation level', reason: 'Two reporters give differing accounts; cannot resolve without official confirmation' },
+    quasar: { action: 'Elevated vulnerability to 86 based on prop exposure gap', reason: 'Zero backup QB prop pricing creates extreme vulnerability if starter is ruled out' },
+    aurora: { action: 'Set status to REVIEW NOW based on urgency and exposure', reason: 'Urgency 88 with exposure sensitivity 91 demand immediate desk attention' },
+    heimdall: { action: 'Assigned trust 62 — official report anchors but conflicts reduce trust', reason: 'Official injury report is reliable but conflicting beat reporter signals erode overall trust' },
+  },
+  7: {
+    mercury: { action: 'Normalized 3 incoming signals across 2 source classes', reason: 'Model and analytics signals processed for weather impact assessment' },
+    meteor: { action: 'Formed weather-total cluster linking game and half totals', reason: 'Connected NOAA forecast with historical scoring model and unchanged market line' },
+    comet: { action: 'Traced stale pricing to weather data not yet propagated to books', reason: 'NOAA update -> historical analysis -> implied total gap -> no market reaction' },
+    nebula: { action: 'Assigned high confidence based on weather data reliability', reason: 'NOAA forecasts at this lead time are highly accurate; historical scoring model is robust' },
+    pulsar: { action: 'No contradictory signals detected', reason: 'All evidence directionally consistent; contradiction score at minimum 18' },
+    quasar: { action: 'Set vulnerability to 68 based on total sensitivity', reason: 'Projected 6-7 point total adjustment represents meaningful vulnerability' },
+    aurora: { action: 'Set status to MONITOR CLOSELY with reprice recommendation', reason: 'High confidence in weather impact supports proactive reprice ahead of market' },
+    heimdall: { action: 'Assigned trust 82 — model-driven with verified external data', reason: 'NOAA data is independently verifiable; internal historical model has strong track record' },
+  },
+  8: {
+    mercury: { action: 'Normalized 4 incoming signals across 3 source classes', reason: 'Analytics, market, and social signals processed for sharp-public divergence' },
+    meteor: { action: 'Formed sharp-public divergence cluster across 2 spread markets', reason: 'Identified opposing Pinnacle and retail spread lines as pattern indicator' },
+    comet: { action: 'Mapped typical sharp-public pattern without clear catalyst', reason: 'Sharp money movement without identifiable news or injury catalyst' },
+    nebula: { action: 'Assigned moderate confidence given pattern recognition', reason: 'Pattern is well-established but 35% historical false positive rate limits confidence' },
+    pulsar: { action: 'Flagged unverified Reddit injury rumor as potential catalyst', reason: 'Social rumor could explain sharp action but reliability is extremely low' },
+    quasar: { action: 'Set vulnerability to 62 based on standard divergence metrics', reason: 'Standard sharp-public divergence magnitude; no amplifying factors identified' },
+    aurora: { action: 'Set status to LOW PRIORITY as monitor-only', reason: 'Pattern alone insufficient for action; await catalyst identification' },
+    heimdall: { action: 'Assigned trust 65 — analytics-driven with social noise', reason: 'Sharp money tracker is reliable for pattern detection; social signal is noise' },
+  },
+  9: {
+    mercury: { action: 'Normalized 3 incoming signals across 3 source classes', reason: 'Official, news, and analytics signals for coaching change impact' },
+    meteor: { action: 'Formed coaching change cluster linking team total and rush props', reason: 'Connected OC change with projected scheme shift and unchanged prop markets' },
+    comet: { action: 'Mapped scheme change expectation to potential prop impact', reason: 'OC firing -> scheme analysis -> projected run-heavy shift -> prop exposure' },
+    nebula: { action: 'Assigned low confidence due to limited interim OC sample', reason: 'New play-caller has zero game data; projections are speculative by nature' },
+    pulsar: { action: 'No strong contradictions but high uncertainty', reason: 'Signals are directionally consistent but confidence in magnitude is low' },
+    quasar: { action: 'Set vulnerability to 59 reflecting moderate uncertainty', reason: 'Prop markets are slow to adjust to scheme changes generally; limited exposure' },
+    aurora: { action: 'Set status to LOW PRIORITY with no action recommended', reason: 'Insufficient data to warrant action; monitor through first game under new coordinator' },
+    heimdall: { action: 'Assigned trust 58 — official confirmation but uncertain impact', reason: 'OC change is confirmed but downstream market impact is highly speculative' },
+  },
+  10: {
+    mercury: { action: 'Normalized 5 incoming signals across 4 source classes', reason: 'Model, market, exchange, and news signals for rate path assessment' },
+    meteor: { action: 'Formed narrative-lag cluster across 3 prediction markets', reason: 'Connected strong jobs data with stale rate cut pricing across Polymarket, PredictIt, Kalshi' },
+    comet: { action: 'Reconstructed catalyst chain from employment data to narrative break', reason: 'BLS report -> consensus beat -> institutional repricing -> prediction market lag -> Fed commentary' },
+    nebula: { action: 'Assigned high confidence based on data strength and institutional flow', reason: 'BLS data is definitive; Betfair institutional flow confirms smart money is repricing' },
+    pulsar: { action: 'Flagged Polymarket stability as potential counter-signal', reason: 'Polymarket not moving could indicate market has discounted the data or is simply slow' },
+    quasar: { action: 'Elevated vulnerability to 88 based on narrative fragility', reason: 'Dominant narrative is anchored on stale data; correction potential is high' },
+    aurora: { action: 'Set status to REVIEW NOW with escalate recommendation', reason: 'Material data shift contradicting consensus narrative with high exposure warrants escalation' },
+    heimdall: { action: 'Assigned trust 76 — strong data source with institutional confirmation', reason: 'BLS data is gold standard; Betfair flow provides institutional confirmation layer' },
+  },
+  11: {
+    mercury: { action: 'Normalized 5 incoming signals across 3 source classes', reason: 'News and market signals processed for UK election polling divergence' },
+    meteor: { action: 'Formed polling divergence cluster across 2 election markets', reason: 'Three contradictory polls create maximum uncertainty in election outcome pricing' },
+    comet: { action: 'Mapped polling release sequence to market volatility spike', reason: 'YouGov -> Survation -> Redfield -> volume spike -> price oscillation -> partial reversion' },
+    nebula: { action: 'Assigned low confidence due to maximum polling contradiction', reason: 'Three polls pointing in three directions makes any directional call low-confidence' },
+    pulsar: { action: 'Flagged 3 mutually contradictory polling signals', reason: 'Contradiction score 78 reflects the extreme divergence across major pollsters' },
+    quasar: { action: 'Set vulnerability to 74 driven by market fragility', reason: 'High fragility score 82 means market could swing significantly on next poll release' },
+    aurora: { action: 'Set status to HOLD until polling convergence', reason: 'No actionable direction; wait for convergence or additional high-quality data' },
+    heimdall: { action: 'Assigned trust 42 — conflicting institutional sources undermine trust', reason: 'Individual pollsters are credible but mutual contradiction collapses aggregate trust' },
+  },
+  12: {
+    mercury: { action: 'Normalized 3 incoming signals across 3 source classes', reason: 'News, market, and social signals for executive order timing assessment' },
+    meteor: { action: 'Formed resolution ambiguity cluster across 3 event markets', reason: 'Connected signing market, implementation market, and legal analysis divergence' },
+    comet: { action: 'Mapped legal risk to settlement window exposure', reason: 'EO signing -> potential injunction -> delayed implementation -> settlement criteria gap' },
+    nebula: { action: 'Assigned moderate confidence reflecting legal uncertainty', reason: 'Legal analysis is credible but injunction outcome is inherently unpredictable' },
+    pulsar: { action: 'Detected contradiction between legal analysis and WH reporter', reason: 'WH correspondent suggests imminent signing while legal analysis warns of implementation delay' },
+    quasar: { action: 'Set vulnerability to 66 based on resolution criteria sensitivity', reason: 'Settlement ambiguity creates binary risk that is difficult to hedge' },
+    aurora: { action: 'Set status to MONITOR CLOSELY with widen recommendation', reason: 'Ambiguity warrants wider spreads to protect against adverse resolution outcome' },
+    heimdall: { action: 'Assigned trust 60 — mixed source quality with legitimate legal concern', reason: 'Legal analysis from The Athletic carries weight; social WH source is less reliable' },
+  },
+  13: {
+    mercury: { action: 'Normalized 3 incoming signals across 2 source classes', reason: 'Social and market signals processed for primary nomination sentiment surge' },
+    meteor: { action: 'Formed social sentiment cluster across 2 prediction markets', reason: 'Connected viral social moment with volume spikes on Polymarket and PredictIt' },
+    comet: { action: 'Traced price movement to social media virality without polling trigger', reason: 'Viral moment -> social surge -> prediction market volume -> price spike -> no polling' },
+    nebula: { action: 'Assigned low confidence due to absent institutional support', reason: 'No major poll shows candidate above 5%; social momentum alone is historically unreliable' },
+    pulsar: { action: 'Flagged manipulation concerns from Reddit analysis', reason: 'Coordinated buying allegations further undermine confidence in organic price discovery' },
+    quasar: { action: 'Set vulnerability to 52 reflecting limited exposure', reason: 'Low overall market exposure limits the practical impact of social-driven mispricing' },
+    aurora: { action: 'Set status to HOLD — insufficient evidence for action', reason: 'Social sentiment without institutional confirmation does not warrant market adjustment' },
+    heimdall: { action: 'Assigned trust 35 — lowest tier, entirely social-driven', reason: 'Zero elite or high-tier sources; entire cluster depends on low-reliability social signals' },
+  },
+  14: {
+    mercury: { action: 'Normalized 5 incoming signals across 4 source classes', reason: 'Exchange, model, news, and market signals for oil shock cascade assessment' },
+    meteor: { action: 'Formed cross-market contagion cluster across 3 correlated markets', reason: 'Oil, gasoline, and inflation markets linked through supply disruption event' },
+    comet: { action: 'Mapped cascading exposure from oil shock through derivative markets', reason: 'Pipeline disruption -> crude spike -> gasoline lag -> inflation market exposure' },
+    nebula: { action: 'Assigned high confidence based on observable price action', reason: 'Crude oil spike is confirmed and measurable; derivative market lag is observable' },
+    pulsar: { action: 'Flagged inflation market stability as potential under-reaction', reason: 'Inflation markets not moving could be rational (temporary shock) or slow (repricing needed)' },
+    quasar: { action: 'Elevated vulnerability to 79 based on cascading exposure', reason: 'Combined notional across 3 market clusters creates elevated aggregate vulnerability' },
+    aurora: { action: 'Set status to REVIEW NOW with limit recommendation', reason: 'Cascading cross-market exposure with confirmed catalyst warrants immediate limit review' },
+    heimdall: { action: 'Assigned trust 75 — strong primary signal with model confirmation', reason: 'Betfair exchange data and internal model agree on cascade path; news corroborates lag' },
+  },
+  15: {
+    mercury: { action: 'Normalized 3 incoming signals across 3 source classes', reason: 'Market, exchange, and model signals for BTC/ETF correlation analysis' },
+    meteor: { action: 'Formed correlation breakdown cluster across 2 crypto markets', reason: 'Connected ETF approval market with BTC spot price divergence' },
+    comet: { action: 'Traced historical correlation breakdown over past week', reason: 'Correlation dropped from 0.72 to 0.31 — BTC down 6% while approval market flat' },
+    nebula: { action: 'Assigned moderate confidence in correlation breakdown persistence', reason: 'Statistical breakdown is clear but could revert if fundamental link re-asserts' },
+    pulsar: { action: 'Flagged divergence between spot and event market as potential stale pricing', reason: 'Either approval market is correctly decoupled or has failed to process BTC signal' },
+    quasar: { action: 'Set vulnerability to 61 reflecting moderate correlation risk', reason: 'If correlation re-asserts, approval market could reprice 8-12 points lower' },
+    aurora: { action: 'Set status to MONITOR CLOSELY pending correlation signal', reason: 'Watch for correlation reversion or further decoupling to inform direction' },
+    heimdall: { action: 'Assigned trust 55 — quantitative basis with uncertain interpretation', reason: 'Correlation data is objective but whether breakdown persists is a judgment call' },
+  },
+  16: {
+    mercury: { action: 'Normalized 3 incoming signals across 3 source classes', reason: 'Model, news, and analytics signals for tech earnings vol assessment' },
+    meteor: { action: 'Formed volatility underpricing cluster across 2 earnings markets', reason: 'Connected low implied vol with regulatory headwinds and historical average gap' },
+    comet: { action: 'Mapped earnings season setup to potential repricing catalyst', reason: 'Low implied vol + regulatory risk + geopolitical tension -> potential vol spike on earnings' },
+    nebula: { action: 'Assigned moderate confidence in underpricing thesis', reason: 'Historical comparison is valid but markets may be correctly pricing a benign environment' },
+    pulsar: { action: 'No direct contradictions but thesis relies on environment assessment', reason: 'Market could be right that headwinds are priced or thesis could be right they are not' },
+    quasar: { action: 'Set vulnerability to 56 reflecting limited immediate risk', reason: 'Underpricing is a latent risk that only materializes on actual earnings releases' },
+    aurora: { action: 'Set status to LOW PRIORITY with no action recommendation', reason: 'No immediate catalyst; monitor as earnings season approaches' },
+    heimdall: { action: 'Assigned trust 70 — solid quantitative basis with model support', reason: 'Implied vs historical vol comparison is objective; interpretation carries moderate uncertainty' },
+  },
 }
 
-export const mockAuditRecords: AuditRecord[] = [
-  // Cluster 1
-  ...makeAudit('cluster-1', 1, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'ESPN injury feed ingested Brown OUT signal', hoursAgo: 3 },
-    { engine: 'meteor', action: 'entity_extracted', reason: 'Extracted Jaylen Brown, BOS, MIA entities from injury signal', hoursAgo: 2.9 },
-    { engine: 'comet', action: 'signal_linked', reason: 'Linked injury signal to BOS/MIA Game 4 event and 3 markets', hoursAgo: 2.8 },
-    { engine: 'nebula', action: 'cluster_created', reason: 'New thesis cluster formed around Brown injury + market staleness', hoursAgo: 2.7 },
-    { engine: 'pulsar', action: 'trust_scored', reason: 'Trust score 88 — elite source, direct official confirmation', hoursAgo: 2.6 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 82 — high due to stale props and confirmed catalyst', hoursAgo: 2.5 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: review_now — confirmed injury with incomplete reprice', hoursAgo: 2.4 },
-    { engine: 'heimdall', action: 'alert_emitted', reason: 'Emitted stale_line alert for DraftKings player props', hoursAgo: 2 },
-  ]),
-  // Cluster 2
-  ...makeAudit('cluster-2', 2, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'Internal model detected guard minutes uplift in DAL/OKC', hoursAgo: 4 },
-    { engine: 'meteor', action: 'entity_extracted', reason: 'Extracted Luka, SGA, DAL, OKC entities', hoursAgo: 3.9 },
-    { engine: 'comet', action: 'signal_linked', reason: 'Linked minutes signal to 3 player prop markets', hoursAgo: 3.8 },
-    { engine: 'nebula', action: 'cluster_created', reason: 'Cluster formed around correlated prop risk from minutes creep', hoursAgo: 3.7 },
-    { engine: 'pulsar', action: 'trust_scored', reason: 'Trust 72 — internal model high, but prop correlation is uncertain', hoursAgo: 3.5 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 71 — meaningful but not confirmed catalyst', hoursAgo: 3.3 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: limit — reduce exposure on correlated props', hoursAgo: 3 },
-  ]),
-  // Cluster 3
-  ...makeAudit('cluster-3', 3, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'Twitter signals ingested from 3 beat reporters on Banchero', hoursAgo: 2 },
-    { engine: 'meteor', action: 'entity_extracted', reason: 'Extracted Paolo Banchero, ORL, CLE entities', hoursAgo: 1.9 },
-    { engine: 'comet', action: 'signal_linked', reason: 'Linked social signals to ORL/CLE spread and moneyline', hoursAgo: 1.8 },
-    { engine: 'nebula', action: 'cluster_created', reason: 'Cluster formed: social consensus vs official wire gap', hoursAgo: 1.7 },
-    { engine: 'pulsar', action: 'trust_scored', reason: 'Trust 48 — social sources medium, official wire contradicts', hoursAgo: 1.5 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 64 — market priced in but unconfirmed', hoursAgo: 1.3 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: monitor — wait for official confirmation', hoursAgo: 1.2 },
-    { engine: 'heimdall', action: 'alert_emitted', reason: 'Confidence upgrade alert as third reporter confirms', hoursAgo: 1 },
-  ]),
-  // Cluster 4
-  ...makeAudit('cluster-4', 4, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'Internal pace model flagged MIL slowdown', hoursAgo: 3 },
-    { engine: 'meteor', action: 'entity_extracted', reason: 'Extracted BOS, MIL entities', hoursAgo: 2.9 },
-    { engine: 'comet', action: 'signal_linked', reason: 'Linked pace signal to BOS/MIL Game 3 total markets', hoursAgo: 2.8 },
-    { engine: 'nebula', action: 'cluster_created', reason: 'Cluster: stale total despite confirmed pace shift', hoursAgo: 2.7 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 77 — model and sharp money aligned on under', hoursAgo: 2.5 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: reprice — strong evidence total is stale', hoursAgo: 2.3 },
-    { engine: 'heimdall', action: 'alert_emitted', reason: 'Stale line alert on BOS/MIL total', hoursAgo: 1.5 },
-  ]),
-  // Cluster 5
-  ...makeAudit('cluster-5', 5, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'Internal model flagged DAL series overpriced at +135', hoursAgo: 6 },
-    { engine: 'nebula', action: 'cluster_created', reason: 'Cluster: model vs market divergence on DAL/OKC series', hoursAgo: 5.8 },
-    { engine: 'pulsar', action: 'trust_scored', reason: 'Trust 56 — high contradiction undermines directional confidence', hoursAgo: 5.5 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 55 — moderate, unclear which side is right', hoursAgo: 5.2 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: monitor — insufficient conviction to act', hoursAgo: 5 },
-    { engine: 'heimdall', action: 'alert_emitted', reason: 'Contradiction spike alert on DAL/OKC series pricing', hoursAgo: 5 },
-  ]),
-  // Cluster 6
-  ...makeAudit('cluster-6', 6, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'NFL wire: Mahomes listed questionable with ankle', hoursAgo: 6 },
-    { engine: 'meteor', action: 'entity_extracted', reason: 'Extracted Mahomes, KC, BUF entities', hoursAgo: 5.9 },
-    { engine: 'comet', action: 'signal_linked', reason: 'Linked QB status to 4 SNF markets including player props', hoursAgo: 5.8 },
-    { engine: 'nebula', action: 'cluster_created', reason: 'Cluster: QB availability ambiguity with high exposure', hoursAgo: 5.5 },
-    { engine: 'pulsar', action: 'trust_scored', reason: 'Trust 62 — official source ambiguous, social sources conflicting', hoursAgo: 3 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 86 — very high due to exposure and uncertainty', hoursAgo: 2 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: review_now — exposure too high for current uncertainty', hoursAgo: 1.5 },
-    { engine: 'heimdall', action: 'alert_emitted', reason: 'Exposure threshold breached on SNF game. Contradiction spike alert.', hoursAgo: 0.5 },
-  ]),
-  // Cluster 7
-  ...makeAudit('cluster-7', 7, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'NOAA weather data ingested via internal model', hoursAgo: 4 },
-    { engine: 'comet', action: 'signal_linked', reason: 'Linked weather signal to DEN/BUF total markets', hoursAgo: 3.8 },
-    { engine: 'nebula', action: 'cluster_created', reason: 'Cluster: weather impact not priced into totals', hoursAgo: 3.5 },
-    { engine: 'pulsar', action: 'trust_scored', reason: 'Trust 82 — NOAA model is reliable, historical data strong', hoursAgo: 3.2 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 68 — clear mispricing but moderate exposure', hoursAgo: 3 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: reprice — data supports lower total', hoursAgo: 2.8 },
-    { engine: 'heimdall', action: 'alert_emitted', reason: 'Stale line alert on DEN/BUF total', hoursAgo: 2.5 },
-  ]),
-  // Cluster 8
-  ...makeAudit('cluster-8', 8, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'Sharp money tracker detected ATL-side dollar flow', hoursAgo: 6 },
-    { engine: 'nebula', action: 'cluster_created', reason: 'Cluster: sharp vs public divergence on TNF', hoursAgo: 5.5 },
-    { engine: 'pulsar', action: 'trust_scored', reason: 'Trust 65 — sharp signal meaningful but line has not moved', hoursAgo: 5 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 62 — divergence present but exposure moderate', hoursAgo: 4.5 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: monitor — sharp signal noted but no action needed', hoursAgo: 4 },
-    { engine: 'heimdall', action: 'alert_emitted', reason: 'Status change alert: sharp/public divergence flagged', hoursAgo: 5 },
-  ]),
-  // Cluster 9
-  ...makeAudit('cluster-9', 9, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'NFL wire confirms CHI OC hire', hoursAgo: 18 },
-    { engine: 'meteor', action: 'entity_extracted', reason: 'Extracted CHI entity', hoursAgo: 17.8 },
-    { engine: 'nebula', action: 'cluster_created', reason: 'Cluster: coaching change scheme ripple on rushing props', hoursAgo: 16 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 59 — moderate impact, diffuse across positions', hoursAgo: 12 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: no_action — impact too diffuse for targeted action', hoursAgo: 10 },
-    { engine: 'heimdall', action: 'alert_emitted', reason: 'Status change: review item dismissed after low impact assessment', hoursAgo: 6 },
-  ]),
-  // Cluster 10
-  ...makeAudit('cluster-10', 10, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'CPI data ingested; model repriced June cut probability', hoursAgo: 1 },
-    { engine: 'meteor', action: 'entity_extracted', reason: 'Extracted Fed, USD entities', hoursAgo: 0.9 },
-    { engine: 'comet', action: 'signal_linked', reason: 'Linked CPI signal to Polymarket, Betfair, PredictIt contracts', hoursAgo: 0.85 },
-    { engine: 'nebula', action: 'cluster_updated', reason: 'Cluster updated with new CPI evidence; urgency increased', hoursAgo: 0.8 },
-    { engine: 'pulsar', action: 'trust_scored', reason: 'Trust 76 — internal model and Betfair aligned, Polymarket lagging', hoursAgo: 0.7 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 88 — highest among active clusters; major repricing gap', hoursAgo: 0.6 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: escalate — narrative lag creating systemic mispricing risk', hoursAgo: 0.5 },
-    { engine: 'heimdall', action: 'alert_emitted', reason: 'Edge spike + trust collapse alerts on June rate cut markets', hoursAgo: 0.4 },
-  ]),
-  // Cluster 11
-  ...makeAudit('cluster-11', 11, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'UK polling data ingested from three sources', hoursAgo: 5 },
-    { engine: 'nebula', action: 'cluster_created', reason: 'Cluster: polling divergence creating conviction collapse', hoursAgo: 4.8 },
-    { engine: 'pulsar', action: 'trust_scored', reason: 'Trust 42 — methodology disagreements undermine all sources', hoursAgo: 4.5 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 74 — high contradiction, market frozen', hoursAgo: 4.2 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: hold — no clear direction, avoid action', hoursAgo: 4 },
-    { engine: 'heimdall', action: 'alert_emitted', reason: 'Contradiction spike alert on UK election markets', hoursAgo: 4 },
-  ]),
-  // Cluster 12
-  ...makeAudit('cluster-12', 12, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'Polymarket spread widening detected on EO contract', hoursAgo: 3 },
-    { engine: 'comet', action: 'signal_linked', reason: 'Linked resolution-ambiguity signals to EO timing markets', hoursAgo: 2.8 },
-    { engine: 'nebula', action: 'cluster_created', reason: 'Cluster: resolution criteria ambiguity risk', hoursAgo: 2.6 },
-    { engine: 'pulsar', action: 'trust_scored', reason: 'Trust 60 — legal sources disagree, no clear authority', hoursAgo: 2.4 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 66 — moderate risk from resolution ambiguity', hoursAgo: 2.2 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: widen — increase spread to account for resolution risk', hoursAgo: 2 },
-    { engine: 'heimdall', action: 'alert_emitted', reason: 'Review SLA alert: assigned item approaching time limit', hoursAgo: 2 },
-  ]),
-  // Cluster 13
-  ...makeAudit('cluster-13', 13, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'Twitter sentiment spike detected on primary candidate', hoursAgo: 10 },
-    { engine: 'nebula', action: 'cluster_created', reason: 'Cluster: social sentiment overweight vs fundamentals', hoursAgo: 9.5 },
-    { engine: 'pulsar', action: 'trust_scored', reason: 'Trust 35 — social-only signal with no fundamental backing', hoursAgo: 9 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 52 — low exposure, low urgency', hoursAgo: 8.5 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: hold — no action on social-only signal', hoursAgo: 8 },
-    { engine: 'heimdall', action: 'alert_emitted', reason: 'Trust collapse alert: social sentiment not backed by fundamentals', hoursAgo: 7 },
-  ]),
-  // Cluster 14
-  ...makeAudit('cluster-14', 14, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'Betfair oil price event markets spiked after OPEC+ announcement', hoursAgo: 2 },
-    { engine: 'meteor', action: 'entity_extracted', reason: 'Extracted OPEC, Brent crude entities', hoursAgo: 1.9 },
-    { engine: 'comet', action: 'signal_linked', reason: 'Linked oil shock to 6 correlated derivative markets', hoursAgo: 1.8 },
-    { engine: 'nebula', action: 'cluster_created', reason: 'Cluster: cross-market contagion from oil shock', hoursAgo: 1.7 },
-    { engine: 'pulsar', action: 'trust_scored', reason: 'Trust 75 — exchange data reliable, contagion model validated', hoursAgo: 1.5 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 79 — high exposure across multiple correlated markets', hoursAgo: 1.3 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: limit — reduce correlated exposure immediately', hoursAgo: 1 },
-    { engine: 'heimdall', action: 'alert_emitted', reason: 'Exposure threshold alert: $2.4M notional across 6 markets', hoursAgo: 0.8 },
-  ]),
-  // Cluster 15
-  ...makeAudit('cluster-15', 15, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'Polymarket BTC ETF contract stasis detected', hoursAgo: 5 },
-    { engine: 'comet', action: 'signal_linked', reason: 'Linked BTC price move to ETF and SEC event markets', hoursAgo: 4.5 },
-    { engine: 'nebula', action: 'cluster_created', reason: 'Cluster: crypto correlation breakdown in event markets', hoursAgo: 4 },
-    { engine: 'pulsar', action: 'trust_scored', reason: 'Trust 55 — model detects breakdown but low liquidity complicates', hoursAgo: 3.5 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 61 — moderate, amplified by low liquidity', hoursAgo: 3.2 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: monitor — watch for liquidity improvement', hoursAgo: 3 },
-  ]),
-  // Cluster 16
-  ...makeAudit('cluster-16', 16, [
-    { engine: 'mercury', action: 'signal_ingested', reason: 'Internal model flagged Q1 tech earnings vol underpricing', hoursAgo: 18 },
-    { engine: 'nebula', action: 'cluster_created', reason: 'Cluster: systematic earnings vol underpricing in tech sector', hoursAgo: 17 },
-    { engine: 'pulsar', action: 'trust_scored', reason: 'Trust 70 — historical analysis strong but not immediately actionable', hoursAgo: 16 },
-    { engine: 'quasar', action: 'vulnerability_scored', reason: 'Vulnerability 56 — present but low urgency', hoursAgo: 15 },
-    { engine: 'aurora', action: 'recommendation_generated', reason: 'Recommendation: no_action — persistent but low-priority edge', hoursAgo: 14 },
-    { engine: 'heimdall', action: 'alert_emitted', reason: 'Confidence upgrade: tech earnings vol thesis remains stable', hoursAgo: 10 },
-  ]),
-]
+const mockAuditRecords: AuditRecord[] = []
+const engines: AuditRecord['engine'][] = ['mercury', 'meteor', 'comet', 'nebula', 'pulsar', 'quasar', 'aurora', 'heimdall']
+
+for (let c = 1; c <= 16; c++) {
+  const tpl = engineTemplates[c]
+  engines.forEach((engine, i) => {
+    const entry = tpl[engine]
+    mockAuditRecords.push({
+      id: `audit-${c}-${engine}`,
+      clusterId: `cluster-${c}`,
+      engine,
+      action: entry.action,
+      reason: entry.reason,
+      timestamp: minutesAgo(60 - i * 5 + c * 2),
+      traceHash: `0x${c.toString(16).padStart(2, '0')}${engine.slice(0, 4)}${Math.random().toString(36).slice(2, 10)}`,
+    })
+  })
+}
 
 // ---------------------------------------------------------------------------
-// Thesis Details (per-cluster metadata + timeline)
+// Thesis Details Map
 // ---------------------------------------------------------------------------
 
-export const mockThesisDetails: Record<
-  string,
-  {
-    recommendationReason: string
-    trustSummary: string
-    contradictionSummary: string
-    timeline: TimelineEvent[]
-  }
-> = {
+export const mockThesisDetails: Record<string, { recommendationReason: string; trustSummary: string; contradictionSummary: string; timeline: TimelineEvent[] }> = {
   'cluster-1': {
-    recommendationReason:
-      'Confirmed injury from an elite source with incomplete market repricing across player props and alt lines. Immediate review is needed to adjust stale markets.',
-    trustSummary:
-      'Trust score is high (88) because the primary signal comes from ESPN, an elite official source. Secondary signals from Pinnacle and internal model reinforce.',
-    contradictionSummary:
-      'Minimal contradiction (22). Only the Twitter sighting of Brown without a brace provides minor pushback, but it does not negate the OUT designation.',
+    recommendationReason: 'Review now — high-trust injury confirmation has not fully propagated through linked player prop and derivative markets. Exposure sensitivity elevated due to same-game parlay concentrations.',
+    trustSummary: 'Trust is elevated because this cluster is supported by official injury report confirmation from ESPN and NBA Wire, corroborated by beat reporter social signals. Source diversity is strong across 3 source classes with minimal contradiction.',
+    contradictionSummary: 'Contradiction pressure is low. One social source suggests the injury may be less severe than reported, but this conflicts with the official designation and carries low weight.',
     timeline: [
-      { ts: ago(6), label: 'Cluster created', detail: 'Nebula formed thesis around Brown injury reports', kind: 'cluster' },
-      { ts: ago(3), label: 'ESPN confirms Brown OUT', detail: 'Official ESPN injury report: right knee contusion, out for Game 4', kind: 'signal' },
-      { ts: ago(2.5), label: 'Pinnacle adjusts spread', detail: 'BOS spread moves from -7 to -5.5', kind: 'market_move' },
-      { ts: ago(2), label: 'Internal model reprices', detail: 'Model projects BOS -4 without Brown', kind: 'signal' },
-      { ts: ago(2), label: 'Stale line alert', detail: 'DraftKings player props flagged as stale', kind: 'alert' },
-      { ts: ago(1.5), label: 'Edge spike detected', detail: 'Alt lines show 4-6% edge vs model', kind: 'alert' },
-      { ts: ago(1), label: 'Beat reporter update', detail: 'Shams reports Brown walking without brace', kind: 'signal' },
-      { ts: ago(0.5), label: 'Review in progress', detail: 'jchen reviewing cluster with review_now recommendation', kind: 'action' },
+      { ts: hoursAgo(4), label: 'Initial social rumor', detail: 'Beat reporter tweets about Brown missing shootaround', kind: 'signal' },
+      { ts: hoursAgo(3), label: 'Spread adjusts', detail: 'Game spread moves from -6.5 to -4.5 at Pinnacle', kind: 'market_move' },
+      { ts: hoursAgo(2.5), label: 'Official confirmation', detail: 'ESPN injury feed confirms Brown listed out', kind: 'signal' },
+      { ts: hoursAgo(2), label: 'Cluster formed', detail: 'METEOR groups injury signals with market lag on props', kind: 'cluster' },
+      { ts: hoursAgo(1.5), label: 'Vulnerability elevated', detail: 'QUASAR raises vulnerability to 82 due to prop market exposure', kind: 'alert' },
+      { ts: hoursAgo(1), label: 'Status: REVIEW NOW', detail: 'AURORA flags for immediate desk review', kind: 'action' },
     ],
   },
   'cluster-2': {
-    recommendationReason:
-      'Guard minutes uplift creates correlated exposure across 14 open player prop markets. Limiting exposure reduces tail risk from simultaneous over-hits.',
-    trustSummary:
-      'Trust is moderate (72). Internal model data is strong, but the correlation thesis across props introduces uncertainty in magnitude.',
-    contradictionSummary:
-      'Moderate contradiction (38). Some props may already reflect minutes shift; market efficiency could be higher than model suggests.',
+    recommendationReason: 'Limit exposure — correlated guard props have compounding risk that exceeds individual market assessment. The correlation gap across points, assists, and threes creates aggregate exposure that is not reflected in per-market limits.',
+    trustSummary: 'Trust is moderate at 72, anchored by internal model projections and sharp money tracker analytics. External confirmation from The Athletic provides directional support but not precise quantification.',
+    contradictionSummary: 'One analytics source argues coaching rotations may cap guard minutes in blowout scenarios, which would dampen the projected minutes expansion. This is a plausible constraint but does not invalidate the core thesis for competitive games.',
     timeline: [
-      { ts: ago(10), label: 'Cluster created', detail: 'Minutes uplift pattern detected in DAL/OKC series', kind: 'cluster' },
-      { ts: ago(4), label: 'Model flags minutes trend', detail: 'Guard minutes +8% above regular-season average', kind: 'signal' },
-      { ts: ago(3), label: 'Sharp action detected', detail: 'Coordinated over action on Luka props across 4 books', kind: 'signal' },
-      { ts: ago(2), label: 'Exposure alert', detail: 'Correlated prop exposure flagged across 14 markets', kind: 'alert' },
-      { ts: ago(1.2), label: 'Review assigned', detail: 'agarcia assigned to review correlated prop risk', kind: 'action' },
+      { ts: hoursAgo(8), label: 'Model run completed', detail: 'Internal model projects 38+ minute average for guards in OT-prone series', kind: 'signal' },
+      { ts: hoursAgo(6), label: 'Athletic analysis published', detail: 'League-wide playoff minutes data confirms trend', kind: 'signal' },
+      { ts: hoursAgo(3), label: 'Correlation gap flagged', detail: 'Sharp money tracker identifies insufficient prop correlation adjustment', kind: 'alert' },
+      { ts: hoursAgo(2), label: 'Cluster formed', detail: 'METEOR links points, assists, and threes props into correlated cluster', kind: 'cluster' },
+      { ts: hoursAgo(1), label: 'Limit recommendation issued', detail: 'AURORA recommends limit reduction on correlated props', kind: 'action' },
     ],
   },
   'cluster-3': {
-    recommendationReason:
-      'Market has priced in Banchero return based on social signals, but the official wire has not confirmed. Monitoring is appropriate until official status drops.',
-    trustSummary:
-      'Trust is low (48) because the thesis rests on social-tier sources. Official wire directly contradicts, creating a trust gap.',
-    contradictionSummary:
-      'High contradiction (61). Beat reporters say he plays; the NBA wire says questionable. Market has sided with social sources, creating reversion risk.',
+    recommendationReason: 'Monitor only — social consensus points to a lineup change but lacks official confirmation. Pinnacle has not moved, suggesting sharp money is skeptical. Action should wait for the official lineup release.',
+    trustSummary: 'Trust is below average at 48, driven entirely by social-tier sources. Two beat reporters agree on the lineup change, but without official confirmation the cluster cannot reach high trust. Pinnacle stability is a meaningful negative signal.',
+    contradictionSummary: 'Contradiction is elevated at 61. The key tension is between beat reporter consensus (supporting lineup change) and Pinnacle holding steady (contradicting it). The sharp market often has better information on lineup decisions.',
     timeline: [
-      { ts: ago(4), label: 'Cluster created', detail: 'Social signals about Banchero return detected', kind: 'cluster' },
-      { ts: ago(2), label: 'Beat reporters tweet', detail: 'Three ORL beat reporters confirm Banchero expected to start', kind: 'signal' },
-      { ts: ago(1.5), label: 'Official wire: questionable', detail: 'NBA wire still lists Banchero as questionable', kind: 'signal' },
-      { ts: ago(1.2), label: 'Line moves', detail: 'Pinnacle moves ORL from +6 to +3.5', kind: 'market_move' },
-      { ts: ago(1), label: 'Confidence upgrade alert', detail: 'Third reporter confirms, confidence rising', kind: 'alert' },
-      { ts: ago(0.8), label: 'Warmup video surfaces', detail: 'Reddit users share unverified warmup video', kind: 'signal' },
+      { ts: minutesAgo(90), label: 'Beat reporter tweets', detail: 'Two reporters independently flag expected lineup swap', kind: 'signal' },
+      { ts: minutesAgo(60), label: 'Social aggregation', detail: 'Reddit thread compiles social signals pointing to change', kind: 'signal' },
+      { ts: minutesAgo(45), label: 'Pinnacle holds', detail: 'Pinnacle spread unchanged — sharp market not convinced', kind: 'market_move' },
+      { ts: minutesAgo(30), label: 'Partial soft adjustment', detail: 'Total shifts 1 point at FanDuel and DraftKings', kind: 'market_move' },
+      { ts: minutesAgo(25), label: 'Cluster formed', detail: 'METEOR groups social signals with partial market movement', kind: 'cluster' },
     ],
   },
   'cluster-4': {
-    recommendationReason:
-      'Strong alignment between internal pace model, coaching analysis, and sharp money on the under. Game total should be repriced 6-7 points lower.',
-    trustSummary:
-      'Trust is solid (79). Internal model, The Athletic analysis, and sharp money all converge. Consensus market stasis is the outlier.',
-    contradictionSummary:
-      'Low contradiction (30). Only the unchanged consensus total contradicts; no fundamental counter-argument has emerged.',
+    recommendationReason: 'Reprice — coaching quotes directly indicate a pace shift and the internal model quantifies a 7.2-point total adjustment. The current line of 218.5 does not reflect the anticipated change to half-court sets.',
+    trustSummary: 'Trust is solid at 79, anchored by direct head coach quotes published by The Athletic and corroborated by internal model analysis. The combination of stated coaching intention and quantitative impact modeling provides a strong foundation.',
+    contradictionSummary: 'Contradiction is low at 30. Only one weak social source (Reddit) argues Milwaukee will push pace regardless of Boston\'s approach. This is speculative and does not account for the home team\'s ability to control tempo.',
     timeline: [
-      { ts: ago(8), label: 'Cluster created', detail: 'Pace shift detected in BOS/MIL series', kind: 'cluster' },
-      { ts: ago(5), label: 'The Athletic analysis', detail: 'Doc Rivers grind-it-out pace confirmed in detailed article', kind: 'signal' },
-      { ts: ago(3), label: 'Model quantifies impact', detail: 'MIL pace down 6.2 possessions per game in series', kind: 'signal' },
-      { ts: ago(2), label: 'Total still stale', detail: 'Consensus total stuck at 222-223', kind: 'market_move' },
-      { ts: ago(1.5), label: 'Sharp under action', detail: '65% of sharp money on under alt totals', kind: 'signal' },
-      { ts: ago(1.5), label: 'Stale line alert', detail: 'BOS/MIL total flagged as stale', kind: 'alert' },
-      { ts: ago(1), label: 'Review in progress', detail: 'mwilliams reviewing with reprice recommendation', kind: 'action' },
+      { ts: hoursAgo(6), label: 'Practice footage surfaces', detail: 'Film shows BOS running half-court sets extensively in practice', kind: 'signal' },
+      { ts: hoursAgo(5), label: 'Coaching quotes published', detail: 'Mazzulla emphasizes half-court execution in post-practice presser', kind: 'signal' },
+      { ts: hoursAgo(3), label: 'Model recalculation', detail: 'Internal model projects 211.3 total under half-court scheme', kind: 'signal' },
+      { ts: hoursAgo(2), label: 'Stale line flagged', detail: 'Pinnacle total at 218.5 identified as unresponsive to pace data', kind: 'alert' },
+      { ts: hoursAgo(1.5), label: 'Cluster elevated', detail: 'AURORA escalates to REVIEW NOW with reprice recommendation', kind: 'action' },
     ],
   },
   'cluster-5': {
-    recommendationReason:
-      'Model diverges 14 points from market on DAL series, but market and exchange data both lean the other way. Insufficient conviction to act; monitoring is prudent.',
-    trustSummary:
-      'Trust is moderate (56). Internal model has high base trust, but the magnitude of disagreement with market reduces net conviction.',
-    contradictionSummary:
-      'High contradiction (72). Model says DAL, market and exchange say OKC. Neither side has a clear edge in supporting evidence.',
+    recommendationReason: 'Monitor — the 14-point probability divergence between internal model and market is significant, but the thesis is highly sensitive to a single variable (injury return timeline). No action until that variable crystallizes.',
+    trustSummary: 'Trust is moderate at 56. The internal model is well-calibrated historically, but the market is pricing different injury assumptions. Neither side can be confidently favored until the return timeline is clarified.',
+    contradictionSummary: 'Contradiction is elevated at 72 because the model and market fundamentally disagree. This is not noise — it reflects a genuine difference in injury return assessment. Beat reporter rehab footage is encouraging but inconclusive.',
     timeline: [
-      { ts: ago(14), label: 'Cluster created', detail: 'Model vs market divergence detected on DAL/OKC series', kind: 'cluster' },
-      { ts: ago(6), label: 'Model flags 14-point gap', detail: 'Internal model: DAL 58% vs market 44%', kind: 'signal' },
-      { ts: ago(5), label: 'Betfair drifts away from DAL', detail: 'Exchange price moves from +120 to +128', kind: 'market_move' },
-      { ts: ago(5), label: 'Contradiction alert', detail: 'Model vs market divergence flagged', kind: 'alert' },
-      { ts: ago(3), label: 'Vegas confirms OKC lean', detail: 'Majority of books favor OKC', kind: 'signal' },
+      { ts: hoursAgo(12), label: 'Model divergence detected', detail: 'Internal model assigns 58% to DAL vs 44% market consensus', kind: 'signal' },
+      { ts: hoursAgo(6), label: 'Model analysis completed', detail: 'Divergence traced to differing injury return assumptions', kind: 'cluster' },
+      { ts: hoursAgo(5), label: 'Market consensus snapshot', detail: 'Consensus tracker confirms OKC -155 across major books', kind: 'market_move' },
+      { ts: hoursAgo(4), label: 'Rehab video surfaces', detail: 'Beat reporter posts video of DAL player doing on-court drills', kind: 'signal' },
+      { ts: hoursAgo(3), label: 'Status set to HOLD', detail: 'AURORA holds cluster pending injury timeline clarification', kind: 'action' },
     ],
   },
   'cluster-6': {
-    recommendationReason:
-      'QB availability is unresolved with conflicting reports, and exposure on the SNF game exceeds $850K across spread, total, and props. Immediate review is critical.',
-    trustSummary:
-      'Trust is moderate (62). Official wire is ambiguous (questionable), and social sources directly conflict with each other.',
-    contradictionSummary:
-      'Moderate contradiction (45). One reporter says Mahomes looks good; another says ankle is not right. Official status is ambiguous.',
+    recommendationReason: 'Review now — the combination of QB availability ambiguity and zero backup QB prop pricing creates extreme exposure risk. Prop markets must be addressed before game-time status decision.',
+    trustSummary: 'Trust is moderate at 62. Official injury report is reliable for the questionable designation, but conflicting practice participation reports from beat reporters reduce certainty about actual game-time availability.',
+    contradictionSummary: 'Contradiction at 45 stems from two reporters giving opposing practice participation accounts. One saw limited participation, another described full involvement. This is the core uncertainty the cluster tracks.',
     timeline: [
-      { ts: ago(18), label: 'Cluster created', detail: 'Mahomes questionable tag detected on NFL wire', kind: 'cluster' },
-      { ts: ago(6), label: 'Official: questionable', detail: 'LP/DNP/LP practice pattern, listed questionable', kind: 'signal' },
-      { ts: ago(3), label: 'Positive practice report', detail: 'RapSheet: Mahomes looked like himself in 11-on-11', kind: 'signal' },
-      { ts: ago(2), label: 'Conflicting report', detail: 'Local reporter: ankle not right, game-time decision', kind: 'signal' },
-      { ts: ago(1), label: 'Line oscillates', detail: 'Pinnacle spread: -3 to -2 to -3', kind: 'market_move' },
-      { ts: ago(0.5), label: 'Sharp money waiting', detail: 'Unusual absence of sharp action on SNF', kind: 'signal' },
-      { ts: ago(0.5), label: 'Exposure breach', detail: 'Combined SNF exposure exceeds $850K threshold', kind: 'alert' },
-      { ts: ago(0.3), label: 'Review escalated', detail: 'jchen assigned critical review', kind: 'action' },
+      { ts: hoursAgo(5), label: 'Injury report released', detail: 'Starting QB listed as questionable with ankle injury', kind: 'signal' },
+      { ts: hoursAgo(4), label: 'Official designation', detail: 'NFL transaction wire confirms questionable status', kind: 'signal' },
+      { ts: hoursAgo(3), label: 'Practice report — limited', detail: 'Reporter A notes QB was limited, did not throw deep', kind: 'signal' },
+      { ts: hoursAgo(2), label: 'Practice report — conflicting', detail: 'Reporter B describes fuller participation than Reporter A', kind: 'signal' },
+      { ts: minutesAgo(45), label: 'Backup QB gap flagged', detail: 'Sharp money tracker identifies zero backup QB prop pricing', kind: 'alert' },
+      { ts: minutesAgo(20), label: 'Status: REVIEW NOW', detail: 'AURORA flags for immediate review based on exposure sensitivity 91', kind: 'action' },
     ],
   },
   'cluster-7': {
-    recommendationReason:
-      'NOAA weather data strongly supports repricing DEN/BUF total downward. Historical under-rate of 78% in similar conditions provides high confidence.',
-    trustSummary:
-      'Trust is high (82). NOAA weather models are reliable, and historical data provides a strong statistical basis.',
-    contradictionSummary:
-      'Very low contradiction (18). No counter-evidence exists; the market simply has not reacted to weather data.',
+    recommendationReason: 'Reprice — NOAA weather data is highly reliable at this forecast window and historical analysis strongly supports a 15-20% scoring reduction. The total at 44.5 is materially stale.',
+    trustSummary: 'Trust is high at 82, built on NOAA weather model data and internal historical scoring analysis. Both sources are objective and verifiable. No reliance on subjective or social signals.',
+    contradictionSummary: 'Contradiction is minimal at 18. No credible source contradicts the weather forecast or the historical scoring impact. The only uncertainty is whether this specific game follows the historical pattern, which is always present but manageable.',
     timeline: [
-      { ts: ago(12), label: 'Cluster created', detail: 'Weather model data flagged for DEN/BUF game', kind: 'cluster' },
-      { ts: ago(4), label: 'NOAA data ingested', detail: '25mph sustained winds, gusts to 40mph projected', kind: 'signal' },
-      { ts: ago(3), label: 'Action Network reports', detail: 'Totals flat despite weather forecast', kind: 'signal' },
-      { ts: ago(2.5), label: 'Stale line alert', detail: 'DEN/BUF total flagged as stale', kind: 'alert' },
-      { ts: ago(2), label: 'Vegas still anchored', detail: 'Consensus shows no movement', kind: 'market_move' },
+      { ts: hoursAgo(7), label: 'Weather watch initiated', detail: 'Early NOAA models suggest potential adverse conditions for BUF game', kind: 'signal' },
+      { ts: hoursAgo(4), label: 'NOAA update', detail: 'Updated forecast: sustained 25-30 mph winds with snow at kickoff', kind: 'signal' },
+      { ts: hoursAgo(3), label: 'Historical analysis run', detail: 'Model projects 15-20% scoring reduction under similar conditions', kind: 'signal' },
+      { ts: hoursAgo(2), label: 'Stale total flagged', detail: 'Market total at 44.5 vs model implied 37-38. No movement at any book.', kind: 'alert' },
+      { ts: hoursAgo(2), label: 'Reprice recommended', detail: 'AURORA sets monitor closely with proactive reprice recommendation', kind: 'action' },
     ],
   },
   'cluster-8': {
-    recommendationReason:
-      'Sharp-vs-public divergence is a monitoring signal, not an action trigger. Line has not moved, suggesting balanced exposure or market resistance.',
-    trustSummary:
-      'Trust is moderate (65). Sharp money signal is meaningful but contradicted by public flow and unmoved line.',
-    contradictionSummary:
-      'Moderate contradiction (55). Sharp money on ATL, public on NO, line unmoved. Classic standoff scenario.',
+    recommendationReason: 'Monitor — the sharp-public divergence is a well-known pattern that typically resolves toward the sharp side, but the 35% historical false positive rate means it is not actionable alone. Watch for a catalyst to emerge.',
+    trustSummary: 'Trust is moderate at 65. The sharp money tracker is a reliable pattern identifier, and consensus public percentage data is solid. However, the absence of an identified catalyst reduces conviction.',
+    contradictionSummary: 'Contradiction at 55 reflects the sharp-public split itself — 72% of public money disagrees with the direction of sharp action. An unverified Reddit injury rumor could explain the sharp movement but carries near-zero reliability.',
     timeline: [
-      { ts: ago(20), label: 'Cluster created', detail: 'Sharp vs public split detected on TNF', kind: 'cluster' },
-      { ts: ago(6), label: 'Sharp flow detected', detail: '72% of dollars on ATL +3.5', kind: 'signal' },
-      { ts: ago(5), label: 'Public consensus noted', detail: '68% of tickets on NO -3.5', kind: 'signal' },
-      { ts: ago(5), label: 'Status change alert', detail: 'Sharp/public divergence flagged', kind: 'alert' },
-      { ts: ago(4), label: 'Line holds', detail: 'Pinnacle unmoved at 3.5', kind: 'market_move' },
+      { ts: hoursAgo(10), label: 'Opening line set', detail: 'TNF game opened at home team -3.0 with balanced action', kind: 'market_move' },
+      { ts: hoursAgo(6), label: 'Sharp action detected', detail: 'Coordinated sharp money begins moving Pinnacle line', kind: 'signal' },
+      { ts: hoursAgo(5), label: 'Public loads opposite side', detail: 'Consensus tracker shows 72% public money on home team', kind: 'signal' },
+      { ts: hoursAgo(4), label: 'Reddit injury rumor', detail: 'Unverified post claims home team starter seen in walking boot', kind: 'signal' },
+      { ts: hoursAgo(3), label: 'Pinnacle at -1.5', detail: 'Line has moved from -3.0 to -1.5 against public money', kind: 'market_move' },
     ],
   },
   'cluster-9': {
-    recommendationReason:
-      'Coaching change impact is real but diffuse across multiple positions. No single market is mispriced enough to warrant targeted action.',
-    trustSummary:
-      'Trust is moderate (58). Official hire is confirmed, but scheme-to-production translation is inherently uncertain.',
-    contradictionSummary:
-      'Moderate contradiction (42). Scheme change could boost run game but hurt passing props. Net direction is unclear.',
+    recommendationReason: 'No action — the offensive coordinator change is confirmed, but the downstream impact on markets is too speculative to act on. Limited sample from the new play-caller means any adjustment would be guesswork.',
+    trustSummary: 'Trust is moderate at 58. The OC change itself is confirmed at the highest reliability tier (NFL transaction wire). The scheme analysis from The Athletic is directionally sound. But impact quantification remains speculative.',
+    contradictionSummary: 'Contradiction at 42 is moderate. No source directly contradicts the OC change or the expected scheme shift. The uncertainty is about magnitude — how much will the scheme actually change and how quickly.',
     timeline: [
-      { ts: ago(22), label: 'Cluster created', detail: 'CHI OC hire detected on NFL wire', kind: 'cluster' },
-      { ts: ago(18), label: 'Hire confirmed', detail: 'NFL wire: gap-scheme specialist hired as OC', kind: 'signal' },
-      { ts: ago(12), label: 'Analysis published', detail: 'The Athletic: scheme change could boost RB production', kind: 'signal' },
-      { ts: ago(8), label: 'Model projects uplift', detail: 'Internal model: CHI rushing props undervalued 4-6%', kind: 'signal' },
-      { ts: ago(6), label: 'Review dismissed', detail: 'Impact assessed as too diffuse for action', kind: 'action' },
+      { ts: hoursAgo(18), label: 'OC fired', detail: 'NFL transaction wire confirms offensive coordinator relieved of duties', kind: 'signal' },
+      { ts: hoursAgo(12), label: 'Scheme analysis published', detail: 'The Athletic projects shift from spread to power run under new OC', kind: 'signal' },
+      { ts: hoursAgo(8), label: 'Props unchanged', detail: 'Vegas Insider notes skill position props have not adjusted', kind: 'market_move' },
+      { ts: hoursAgo(6), label: 'Cluster formed', detail: 'METEOR links coaching change to team total and rush props', kind: 'cluster' },
+      { ts: hoursAgo(6), label: 'No action recommended', detail: 'AURORA sets low priority pending first game under new coordinator', kind: 'action' },
     ],
   },
   'cluster-10': {
-    recommendationReason:
-      'New CPI and jobs data fundamentally shift the rate-cut outlook, but Polymarket still prices June cut at 62%. The 14-cent Polymarket/Betfair gap warrants escalation.',
-    trustSummary:
-      'Trust is solid (76). Internal model and Betfair are aligned on the data shift. Polymarket lag is the trust outlier.',
-    contradictionSummary:
-      'Moderate contradiction (35). Social narrative and Polymarket still lean June cut, but data-driven sources have shifted away.',
+    recommendationReason: 'Escalate — the BLS employment report materially contradicts the dominant June rate cut narrative. Prediction market pricing is anchored to stale expectations while institutional money has begun repricing. Desk-level escalation required.',
+    trustSummary: 'Trust is high at 76, anchored by BLS employment data (the definitive source for labor market conditions) and confirmed by Betfair institutional flow showing smart money repricing the rate path. Fed governor hawkish commentary adds a third confirmation layer.',
+    contradictionSummary: 'Contradiction at 35 is moderate. The primary counter-signal is Polymarket stability itself — if the market is not moving, it may have information or reasoning that justifies the current price. However, institutional flow contradicts this interpretation.',
     timeline: [
-      { ts: ago(11), label: 'Cluster created', detail: 'Fed rate cut narrative monitoring initiated', kind: 'cluster' },
-      { ts: ago(1), label: 'Polymarket stale at 62c', detail: 'June cut contract barely moved despite new data', kind: 'market_move' },
-      { ts: ago(0.8), label: 'Betfair drops to 48c', detail: 'Exchange repricing faster than prediction markets', kind: 'market_move' },
-      { ts: ago(0.6), label: 'Trust collapse alert', detail: 'Narrative trust eroding on June cut consensus', kind: 'alert' },
-      { ts: ago(0.5), label: 'Model: 38% probability', detail: 'Internal macro model drops June cut to 38%', kind: 'signal' },
-      { ts: ago(0.4), label: 'Edge spike alert', detail: 'Polymarket-Betfair gap at 14 cents', kind: 'alert' },
-      { ts: ago(0.4), label: 'Review in progress', detail: 'mwilliams reviewing with escalation recommendation', kind: 'action' },
+      { ts: hoursAgo(3), label: 'Jobs report released', detail: 'BLS: +312K non-farm payrolls, significantly above consensus', kind: 'signal' },
+      { ts: hoursAgo(2), label: 'Polymarket unmoved', detail: 'June rate cut market stable at 62% despite data', kind: 'market_move' },
+      { ts: hoursAgo(1.5), label: 'Cluster formed', detail: 'METEOR identifies narrative lag across 3 prediction markets', kind: 'cluster' },
+      { ts: hoursAgo(1), label: 'Institutional repricing', detail: 'Betfair exchange shows institutional money repricing rate path', kind: 'signal' },
+      { ts: minutesAgo(45), label: 'Fed commentary', detail: 'Two Fed governors make hawkish remarks following data', kind: 'signal' },
+      { ts: minutesAgo(15), label: 'Escalation recommended', detail: 'AURORA recommends desk-level escalation based on composite signals', kind: 'action' },
     ],
   },
   'cluster-11': {
-    recommendationReason:
-      'Extreme polling divergence has destroyed conviction. No clear direction exists, so holding current position is the safest approach.',
-    trustSummary:
-      'Trust is very low (42). All polling sources are contradicting each other on methodology, undermining any single estimate.',
-    contradictionSummary:
-      'Very high contradiction (78). Three major polls with a 12-point spread on the same metric. Fundamental methodological disagreement.',
+    recommendationReason: 'Hold — three major polls released within 24 hours show directionally opposing shifts. No single narrative holds sufficient conviction. Adjusting positions based on any one poll would create unwarranted directional risk.',
+    trustSummary: 'Trust is low at 42 despite each individual pollster having credible methodology. The mutual contradiction among YouGov, Survation, and Redfield collapses aggregate trust because no consistent signal emerges from the data.',
+    contradictionSummary: 'Contradiction is near maximum at 78. YouGov shows Party A surging, Survation shows a narrow race, and Redfield shows Party B gaining. This is the rare scenario where more data actually reduces rather than increases conviction.',
     timeline: [
-      { ts: ago(16), label: 'Cluster created', detail: 'UK election polling divergence detected', kind: 'cluster' },
-      { ts: ago(5), label: 'Markets frozen', detail: 'Labour majority flat at 72-74 cents despite polls', kind: 'market_move' },
-      { ts: ago(4), label: 'Thin liquidity alert', detail: 'Betfair volume drops 40% on UK election', kind: 'alert' },
-      { ts: ago(4), label: 'Contradiction alert', detail: '12-point polling spread flagged', kind: 'alert' },
-      { ts: ago(3), label: 'Methodology debate', detail: 'X/Twitter debate over YouGov vs Ipsos weighting', kind: 'signal' },
+      { ts: hoursAgo(14), label: 'Cluster initialized', detail: 'First poll release triggers cluster creation', kind: 'cluster' },
+      { ts: hoursAgo(10), label: 'YouGov: Party A +6', detail: 'First poll shows strong Party A lead, 3-point swing', kind: 'signal' },
+      { ts: hoursAgo(8), label: 'Survation: Party A +2', detail: 'Second poll contradicts magnitude of YouGov lead', kind: 'signal' },
+      { ts: hoursAgo(6), label: 'Redfield: Party B gains', detail: 'Third poll shows Party B surging — maximum divergence', kind: 'signal' },
+      { ts: hoursAgo(4), label: 'Volume spike', detail: 'Polymarket volume up 340% as traders react to contradictions', kind: 'market_move' },
+      { ts: hoursAgo(2), label: 'Hold recommendation', detail: 'AURORA recommends holding until polling convergence', kind: 'action' },
     ],
   },
   'cluster-12': {
-    recommendationReason:
-      'Resolution ambiguity creates binary risk on the EO timing contract. Widening the spread accounts for the possibility of disputed resolution.',
-    trustSummary:
-      'Trust is moderate (60). The ambiguity is real and confirmed by legal analysts, but no authoritative interpretation has been issued.',
-    contradictionSummary:
-      'Moderate contradiction (48). Signing-ceremony vs Federal-Register interpretations create a genuine ambiguity, not a factual dispute.',
+    recommendationReason: 'Widen spreads — the divergence between signing probability (72%) and implementation probability (55%) reflects genuine legal ambiguity around settlement criteria. Wider spreads protect against adverse resolution outcome.',
+    trustSummary: 'Trust is moderate at 60. The legal analysis from The Athletic is well-sourced and raises legitimate concerns. Polymarket data provides observable price divergence. The White House correspondent rumor adds a social signal but cannot be weighted heavily.',
+    contradictionSummary: 'Contradiction at 48 reflects the tension between an imminent signing (per WH reporter) and potential implementation delay (per legal analysis). Both can be true simultaneously — the EO can be signed quickly but implementation blocked by courts.',
     timeline: [
-      { ts: ago(9), label: 'Cluster created', detail: 'EO timing resolution ambiguity detected', kind: 'cluster' },
-      { ts: ago(3), label: 'Polymarket spread widens', detail: 'Bid-ask to 8 cents on EO contract', kind: 'market_move' },
-      { ts: ago(2.5), label: 'PredictIt diverges', detail: 'PredictIt at 48c vs Polymarket at 55c', kind: 'market_move' },
-      { ts: ago(2), label: 'Legal debate emerges', detail: 'Analysts disagree on "signed" definition', kind: 'signal' },
-      { ts: ago(2), label: 'Review SLA warning', detail: 'Assigned item approaching time limit', kind: 'alert' },
+      { ts: hoursAgo(9), label: 'Legal analysis published', detail: 'Constitutional law experts flag potential injunction risk', kind: 'signal' },
+      { ts: hoursAgo(6), label: 'Cluster formed', detail: 'METEOR connects signing and implementation market divergence', kind: 'cluster' },
+      { ts: hoursAgo(3), label: 'Market divergence widens', detail: 'Signing 72% vs implementation 55% — 17-point gap', kind: 'market_move' },
+      { ts: hoursAgo(1), label: 'WH rumor: signing imminent', detail: 'White House correspondent reports ceremony being planned', kind: 'signal' },
+      { ts: hoursAgo(1), label: 'Widen recommended', detail: 'AURORA recommends wider spreads to address resolution ambiguity', kind: 'action' },
     ],
   },
   'cluster-13': {
-    recommendationReason:
-      'Social sentiment surge has no fundamental backing. The 3-cent market move is likely noise; no action warranted until fundamentals change.',
-    trustSummary:
-      'Trust is very low (35). The thesis rests entirely on social media activity with zero fundamental confirmation.',
-    contradictionSummary:
-      'High contradiction (65). Internal model shows zero change in endorsements, polling, or fundraising — directly contradicting the social signal.',
+    recommendationReason: 'Hold — social media sentiment is not a reliable predictor of primary outcomes. The volume spike on prediction markets lacks institutional polling support. Price movement appears driven by retail social coordination rather than fundamentals.',
+    trustSummary: 'Trust is at its lowest at 35. The entire cluster relies on social-tier sources with no institutional polling, no elite endorsements, and manipulation concerns raised by community analysis. This is the weakest possible signal foundation.',
+    contradictionSummary: 'Contradiction at 65 is driven by the complete absence of supporting institutional data. The social signal says one thing, but every other data source (polls, endorsements, party infrastructure) says another. The contradiction is structural.',
     timeline: [
-      { ts: ago(20), label: 'Cluster created', detail: 'Social sentiment spike on primary candidate detected', kind: 'cluster' },
-      { ts: ago(10), label: 'Twitter surge', detail: 'Candidate X sentiment up 400% on viral thread', kind: 'signal' },
-      { ts: ago(8), label: 'Polymarket ticks up', detail: 'Candidate moves from 5c to 8c', kind: 'market_move' },
-      { ts: ago(7), label: 'Trust collapse alert', detail: 'Social signal not backed by fundamentals', kind: 'alert' },
-      { ts: ago(6), label: 'Model contradicts', detail: 'Internal model: no fundamental change detected', kind: 'signal' },
+      { ts: hoursAgo(20), label: 'Cluster created', detail: 'Monitoring initiated on underdog candidate market', kind: 'cluster' },
+      { ts: hoursAgo(12), label: 'Viral moment', detail: 'Candidate clip generates 2M+ views and trending hashtag', kind: 'signal' },
+      { ts: hoursAgo(8), label: 'Manipulation allegations', detail: 'Reddit thread alleges coordinated prediction market buying', kind: 'signal' },
+      { ts: hoursAgo(5), label: 'PredictIt price doubles', detail: 'Shares double without polling support. Volume spike is anomalous.', kind: 'market_move' },
+      { ts: hoursAgo(5), label: 'Hold maintained', detail: 'AURORA maintains hold — no institutional confirmation', kind: 'action' },
     ],
   },
   'cluster-14': {
-    recommendationReason:
-      'OPEC+ surprise cut has created cross-market contagion with $2.4M notional exposure across 6 derivative markets. Limiting exposure is critical.',
-    trustSummary:
-      'Trust is solid (75). Exchange data confirms the oil shock, and the internal contagion model is well-validated.',
-    contradictionSummary:
-      'Low contradiction (28). Derivative markets have partially repriced, which slightly reduces urgency, but the contagion thesis remains strong.',
+    recommendationReason: 'Limit exposure — the oil shock creates cascading exposure across three correlated market clusters that share a common risk factor. Individual market limits may be appropriate, but aggregate cross-market exposure exceeds tolerance.',
+    trustSummary: 'Trust is high at 75, built on confirmed crude oil price action from Betfair exchange data, internal model cascade analysis, and news corroboration of derivative market lag. The primary signal (supply disruption) is verified.',
+    contradictionSummary: 'Contradiction is low at 28. The oil spike is factual. The only open question is whether derivative markets (gasoline, inflation) should adjust — the inflation market stability could reflect rational assessment that the shock is temporary, which would limit cascade severity.',
     timeline: [
-      { ts: ago(7), label: 'Cluster created', detail: 'Oil shock contagion risk detected', kind: 'cluster' },
-      { ts: ago(2), label: 'Betfair: Brent >$95 jumps', detail: 'Oil price event markets spike after OPEC+ cut', kind: 'market_move' },
-      { ts: ago(1.5), label: 'Contagion model runs', detail: '6 correlated markets identified, $2.4M notional', kind: 'signal' },
-      { ts: ago(1), label: 'Partial repricing', detail: 'Airline earnings and gas price contracts partially adjust', kind: 'market_move' },
-      { ts: ago(0.8), label: 'Exposure threshold breach', detail: '$2.4M cross-market exposure alert', kind: 'alert' },
-      { ts: ago(0.8), label: 'Sharp flow detected', detail: 'Coordinated buying in oil-adjacent event markets', kind: 'signal' },
-      { ts: ago(0.6), label: 'Review assigned', detail: 'jchen assigned critical review with limit recommendation', kind: 'action' },
+      { ts: hoursAgo(2), label: 'Supply disruption reported', detail: 'Major pipeline disruption in Middle East triggers crude spike', kind: 'signal' },
+      { ts: hoursAgo(2), label: 'Brent crude +8%', detail: 'Crude oil jumps to $94.50 on Betfair exchange feed', kind: 'market_move' },
+      { ts: hoursAgo(1.5), label: 'Cascade model run', detail: 'Internal model maps exposure across oil, gas, and inflation markets', kind: 'signal' },
+      { ts: hoursAgo(1), label: 'Gasoline lag identified', detail: 'Gasoline event markets have not adjusted to crude spike', kind: 'alert' },
+      { ts: minutesAgo(30), label: 'Inflation market stable', detail: 'Polymarket inflation markets unchanged — rational or stale?', kind: 'signal' },
+      { ts: minutesAgo(10), label: 'Limit recommended', detail: 'AURORA recommends cross-market limit reduction', kind: 'action' },
     ],
   },
   'cluster-15': {
-    recommendationReason:
-      'BTC/event-market correlation has broken down, but low liquidity makes action risky. Monitoring for liquidity improvement is the right approach.',
-    trustSummary:
-      'Trust is moderate (55). Internal model confirms the correlation breakdown, but low liquidity in event markets complicates interpretation.',
-    contradictionSummary:
-      'Moderate contradiction (52). BTC is down, event markets are flat — could be a lag or could be a genuine decoupling. Unclear.',
+    recommendationReason: 'Monitor — the BTC/ETF approval market correlation breakdown is statistically significant but the interpretation is ambiguous. The approval market may have correctly decoupled from spot price, or it may be stale. Wait for further data.',
+    trustSummary: 'Trust is moderate at 55. The correlation breakdown is objectively measured (from 0.72 to 0.31) and the BTC price drop is factual. However, whether the approval market should follow BTC price is an interpretive question, not a data question.',
+    contradictionSummary: 'Contradiction at 52 reflects the inherent ambiguity. Polymarket elevation at 82% contradicts the BTC price signal. But the approval market may be correct that the regulatory process is on track independent of spot price volatility.',
     timeline: [
-      { ts: ago(15), label: 'Cluster created', detail: 'Crypto correlation monitoring initiated', kind: 'cluster' },
-      { ts: ago(5), label: 'Polymarket stasis', detail: 'BTC ETF approval flat at 68c despite BTC decline', kind: 'market_move' },
-      { ts: ago(4), label: 'Reddit speculation', detail: 'Unsubstantiated SEC timeline change discussion', kind: 'signal' },
-      { ts: ago(3), label: 'Model: correlation broken', detail: 'Historical BTC/ETF-odds correlation has broken down', kind: 'signal' },
-      { ts: ago(3), label: 'Stale line alert', detail: 'BTC/ETF event markets flagged as stale', kind: 'alert' },
+      { ts: hoursAgo(16), label: 'Cluster created', detail: 'Correlation monitoring initiated between BTC and ETF market', kind: 'cluster' },
+      { ts: hoursAgo(6), label: 'ETF market stable at 82%', detail: 'Approval market holds elevated level despite BTC weakness', kind: 'market_move' },
+      { ts: hoursAgo(4), label: 'BTC drops 6%', detail: 'Bitcoin falls from $82k to $77k without clear catalyst', kind: 'signal' },
+      { ts: hoursAgo(3), label: 'Correlation breakdown quantified', detail: 'Internal tracker shows r-value drop from 0.72 to 0.31 over past week', kind: 'signal' },
+      { ts: hoursAgo(3), label: 'Monitor status set', detail: 'AURORA recommends monitoring for correlation reversion signal', kind: 'action' },
     ],
   },
   'cluster-16': {
-    recommendationReason:
-      'Historical vol underpricing is a real pattern but not urgent. No new catalyst has emerged, so no action is needed at this time.',
-    trustSummary:
-      'Trust is solid (70). Historical analysis is robust, but it describes a systematic pattern, not an imminent event.',
-    contradictionSummary:
-      'Low contradiction (32). Current vol pricing is within normal bounds; the underpricing is only apparent against the 5-year average.',
+    recommendationReason: 'No action — while implied volatility sits below historical average, this is a latent risk that only materializes during earnings releases. No immediate catalyst warrants adjustment. Revisit when earnings season begins.',
+    trustSummary: 'Trust is reasonable at 70, based on objective implied-vs-historical volatility comparison from the internal model and supplementary analysis from The Athletic on regulatory headwinds. The quantitative observation is sound even if the timing call is uncertain.',
+    contradictionSummary: 'Contradiction is low at 32. No source argues that implied vol is correctly priced or that headwinds are overstated. The open question is whether the low vol environment persists (markets are right) or corrects (thesis is right).',
     timeline: [
-      { ts: ago(23), label: 'Cluster created', detail: 'Tech earnings vol pattern flagged by model', kind: 'cluster' },
-      { ts: ago(18), label: 'Model: vol underpriced 15%', detail: '7 of 10 years show systematic underpricing', kind: 'signal' },
-      { ts: ago(15), label: 'The Athletic analysis', detail: 'Article confirms event market vol mispricing thesis', kind: 'signal' },
-      { ts: ago(12), label: 'Vegas: AAPL at 72%', detail: 'Direction pricing normal, vol is the anomaly', kind: 'market_move' },
-      { ts: ago(10), label: 'Confidence stable', detail: 'Thesis holds but no new catalyst', kind: 'alert' },
+      { ts: hoursAgo(22), label: 'Cluster created', detail: 'Earnings season vol monitoring initiated', kind: 'cluster' },
+      { ts: hoursAgo(12), label: 'Vol comparison flagged', detail: 'Implied vol 18% vs 24% historical avg — 6-point gap', kind: 'signal' },
+      { ts: hoursAgo(10), label: 'Regulatory analysis', detail: 'The Athletic highlights pending antitrust and AI regulation', kind: 'signal' },
+      { ts: hoursAgo(8), label: 'Market check', detail: 'Earnings beat rate market at 62% with low volume. Complacent.', kind: 'market_move' },
+      { ts: hoursAgo(8), label: 'No action set', detail: 'AURORA sets low priority — monitor through earnings season', kind: 'action' },
     ],
   },
+}
+
+// ---------------------------------------------------------------------------
+// Exports
+// ---------------------------------------------------------------------------
+
+export {
+  mockSources,
+  mockClusters,
+  mockMarkets,
+  mockSignals,
+  mockEvidence,
+  mockExposure,
+  mockReviewItems,
+  mockAlerts,
+  mockAuditRecords,
 }

@@ -12,7 +12,7 @@ interface TrustPanelProps {
 }
 
 const sourceTypeColors: Record<string, string> = {
-  official: 'bg-sky-500/15 text-sky-400 border-sky-500/30',
+  official: 'bg-[#2d7ff9]/15 text-[#2d7ff9] border-[#2d7ff9]/30',
   market: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
   news: 'bg-slate-500/15 text-slate-400 border-slate-500/30',
   social: 'bg-amber-500/15 text-amber-400 border-amber-500/30',

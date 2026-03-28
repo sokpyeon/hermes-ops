@@ -20,7 +20,7 @@ export function SearchBar({ placeholder = 'Search...', value, onChange }: Search
         placeholder={placeholder}
         className={cn(
           'w-full rounded-lg border border-[#1e293b] bg-[#0a0f1a] py-2 pl-9 pr-3 text-sm text-white placeholder-[#475569]',
-          'outline-none transition-colors focus:border-[#38bdf8]'
+          'outline-none transition-colors focus:border-[#2d7ff9]'
         )}
       />
     </div>

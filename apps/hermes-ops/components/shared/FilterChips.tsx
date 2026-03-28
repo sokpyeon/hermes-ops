@@ -28,7 +28,7 @@ export function FilterChips({ options, selected, onChange }: FilterChipsProps) {
             className={cn(
               'rounded-full border px-3 py-1 text-xs font-medium transition-colors',
               isActive
-                ? 'border-[#38bdf8]/40 bg-[#38bdf8]/15 text-[#38bdf8]'
+                ? 'border-[#2d7ff9]/40 bg-[#2d7ff9]/15 text-[#2d7ff9]'
                 : 'border-[#1e293b] bg-[#0a0f1a] text-[#64748b] hover:border-[#334155] hover:text-[#94a3b8]'
             )}
           >

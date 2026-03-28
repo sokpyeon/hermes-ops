@@ -6,6 +6,7 @@ import { RecommendationBadge } from '@/components/shared/RecommendationBadge'
 import { TrustIndicator } from '@/components/shared/TrustIndicator'
 import { ContradictionChip } from '@/components/shared/ContradictionChip'
 import { LoadingState } from '@/components/shared/LoadingState'
+import { useQueueStore } from '@/lib/store'
 import {
   X,
   UserPlus,
@@ -58,9 +59,19 @@ const queueStatusConfig: Record<string, { label: string; dotColor: string; textC
   dismissed: { label: 'DISMISSED', dotColor: 'bg-gray-500', textColor: 'text-gray-500' },
 }
 
+const actionStatusLabels: Record<string, { label: string; dotColor: string; textColor: string }> = {
+  assigned: { label: 'ASSIGNED TO YOU', dotColor: 'bg-blue-400', textColor: 'text-blue-400' },
+  escalated: { label: 'ESCALATED', dotColor: 'bg-amber-400', textColor: 'text-amber-400' },
+  reviewed: { label: 'REVIEWED', dotColor: 'bg-emerald-400', textColor: 'text-emerald-400' },
+  dismissed: { label: 'DISMISSED', dotColor: 'bg-gray-500', textColor: 'text-gray-500' },
+}
+
 export function QueueContextDrawer({ item, onClose }: QueueContextDrawerProps) {
   const [thesis, setThesis] = useState<ThesisData | null>(null)
   const [loading, setLoading] = useState(true)
+  const { actions, assignToSelf, escalate, markReviewed, dismiss } = useQueueStore()
+
+  const currentAction = actions[item.id]
 
   useEffect(() => {
     setLoading(true)
@@ -74,7 +85,9 @@ export function QueueContextDrawer({ item, onClose }: QueueContextDrawerProps) {
   }, [item.clusterId])
 
   const priority = priorityConfig[item.priority] ?? priorityConfig.low
-  const queueStatus = queueStatusConfig[item.status] ?? queueStatusConfig.unassigned
+  const effectiveStatus = currentAction
+    ? actionStatusLabels[currentAction.action]
+    : (queueStatusConfig[item.status] ?? queueStatusConfig.unassigned)
 
   return (
     <div className="w-[380px] shrink-0 border-l border-[#1e293b] bg-[#111827] overflow-y-auto">
@@ -108,9 +121,9 @@ export function QueueContextDrawer({ item, onClose }: QueueContextDrawerProps) {
         >
           {priority.label}
         </span>
-        <span className={cn('inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider', queueStatus.textColor)}>
-          <span className={cn('h-1.5 w-1.5 rounded-full', queueStatus.dotColor)} />
-          {queueStatus.label}
+        <span className={cn('inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider', effectiveStatus.textColor)}>
+          <span className={cn('h-1.5 w-1.5 rounded-full', effectiveStatus.dotColor)} />
+          {effectiveStatus.label}
         </span>
         <RecommendationBadge
           recommendation={item.recommendation as Parameters<typeof RecommendationBadge>[0]['recommendation']}
@@ -158,7 +171,14 @@ export function QueueContextDrawer({ item, onClose }: QueueContextDrawerProps) {
         <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
           Assignment
         </p>
-        {item.assignedTo ? (
+        {currentAction?.action === 'assigned' ? (
+          <div className="flex items-center gap-2">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2d7ff9]/20 text-[10px] font-semibold text-[#2d7ff9]">
+              OP
+            </span>
+            <span className="text-xs text-[#94a3b8]">You (Operator)</span>
+          </div>
+        ) : item.assignedTo ? (
           <div className="flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1e293b] text-[10px] font-semibold text-[#94a3b8]">
               {item.assignedTo.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)}
@@ -172,22 +192,42 @@ export function QueueContextDrawer({ item, onClose }: QueueContextDrawerProps) {
 
       {/* Actions */}
       <div className="space-y-2 px-4 py-4">
-        <button className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#1e293b] bg-[#0f1729] px-3 py-2 text-xs font-medium text-[#38bdf8] transition-colors hover:bg-[#1a2332]">
-          <UserPlus className="h-3.5 w-3.5" />
-          Assign to Self
-        </button>
-        <button className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#1e293b] bg-[#0f1729] px-3 py-2 text-xs font-medium text-[#f59e0b] transition-colors hover:bg-[#1a2332]">
-          <AlertTriangle className="h-3.5 w-3.5" />
-          Escalate
-        </button>
-        <button className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#1e293b] bg-[#0f1729] px-3 py-2 text-xs font-medium text-[#22c55e] transition-colors hover:bg-[#1a2332]">
-          <CheckCircle className="h-3.5 w-3.5" />
-          Mark Reviewed
-        </button>
-        <button className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#1e293b] bg-[#0f1729] px-3 py-2 text-xs font-medium text-[#ef4444] transition-colors hover:bg-[#1a2332]">
-          <XCircle className="h-3.5 w-3.5" />
-          Dismiss
-        </button>
+        {currentAction ? (
+          <div className="rounded-lg border border-[#1e293b] bg-[#0f1729] px-3 py-3 text-center text-xs text-[#94a3b8]">
+            Action taken: <span className="font-semibold text-[#e2e8f0]">{currentAction.action}</span>
+          </div>
+        ) : (
+          <>
+            <button
+              onClick={() => assignToSelf(item.id)}
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#1e293b] bg-[#0f1729] px-3 py-2 text-xs font-medium text-[#2d7ff9] transition-colors hover:bg-[#1a2332]"
+            >
+              <UserPlus className="h-3.5 w-3.5" />
+              Assign to Self
+            </button>
+            <button
+              onClick={() => escalate(item.id)}
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#1e293b] bg-[#0f1729] px-3 py-2 text-xs font-medium text-[#f59e0b] transition-colors hover:bg-[#1a2332]"
+            >
+              <AlertTriangle className="h-3.5 w-3.5" />
+              Escalate
+            </button>
+            <button
+              onClick={() => markReviewed(item.id)}
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#1e293b] bg-[#0f1729] px-3 py-2 text-xs font-medium text-[#22c55e] transition-colors hover:bg-[#1a2332]"
+            >
+              <CheckCircle className="h-3.5 w-3.5" />
+              Mark Reviewed
+            </button>
+            <button
+              onClick={() => dismiss(item.id)}
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#1e293b] bg-[#0f1729] px-3 py-2 text-xs font-medium text-[#ef4444] transition-colors hover:bg-[#1a2332]"
+            >
+              <XCircle className="h-3.5 w-3.5" />
+              Dismiss
+            </button>
+          </>
+        )}
       </div>
 
       {/* Link to full thesis */}
