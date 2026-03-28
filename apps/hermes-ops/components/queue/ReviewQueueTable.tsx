@@ -25,10 +25,10 @@ interface ReviewQueueTableProps {
 }
 
 const priorityConfig: Record<string, { label: string; color: string }> = {
-  critical: { label: 'CRITICAL', color: 'bg-red-500/20 text-red-400 border-red-500/30' },
-  high: { label: 'HIGH', color: 'bg-orange-500/20 text-orange-400 border-orange-500/30' },
-  medium: { label: 'MEDIUM', color: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30' },
-  low: { label: 'LOW', color: 'bg-blue-500/20 text-blue-400 border-blue-500/30' },
+  critical: { label: 'CRITICAL', color: 'bg-[#7f2927] text-[#ff9993]' },
+  high: { label: 'HIGH', color: 'bg-[#2A9D8F]/10 text-[#2A9D8F]' },
+  medium: { label: 'MEDIUM', color: 'bg-[#1d2637] text-[#a2abc1]' },
+  low: { label: 'LOW', color: 'bg-[#0a2a5e] text-[#4895EF]' },
 }
 
 const queueStatusConfig: Record<string, { label: string; dotColor: string; textColor: string }> = {
@@ -59,9 +59,9 @@ function timeAgo(date: string): string {
 
 function slaStatus(date: string): { label: string; color: string } {
   const hours = (BASE_TIME - new Date(date).getTime()) / 3600000
-  if (hours > 4) return { label: 'OVERDUE', color: '#ef4444' }
-  if (hours > 2) return { label: 'AGING', color: '#f59e0b' }
-  return { label: 'OK', color: '#22c55e' }
+  if (hours > 4) return { label: 'OVERDUE', color: '#ee7d77' }
+  if (hours > 2) return { label: 'AGING', color: '#e8a020' }
+  return { label: 'OK', color: '#20c472' }
 }
 
 function getInitials(name: string): string {
@@ -77,17 +77,17 @@ export function ReviewQueueTable({ items, selectedId, onSelect }: ReviewQueueTab
   const { actions, assignToSelf, escalate, markReviewed, dismiss } = useQueueStore()
 
   return (
-    <div className="overflow-hidden rounded-lg border border-[#1e293b] bg-[#0f1729]">
+    <div className="overflow-hidden border border-[#3f485a]/15 bg-[#141a25]">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-[#1e293b] text-left">
-            <th className="px-4 py-3 text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">Priority</th>
-            <th className="px-4 py-3 text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">Title</th>
-            <th className="px-4 py-3 text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">Assigned</th>
-            <th className="px-4 py-3 text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">Recommendation</th>
-            <th className="px-4 py-3 text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">Status</th>
-            <th className="px-4 py-3 text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">SLA</th>
-            <th className="px-4 py-3 text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">Actions</th>
+          <tr className="border-b border-[#3f485a]/15 bg-[#18202e] text-left">
+            <th className="px-4 py-3 text-[0.6875rem] font-bold uppercase tracking-widest text-[#a2abc1]">Priority</th>
+            <th className="px-4 py-3 text-[0.6875rem] font-bold uppercase tracking-widest text-[#a2abc1]">Title</th>
+            <th className="px-4 py-3 text-[0.6875rem] font-bold uppercase tracking-widest text-[#a2abc1]">Assigned</th>
+            <th className="px-4 py-3 text-[0.6875rem] font-bold uppercase tracking-widest text-[#a2abc1]">Recommendation</th>
+            <th className="px-4 py-3 text-[0.6875rem] font-bold uppercase tracking-widest text-[#a2abc1]">Status</th>
+            <th className="px-4 py-3 text-[0.6875rem] font-bold uppercase tracking-widest text-[#a2abc1]">SLA</th>
+            <th className="px-4 py-3 text-[0.6875rem] font-bold uppercase tracking-widest text-[#a2abc1]">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -105,10 +105,10 @@ export function ReviewQueueTable({ items, selectedId, onSelect }: ReviewQueueTab
               <tr
                 key={item.id}
                 className={cn(
-                  'cursor-pointer border-b border-[#1e293b] transition-colors',
+                  'cursor-pointer border-b border-[#3f485a]/15 transition-colors',
                   isSelected
-                    ? 'bg-[#1a2332] border-l-2 border-l-[#2d7ff9]'
-                    : 'hover:bg-[#111d2e]'
+                    ? 'bg-[#1d2637] border-l-2 border-l-[#a4c9ff]'
+                    : 'hover:bg-[#1d2637]'
                 )}
                 onClick={() => onSelect(isSelected ? null : item.id)}
               >
@@ -116,7 +116,7 @@ export function ReviewQueueTable({ items, selectedId, onSelect }: ReviewQueueTab
                 <td className="px-4 py-3">
                   <span
                     className={cn(
-                      'inline-flex rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider',
+                      'inline-flex px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider',
                       priority.color
                     )}
                   >
@@ -126,9 +126,9 @@ export function ReviewQueueTable({ items, selectedId, onSelect }: ReviewQueueTab
 
                 {/* Title */}
                 <td className="px-4 py-3">
-                  <span className="font-medium text-[#e2e8f0]">{item.clusterTitle ?? 'Untitled'}</span>
+                  <span className="font-medium text-[#dce5fd]">{item.clusterTitle ?? 'Untitled'}</span>
                   {item.clusterCategory && (
-                    <span className="ml-2 text-[10px] uppercase tracking-wider text-[#475569]">
+                    <span className="ml-2 text-[10px] uppercase tracking-wider text-[#3f485a]">
                       {item.clusterCategory}
                     </span>
                   )}
@@ -138,20 +138,20 @@ export function ReviewQueueTable({ items, selectedId, onSelect }: ReviewQueueTab
                 <td className="px-4 py-3">
                   {itemAction?.action === 'assigned' ? (
                     <div className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2d7ff9]/20 text-[10px] font-semibold text-[#2d7ff9]">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#a4c9ff]/20 text-[10px] font-semibold text-[#a4c9ff]">
                         OP
                       </span>
-                      <span className="text-xs text-[#2d7ff9]">You</span>
+                      <span className="text-xs text-[#a4c9ff]">You</span>
                     </div>
                   ) : item.assignedTo ? (
                     <div className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1e293b] text-[10px] font-semibold text-[#94a3b8]">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3f485a] text-[10px] font-semibold text-[#a2abc1]">
                         {getInitials(item.assignedTo)}
                       </span>
-                      <span className="text-xs text-[#94a3b8]">{item.assignedTo}</span>
+                      <span className="text-xs text-[#a2abc1]">{item.assignedTo}</span>
                     </div>
                   ) : (
-                    <span className="text-xs text-[#475569]">Unassigned</span>
+                    <span className="text-xs text-[#3f485a]">Unassigned</span>
                   )}
                 </td>
 
@@ -173,7 +173,7 @@ export function ReviewQueueTable({ items, selectedId, onSelect }: ReviewQueueTab
                 {/* SLA */}
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-[#94a3b8]">{timeAgo(item.createdAt)}</span>
+                    <span className="text-xs text-[#a2abc1]">{timeAgo(item.createdAt)}</span>
                     <span
                       className="text-[10px] font-bold uppercase tracking-wider"
                       style={{ color: sla.color }}
@@ -186,33 +186,33 @@ export function ReviewQueueTable({ items, selectedId, onSelect }: ReviewQueueTab
                 {/* Actions */}
                 <td className="px-4 py-3">
                   {hasAction ? (
-                    <span className="text-[10px] text-[#64748b]">Done</span>
+                    <span className="text-[10px] text-[#a2abc1]">Done</span>
                   ) : (
                     <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
                       <button
                         onClick={() => assignToSelf(item.id)}
-                        className="rounded p-1 text-[#64748b] transition-colors hover:bg-[#1e293b] hover:text-[#2d7ff9]"
+                        className="p-1 text-[#a2abc1] transition-colors hover:bg-[#3f485a] hover:text-[#a4c9ff]"
                         title="Assign to self"
                       >
                         <UserPlus className="h-3.5 w-3.5" />
                       </button>
                       <button
                         onClick={() => escalate(item.id)}
-                        className="rounded p-1 text-[#64748b] transition-colors hover:bg-[#1e293b] hover:text-[#f59e0b]"
+                        className="p-1 text-[#a2abc1] transition-colors hover:bg-[#3f485a] hover:text-[#e8a020]"
                         title="Escalate"
                       >
                         <AlertTriangle className="h-3.5 w-3.5" />
                       </button>
                       <button
                         onClick={() => markReviewed(item.id)}
-                        className="rounded p-1 text-[#64748b] transition-colors hover:bg-[#1e293b] hover:text-[#22c55e]"
+                        className="p-1 text-[#a2abc1] transition-colors hover:bg-[#3f485a] hover:text-[#20c472]"
                         title="Mark reviewed"
                       >
                         <CheckCircle className="h-3.5 w-3.5" />
                       </button>
                       <button
                         onClick={() => dismiss(item.id)}
-                        className="rounded p-1 text-[#64748b] transition-colors hover:bg-[#1e293b] hover:text-[#ef4444]"
+                        className="p-1 text-[#a2abc1] transition-colors hover:bg-[#3f485a] hover:text-[#ee7d77]"
                         title="Dismiss"
                       >
                         <XCircle className="h-3.5 w-3.5" />

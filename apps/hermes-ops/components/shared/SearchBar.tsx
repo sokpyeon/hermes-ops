@@ -9,18 +9,18 @@ interface SearchBarProps {
   onChange: (value: string) => void
 }
 
-export function SearchBar({ placeholder = 'Search...', value, onChange }: SearchBarProps) {
+export function SearchBar({ placeholder = 'SEARCH...', value, onChange }: SearchBarProps) {
   return (
     <div className="relative">
-      <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748b]" />
+      <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a2abc1]" />
       <input
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         className={cn(
-          'w-full rounded-lg border border-[#1e293b] bg-[#0a0f1a] py-2 pl-9 pr-3 text-sm text-white placeholder-[#475569]',
-          'outline-none transition-colors focus:border-[#2d7ff9]'
+          'w-full bg-[#1d2637] border-none py-2 pl-9 pr-3 text-[0.6875rem] font-bold text-[#dce5fd] placeholder-[#6c768a] uppercase',
+          'outline-none transition-colors focus:ring-1 focus:ring-[#a4c9ff]'
         )}
       />
     </div>

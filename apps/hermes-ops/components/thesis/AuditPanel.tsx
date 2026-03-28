@@ -11,10 +11,10 @@ const engineColors: Record<string, string> = {
   meteor: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
   comet: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30',
   nebula: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
-  pulsar: 'bg-red-500/15 text-red-400 border-red-500/30',
+  pulsar: 'bg-[#ee7d77]/15 text-[#ee7d77] border-[#ee7d77]/30',
   quasar: 'bg-orange-500/15 text-orange-400 border-orange-500/30',
-  aurora: 'bg-yellow-500/15 text-yellow-400 border-yellow-500/30',
-  heimdall: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+  aurora: 'bg-[#e8a020]/15 text-[#e8a020] border-[#e8a020]/30',
+  heimdall: 'bg-[#20c472]/15 text-[#20c472] border-[#20c472]/30',
 }
 
 function formatTs(ts: string): string {
@@ -45,7 +45,7 @@ export function AuditPanel({ audit }: AuditPanelProps) {
   if (engines.length === 0) {
     return (
       <PanelShell title="ENGINE AUDIT TRAIL">
-        <p className="text-xs text-[#475569]">No audit records</p>
+        <p className="text-xs text-[#3f485a]">No audit records</p>
       </PanelShell>
     )
   }
@@ -57,7 +57,7 @@ export function AuditPanel({ audit }: AuditPanelProps) {
           <div key={engine}>
             <span
               className={cn(
-                'mb-1.5 inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider',
+                'mb-1.5 inline-flex items-center border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider',
                 engineColors[engine] ?? 'bg-slate-500/15 text-slate-400 border-slate-500/30'
               )}
             >
@@ -67,20 +67,20 @@ export function AuditPanel({ audit }: AuditPanelProps) {
               {grouped[engine].map((record) => (
                 <div
                   key={record.id}
-                  className="rounded border border-[#1e293b] bg-[#0d1117] p-2"
+                  className="border border-[#3f485a]/15 bg-[#0b0e14] p-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-[#e2e8f0]">
+                    <span className="text-xs text-[#dce5fd]">
                       {record.action}
                     </span>
-                    <span className="text-[10px] text-[#475569]">
+                    <span className="text-[10px] text-[#3f485a]">
                       {formatTs(record.timestamp)}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-[11px] text-[#64748b]">
+                  <p className="mt-0.5 text-[11px] text-[#6c768a]">
                     {record.reason}
                   </p>
-                  <span className="mt-0.5 inline-block font-mono text-[10px] text-[#475569]">
+                  <span className="mt-0.5 inline-block font-mono text-[10px] text-[#3f485a]">
                     {truncateHash(record.traceHash)}
                   </span>
                 </div>

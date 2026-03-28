@@ -24,45 +24,45 @@ function timeAgo(date: string): string {
 export function MarketRadarTable({ items }: MarketRadarTableProps) {
   const router = useRouter()
   return (
-    <div className="overflow-hidden rounded-lg border border-[#1e293b] bg-[#111827]">
+    <div className="overflow-hidden border border-[#3f485a]/15 bg-[#141a25]">
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead>
-            <tr className="bg-[#0a0f1a]">
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+            <tr className="bg-[#0b0e14]">
+              <th className="px-3 py-2.5 text-left text-[0.6875rem] uppercase tracking-widest font-bold text-[#a2abc1]">
                 Status
               </th>
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <th className="px-3 py-2.5 text-left text-[0.6875rem] uppercase tracking-widest font-bold text-[#a2abc1]">
                 Title
               </th>
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <th className="px-3 py-2.5 text-left text-[0.6875rem] uppercase tracking-widest font-bold text-[#a2abc1]">
                 League
               </th>
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <th className="px-3 py-2.5 text-left text-[0.6875rem] uppercase tracking-widest font-bold text-[#a2abc1]">
                 Vuln
               </th>
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <th className="px-3 py-2.5 text-left text-[0.6875rem] uppercase tracking-widest font-bold text-[#a2abc1]">
                 Urgency
               </th>
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <th className="px-3 py-2.5 text-left text-[0.6875rem] uppercase tracking-widest font-bold text-[#a2abc1]">
                 Conf
               </th>
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <th className="px-3 py-2.5 text-left text-[0.6875rem] uppercase tracking-widest font-bold text-[#a2abc1]">
                 Contra
               </th>
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <th className="px-3 py-2.5 text-left text-[0.6875rem] uppercase tracking-widest font-bold text-[#a2abc1]">
                 Trust
               </th>
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <th className="px-3 py-2.5 text-left text-[0.6875rem] uppercase tracking-widest font-bold text-[#a2abc1]">
                 Exposure
               </th>
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <th className="px-3 py-2.5 text-left text-[0.6875rem] uppercase tracking-widest font-bold text-[#a2abc1]">
                 Action
               </th>
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <th className="px-3 py-2.5 text-left text-[0.6875rem] uppercase tracking-widest font-bold text-[#a2abc1]">
                 Updated
               </th>
-              <th className="px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+              <th className="px-3 py-2.5 text-left text-[0.6875rem] uppercase tracking-widest font-bold text-[#a2abc1]">
                 Ops
               </th>
             </tr>
@@ -71,7 +71,7 @@ export function MarketRadarTable({ items }: MarketRadarTableProps) {
             {items.map((item) => (
               <tr
                 key={item.id}
-                className="border-b border-[#1e293b] transition-colors hover:bg-[#1a2332] cursor-pointer"
+                className="border-b border-[#3f485a]/15 transition-colors hover:bg-[#1d2637] cursor-pointer h-[44px]"
                 onClick={() => router.push(`/thesis/${item.id}`)}
               >
                 <td className="px-3 py-2.5">
@@ -80,13 +80,13 @@ export function MarketRadarTable({ items }: MarketRadarTableProps) {
                 <td className="px-3 py-2.5">
                   <Link
                     href={`/thesis/${item.id}`}
-                    className="text-sm font-medium text-[#e2e8f0] hover:text-[#2d7ff9] transition-colors"
+                    className="text-sm font-medium text-[#dce5fd] hover:text-[#a4c9ff] transition-colors"
                   >
                     {item.title}
                   </Link>
                 </td>
                 <td className="px-3 py-2.5">
-                  <span className="rounded bg-[#1e293b] px-2 py-0.5 text-xs text-[#94a3b8]">
+                  <span className="bg-[#3f485a]/15 px-2 py-0.5 text-xs text-[#a2abc1]">
                     {item.category}
                   </span>
                 </td>
@@ -111,28 +111,28 @@ export function MarketRadarTable({ items }: MarketRadarTableProps) {
                 <td className="px-3 py-2.5">
                   <RecommendationBadge recommendation={item.recommendation} />
                 </td>
-                <td className="px-3 py-2.5 text-xs text-[#64748b] whitespace-nowrap">
+                <td className="px-3 py-2.5 text-xs text-[#a2abc1] whitespace-nowrap">
                   {timeAgo(item.updatedAt)}
                 </td>
                 <td className="px-3 py-2.5">
                   <div className="flex items-center gap-1">
                     <button
                       onClick={(e) => e.stopPropagation()}
-                      className="rounded p-1 text-[#64748b] transition-colors hover:bg-[#1e293b] hover:text-[#2d7ff9]"
+                      className="p-1 text-[#6c768a] transition-colors hover:bg-[#3f485a]/15 hover:text-[#a4c9ff]"
                       title="Assign"
                     >
                       <UserPlus className="h-3.5 w-3.5" />
                     </button>
                     <button
                       onClick={(e) => e.stopPropagation()}
-                      className="rounded p-1 text-[#64748b] transition-colors hover:bg-[#1e293b] hover:text-[#2d7ff9]"
+                      className="p-1 text-[#6c768a] transition-colors hover:bg-[#3f485a]/15 hover:text-[#a4c9ff]"
                       title="Monitor"
                     >
                       <Eye className="h-3.5 w-3.5" />
                     </button>
                     <button
                       onClick={(e) => e.stopPropagation()}
-                      className="rounded p-1 text-[#64748b] transition-colors hover:bg-[#1e293b] hover:text-amber-400"
+                      className="p-1 text-[#6c768a] transition-colors hover:bg-[#3f485a]/15 hover:text-amber-400"
                       title="Escalate"
                     >
                       <AlertTriangle className="h-3.5 w-3.5" />
@@ -143,7 +143,7 @@ export function MarketRadarTable({ items }: MarketRadarTableProps) {
             ))}
             {items.length === 0 && (
               <tr>
-                <td colSpan={12} className="px-3 py-8 text-center text-sm text-[#64748b]">
+                <td colSpan={12} className="px-3 py-8 text-center text-sm text-[#a2abc1]">
                   No clusters match the current filters.
                 </td>
               </tr>

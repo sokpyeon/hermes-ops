@@ -7,39 +7,38 @@ interface TrustIndicatorProps {
 }
 
 function getTrustLabel(score: number): string {
-  if (score >= 80) return 'High Integrity'
-  if (score >= 60) return 'Strong'
-  if (score >= 40) return 'Limited'
-  return 'Weak'
+  if (score >= 80) return 'HIGH'
+  if (score >= 60) return 'STRONG'
+  if (score >= 40) return 'LIMITED'
+  return 'LOW'
 }
 
 function getTrustColor(score: number): { bar: string; text: string } {
-  if (score >= 80) return { bar: 'bg-[#2d7ff9]', text: 'text-[#2d7ff9]' }
-  if (score >= 60) return { bar: 'bg-emerald-500', text: 'text-emerald-400' }
-  if (score >= 40) return { bar: 'bg-yellow-500', text: 'text-yellow-400' }
-  return { bar: 'bg-red-500', text: 'text-red-400' }
+  if (score >= 80) return { bar: 'bg-[#2A9D8F]', text: 'text-[#2A9D8F]' }
+  if (score >= 60) return { bar: 'bg-[#a4c9ff]', text: 'text-[#a4c9ff]' }
+  if (score >= 40) return { bar: 'bg-[#e8a020]', text: 'text-[#e8a020]' }
+  return { bar: 'bg-[#ee7d77]', text: 'text-[#ee7d77]' }
 }
 
 export function TrustIndicator({ score, showLabel = true, size = 'sm' }: TrustIndicatorProps) {
   const label = getTrustLabel(score)
   const colors = getTrustColor(score)
   const barHeight = size === 'sm' ? 'h-1.5' : 'h-2.5'
-  const textSize = size === 'sm' ? 'text-xs' : 'text-sm'
+  const textSize = size === 'sm' ? 'text-[0.625rem]' : 'text-xs'
 
   return (
-    <div className="flex flex-col gap-1">
-      {showLabel && (
-        <div className={cn('flex items-center justify-between', textSize)}>
-          <span className={cn('font-medium', colors.text)}>{label}</span>
-          <span className="text-[#64748b]">{score}</span>
-        </div>
-      )}
-      <div className={cn('w-full overflow-hidden rounded-full bg-[#1e293b]', barHeight)}>
+    <div className="flex items-center gap-2">
+      <div className={cn('w-12 overflow-hidden bg-[#141a25]', barHeight)}>
         <div
-          className={cn('h-full rounded-full transition-all', colors.bar)}
+          className={cn('h-full transition-all', colors.bar)}
           style={{ width: `${Math.min(100, Math.max(0, score))}%` }}
         />
       </div>
+      {showLabel && (
+        <span className={cn('font-bold uppercase', textSize, colors.text)}>
+          {label}
+        </span>
+      )}
     </div>
   )
 }

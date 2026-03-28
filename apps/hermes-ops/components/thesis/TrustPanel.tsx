@@ -12,7 +12,7 @@ interface TrustPanelProps {
 }
 
 const sourceTypeColors: Record<string, string> = {
-  official: 'bg-[#2d7ff9]/15 text-[#2d7ff9] border-[#2d7ff9]/30',
+  official: 'bg-[#a4c9ff]/15 text-[#a4c9ff] border-[#a4c9ff]/30',
   market: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
   news: 'bg-slate-500/15 text-slate-400 border-slate-500/30',
   social: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
@@ -29,19 +29,19 @@ export function TrustPanel({ trustScore, trustSummary, sources, evidence }: Trus
     <PanelShell title="TRUST ASSESSMENT">
       {/* Large trust score */}
       <div className="mb-3 flex items-center gap-3">
-        <span className="text-3xl font-bold text-[#e2e8f0]">{trustScore}</span>
+        <span className="text-3xl font-bold text-[#dce5fd]">{trustScore}</span>
         <div className="flex-1">
           <TrustIndicator score={trustScore} size="md" />
         </div>
       </div>
 
-      <p className="mb-3 text-sm leading-relaxed text-[#94a3b8]">
+      <p className="mb-3 text-sm leading-relaxed text-[#a2abc1]">
         {trustSummary}
       </p>
 
-      <div className="border-t border-[#1e293b] pt-3">
+      <div className="border-t border-[#3f485a]/15 pt-3">
         {/* Source Diversity */}
-        <h4 className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+        <h4 className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#6c768a]">
           Source Diversity
         </h4>
         <div className="mb-3 flex flex-wrap gap-1">
@@ -49,7 +49,7 @@ export function TrustPanel({ trustScore, trustSummary, sources, evidence }: Trus
             <span
               key={type}
               className={cn(
-                'inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase',
+                'inline-flex items-center border px-2 py-0.5 text-[10px] font-medium uppercase',
                 sourceTypeColors[type] ?? 'bg-slate-500/15 text-slate-400 border-slate-500/30'
               )}
             >
@@ -59,17 +59,17 @@ export function TrustPanel({ trustScore, trustSummary, sources, evidence }: Trus
         </div>
 
         {/* Evidence Sufficiency */}
-        <h4 className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+        <h4 className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#6c768a]">
           Evidence Sufficiency
         </h4>
         <div className="flex items-center gap-3">
-          <span className="text-xs text-emerald-400">
+          <span className="text-xs text-[#20c472]">
             {supporting} supporting
           </span>
-          <span className="text-xs text-red-400">
+          <span className="text-xs text-[#ee7d77]">
             {contradicting} contradicting
           </span>
-          <span className="text-xs text-[#475569]">
+          <span className="text-xs text-[#3f485a]">
             {evidence.length - supporting - contradicting} neutral
           </span>
         </div>

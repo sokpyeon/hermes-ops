@@ -12,24 +12,24 @@ function findMarket(markets: Market[], marketId: string): Market | undefined {
 }
 
 function severityColor(severity: number): string {
-  if (severity > 70) return 'bg-red-500'
+  if (severity > 70) return 'bg-[#ee7d77]'
   if (severity > 40) return 'bg-orange-500'
-  if (severity > 20) return 'bg-yellow-500'
-  return 'bg-emerald-500'
+  if (severity > 20) return 'bg-[#e8a020]'
+  return 'bg-[#20c472]'
 }
 
 function severityTextColor(severity: number): string {
-  if (severity > 70) return 'text-red-400'
+  if (severity > 70) return 'text-[#ee7d77]'
   if (severity > 40) return 'text-orange-400'
-  if (severity > 20) return 'text-yellow-400'
-  return 'text-emerald-400'
+  if (severity > 20) return 'text-[#e8a020]'
+  return 'text-[#20c472]'
 }
 
 export function ExposureImpactPanel({ exposure, markets }: ExposureImpactPanelProps) {
   if (exposure.length === 0) {
     return (
       <PanelShell title="EXPOSURE IMPACT">
-        <p className="text-xs text-[#475569]">No exposure data available</p>
+        <p className="text-xs text-[#3f485a]">No exposure data available</p>
       </PanelShell>
     )
   }
@@ -44,21 +44,21 @@ export function ExposureImpactPanel({ exposure, markets }: ExposureImpactPanelPr
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   {market && (
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#94a3b8]">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#a2abc1]">
                       {market.sportsbook}
                     </span>
                   )}
-                  <span className="inline-flex items-center rounded-full bg-[#1e293b] px-1.5 py-0.5 text-[10px] text-[#64748b]">
+                  <span className="inline-flex items-center rounded-full bg-[#3f485a]/15 px-1.5 py-0.5 text-[10px] text-[#6c768a]">
                     {node.exposureType}
                   </span>
                   {market && (
-                    <span className="text-[10px] text-[#475569]">
+                    <span className="text-[10px] text-[#3f485a]">
                       {market.marketType}
                     </span>
                   )}
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] uppercase text-[#64748b]">
+                  <span className="text-[10px] uppercase text-[#6c768a]">
                     {node.direction}
                   </span>
                   <span className={cn('text-xs font-semibold', severityTextColor(node.severity))}>
@@ -66,9 +66,9 @@ export function ExposureImpactPanel({ exposure, markets }: ExposureImpactPanelPr
                   </span>
                 </div>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1e293b]">
+              <div className="h-1.5 w-full overflow-hidden bg-[#3f485a]/15">
                 <div
-                  className={cn('h-full rounded-full transition-all', severityColor(node.severity))}
+                  className={cn('h-full transition-all', severityColor(node.severity))}
                   style={{ width: `${Math.min(100, node.severity)}%` }}
                 />
               </div>

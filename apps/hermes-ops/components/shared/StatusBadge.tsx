@@ -9,28 +9,28 @@ interface StatusBadgeProps {
 const statusConfig: Record<Status, { label: string; color: string; dotColor: string }> = {
   review_now: {
     label: 'REVIEW NOW',
-    color: 'bg-red-500/15 text-red-400 border-red-500/30',
-    dotColor: 'bg-red-500',
+    color: 'bg-[#7f2927] text-[#ff9993]',
+    dotColor: 'bg-[#ee7d77]',
   },
   monitor_closely: {
     label: 'MONITOR',
-    color: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
-    dotColor: 'bg-amber-500',
+    color: 'bg-[#e8a020]/20 text-[#e8a020]',
+    dotColor: 'bg-[#e8a020]',
   },
   low_priority: {
     label: 'LOW PRIORITY',
-    color: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
-    dotColor: 'bg-indigo-500',
+    color: 'bg-[#0a2a5e] text-[#4895EF]',
+    dotColor: 'bg-[#4895EF]',
   },
   hold: {
     label: 'HOLD',
-    color: 'bg-slate-500/15 text-slate-400 border-slate-500/30',
-    dotColor: 'bg-slate-500',
+    color: 'bg-[#1d2637] text-[#a2abc1] border border-[#3f485a]/30',
+    dotColor: 'bg-[#6c768a]',
   },
   reject: {
     label: 'REJECT',
-    color: 'bg-gray-700/30 text-gray-400 border-gray-600/30',
-    dotColor: 'bg-gray-500',
+    color: 'bg-[#1d2637] text-[#6c768a]',
+    dotColor: 'bg-[#3f485a]',
   },
 }
 
@@ -40,11 +40,11 @@ export function StatusBadge({ status }: StatusBadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider',
+        'inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider',
         config.color
       )}
     >
-      <span className={cn('h-1.5 w-1.5 rounded-full', config.dotColor)} />
+      <span className={cn('h-1.5 w-1.5', config.dotColor)} />
       {config.label}
     </span>
   )

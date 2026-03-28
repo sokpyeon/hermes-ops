@@ -46,8 +46,8 @@ export default function QueuePage() {
     <div className="flex h-full">
       <div className={`flex-1 space-y-4 p-6 ${selectedId ? 'pr-0' : ''}`}>
         <div className="flex items-center justify-between">
-          <h1 className="text-lg font-semibold text-[#e2e8f0]">Review Queue</h1>
-          <span className="text-xs text-[#64748b] uppercase tracking-wider">
+          <h1 className="text-2xl font-medium tracking-tight text-[#dce5fd] uppercase">Review Queue</h1>
+          <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-[#a2abc1]">
             {data.items.length} items
           </span>
         </div>

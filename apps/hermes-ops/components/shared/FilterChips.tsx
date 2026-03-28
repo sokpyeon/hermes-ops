@@ -18,7 +18,7 @@ export function FilterChips({ options, selected, onChange }: FilterChipsProps) {
   }
 
   return (
-    <div className="flex flex-wrap gap-1.5">
+    <div className="flex flex-wrap gap-1">
       {options.map((option) => {
         const isActive = selected.includes(option.value)
         return (
@@ -26,10 +26,10 @@ export function FilterChips({ options, selected, onChange }: FilterChipsProps) {
             key={option.value}
             onClick={() => toggle(option.value)}
             className={cn(
-              'rounded-full border px-3 py-1 text-xs font-medium transition-colors',
+              'px-3 py-1 text-[0.625rem] font-bold uppercase tracking-wider transition-colors',
               isActive
-                ? 'border-[#2d7ff9]/40 bg-[#2d7ff9]/15 text-[#2d7ff9]'
-                : 'border-[#1e293b] bg-[#0a0f1a] text-[#64748b] hover:border-[#334155] hover:text-[#94a3b8]'
+                ? 'bg-[#1d2637] text-[#a4c9ff]'
+                : 'text-[#a2abc1] hover:bg-[#1d2637]'
             )}
           >
             {option.label}

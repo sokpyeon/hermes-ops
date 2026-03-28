@@ -45,10 +45,10 @@ interface QueueContextDrawerProps {
 }
 
 const priorityConfig: Record<string, { label: string; color: string }> = {
-  critical: { label: 'CRITICAL', color: 'bg-red-500/20 text-red-400 border-red-500/30' },
-  high: { label: 'HIGH', color: 'bg-orange-500/20 text-orange-400 border-orange-500/30' },
-  medium: { label: 'MEDIUM', color: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30' },
-  low: { label: 'LOW', color: 'bg-blue-500/20 text-blue-400 border-blue-500/30' },
+  critical: { label: 'CRITICAL', color: 'bg-[#7f2927] text-[#ff9993]' },
+  high: { label: 'HIGH', color: 'bg-[#2A9D8F]/10 text-[#2A9D8F]' },
+  medium: { label: 'MEDIUM', color: 'bg-[#1d2637] text-[#a2abc1]' },
+  low: { label: 'LOW', color: 'bg-[#0a2a5e] text-[#4895EF]' },
 }
 
 const queueStatusConfig: Record<string, { label: string; dotColor: string; textColor: string }> = {
@@ -90,32 +90,32 @@ export function QueueContextDrawer({ item, onClose }: QueueContextDrawerProps) {
     : (queueStatusConfig[item.status] ?? queueStatusConfig.unassigned)
 
   return (
-    <div className="w-[380px] shrink-0 border-l border-[#1e293b] bg-[#111827] overflow-y-auto">
+    <div className="w-[380px] shrink-0 border-l border-[#3f485a]/15 bg-[#141a25] overflow-y-auto">
       {/* Header */}
-      <div className="flex items-start justify-between border-b border-[#1e293b] p-4">
+      <div className="flex items-start justify-between border-b border-[#3f485a]/15 p-4">
         <div className="min-w-0 flex-1">
-          <h2 className="text-sm font-semibold text-[#e2e8f0] leading-tight">
+          <h2 className="text-sm font-semibold text-[#dce5fd] leading-tight">
             {item.clusterTitle ?? 'Untitled'}
           </h2>
           {item.clusterCategory && (
-            <span className="mt-1 inline-block text-[10px] uppercase tracking-wider text-[#475569]">
+            <span className="mt-1 inline-block text-[10px] uppercase tracking-wider text-[#3f485a]">
               {item.clusterCategory}
             </span>
           )}
         </div>
         <button
           onClick={onClose}
-          className="ml-2 shrink-0 rounded p-1 text-[#64748b] transition-colors hover:bg-[#1e293b] hover:text-[#e2e8f0]"
+          className="ml-2 shrink-0 p-1 text-[#a2abc1] transition-colors hover:bg-[#3f485a] hover:text-[#dce5fd]"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
       {/* Badges */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-[#1e293b] px-4 py-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[#3f485a]/15 px-4 py-3">
         <span
           className={cn(
-            'inline-flex rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider',
+            'inline-flex px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider',
             priority.color
           )}
         >
@@ -132,33 +132,33 @@ export function QueueContextDrawer({ item, onClose }: QueueContextDrawerProps) {
 
       {/* Thesis details */}
       {loading ? (
-        <div className="border-b border-[#1e293b] p-4">
+        <div className="border-b border-[#3f485a]/15 p-4">
           <LoadingState message="Loading thesis..." />
         </div>
       ) : thesis ? (
         <>
           {/* Rationale */}
-          <div className="border-b border-[#1e293b] px-4 py-3">
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+          <div className="border-b border-[#3f485a]/15 px-4 py-3">
+            <p className="mb-2 text-[0.6875rem] font-bold uppercase tracking-widest text-[#a2abc1]">
               Rationale
             </p>
-            <p className="text-xs leading-relaxed text-[#94a3b8]">
+            <p className="text-xs leading-relaxed text-[#a2abc1]">
               {thesis.recommendationReason}
             </p>
           </div>
 
           {/* Trust and Contradiction */}
-          <div className="border-b border-[#1e293b] px-4 py-3">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+          <div className="border-b border-[#3f485a]/15 px-4 py-3">
+            <p className="mb-3 text-[0.6875rem] font-bold uppercase tracking-widest text-[#a2abc1]">
               Scores
             </p>
             <div className="space-y-3">
               <div>
-                <p className="mb-1 text-[10px] text-[#475569]">Trust</p>
+                <p className="mb-1 text-[10px] text-[#3f485a]">Trust</p>
                 <TrustIndicator score={thesis.cluster.trustScore} size="sm" />
               </div>
               <div>
-                <p className="mb-1 text-[10px] text-[#475569]">Contradiction</p>
+                <p className="mb-1 text-[10px] text-[#3f485a]">Contradiction</p>
                 <ContradictionChip score={thesis.cluster.contradictionScore} />
               </div>
             </div>
@@ -167,61 +167,61 @@ export function QueueContextDrawer({ item, onClose }: QueueContextDrawerProps) {
       ) : null}
 
       {/* Assignment */}
-      <div className="border-b border-[#1e293b] px-4 py-3">
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+      <div className="border-b border-[#3f485a]/15 px-4 py-3">
+        <p className="mb-2 text-[0.6875rem] font-bold uppercase tracking-widest text-[#a2abc1]">
           Assignment
         </p>
         {currentAction?.action === 'assigned' ? (
           <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2d7ff9]/20 text-[10px] font-semibold text-[#2d7ff9]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#a4c9ff]/20 text-[10px] font-semibold text-[#a4c9ff]">
               OP
             </span>
-            <span className="text-xs text-[#94a3b8]">You (Operator)</span>
+            <span className="text-xs text-[#a2abc1]">You (Operator)</span>
           </div>
         ) : item.assignedTo ? (
           <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1e293b] text-[10px] font-semibold text-[#94a3b8]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3f485a] text-[10px] font-semibold text-[#a2abc1]">
               {item.assignedTo.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)}
             </span>
-            <span className="text-xs text-[#94a3b8]">{item.assignedTo}</span>
+            <span className="text-xs text-[#a2abc1]">{item.assignedTo}</span>
           </div>
         ) : (
-          <span className="text-xs text-[#475569]">Unassigned</span>
+          <span className="text-xs text-[#3f485a]">Unassigned</span>
         )}
       </div>
 
       {/* Actions */}
       <div className="space-y-2 px-4 py-4">
         {currentAction ? (
-          <div className="rounded-lg border border-[#1e293b] bg-[#0f1729] px-3 py-3 text-center text-xs text-[#94a3b8]">
-            Action taken: <span className="font-semibold text-[#e2e8f0]">{currentAction.action}</span>
+          <div className="border border-[#3f485a]/15 bg-[#141a25] px-3 py-3 text-center text-xs text-[#a2abc1]">
+            Action taken: <span className="font-semibold text-[#dce5fd]">{currentAction.action}</span>
           </div>
         ) : (
           <>
             <button
               onClick={() => assignToSelf(item.id)}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#1e293b] bg-[#0f1729] px-3 py-2 text-xs font-medium text-[#2d7ff9] transition-colors hover:bg-[#1a2332]"
+              className="flex w-full items-center justify-center gap-2 border border-[#3f485a]/15 bg-[#141a25] px-3 py-2 text-xs font-medium text-[#a4c9ff] transition-colors hover:bg-[#1d2637]"
             >
               <UserPlus className="h-3.5 w-3.5" />
               Assign to Self
             </button>
             <button
               onClick={() => escalate(item.id)}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#1e293b] bg-[#0f1729] px-3 py-2 text-xs font-medium text-[#f59e0b] transition-colors hover:bg-[#1a2332]"
+              className="flex w-full items-center justify-center gap-2 border border-[#3f485a]/15 bg-[#141a25] px-3 py-2 text-xs font-medium text-[#e8a020] transition-colors hover:bg-[#1d2637]"
             >
               <AlertTriangle className="h-3.5 w-3.5" />
               Escalate
             </button>
             <button
               onClick={() => markReviewed(item.id)}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#1e293b] bg-[#0f1729] px-3 py-2 text-xs font-medium text-[#22c55e] transition-colors hover:bg-[#1a2332]"
+              className="flex w-full items-center justify-center gap-2 border border-[#3f485a]/15 bg-[#141a25] px-3 py-2 text-xs font-medium text-[#20c472] transition-colors hover:bg-[#1d2637]"
             >
               <CheckCircle className="h-3.5 w-3.5" />
               Mark Reviewed
             </button>
             <button
               onClick={() => dismiss(item.id)}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#1e293b] bg-[#0f1729] px-3 py-2 text-xs font-medium text-[#ef4444] transition-colors hover:bg-[#1a2332]"
+              className="flex w-full items-center justify-center gap-2 border border-[#3f485a]/15 bg-[#141a25] px-3 py-2 text-xs font-medium text-[#ee7d77] transition-colors hover:bg-[#1d2637]"
             >
               <XCircle className="h-3.5 w-3.5" />
               Dismiss
@@ -234,7 +234,7 @@ export function QueueContextDrawer({ item, onClose }: QueueContextDrawerProps) {
       <div className="px-4 pb-4">
         <a
           href={`/thesis/${item.clusterId}`}
-          className="flex items-center justify-center gap-2 rounded-lg border border-[#1e293b] px-3 py-2 text-xs font-medium text-[#64748b] transition-colors hover:bg-[#1a2332] hover:text-[#e2e8f0]"
+          className="flex items-center justify-center gap-2 border border-[#3f485a]/15 px-3 py-2 text-xs font-medium text-[#a2abc1] transition-colors hover:bg-[#1d2637] hover:text-[#dce5fd]"
         >
           <ExternalLink className="h-3.5 w-3.5" />
           Full Thesis View

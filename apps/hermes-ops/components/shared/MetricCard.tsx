@@ -10,16 +10,16 @@ interface MetricCardProps {
 }
 
 const variantBorder: Record<string, string> = {
-  default: 'border-[#1e293b]',
-  danger: 'border-red-500/30',
-  warning: 'border-amber-500/30',
-  success: 'border-emerald-500/30',
+  default: 'border-l-[#a4c9ff]',
+  danger: 'border-l-[#ee7d77]',
+  warning: 'border-l-[#e8a020]',
+  success: 'border-l-[#2A9D8F]',
 }
 
 const trendConfig = {
-  up: { icon: TrendingUp, color: 'text-emerald-400' },
-  down: { icon: TrendingDown, color: 'text-red-400' },
-  flat: { icon: Minus, color: 'text-[#64748b]' },
+  up: { icon: TrendingUp, color: 'text-[#20c472]' },
+  down: { icon: TrendingDown, color: 'text-[#ee7d77]' },
+  flat: { icon: Minus, color: 'text-[#6c768a]' },
 }
 
 export function MetricCard({
@@ -34,17 +34,17 @@ export function MetricCard({
   return (
     <div
       className={cn(
-        'rounded-lg border bg-[#111827] p-4',
+        'border-l-4 bg-[#141a25] p-5',
         variantBorder[variant]
       )}
     >
-      <p className="text-xs font-semibold uppercase tracking-wider text-[#64748b]">{label}</p>
-      <div className="mt-1 flex items-end gap-2">
-        <span className="text-2xl font-semibold text-white">{value}</span>
+      <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-[#a2abc1] mb-1">{label}</p>
+      <div className="flex items-baseline gap-2">
+        <span className="text-3xl font-black text-[#dce5fd]">{value}</span>
         {trend && TrendIcon && (
-          <span className={cn('mb-0.5 flex items-center gap-1 text-xs', trendConfig[trend].color)}>
+          <span className={cn('flex items-center gap-1 text-xs', trendConfig[trend].color)}>
             <TrendIcon className="h-3.5 w-3.5" />
-            {trendLabel && <span>{trendLabel}</span>}
+            {trendLabel && <span className="text-[0.625rem] font-bold uppercase">{trendLabel}</span>}
           </span>
         )}
       </div>

@@ -1,80 +1,131 @@
 @import "tailwindcss";
 
 /* ============================================
-   HERMES OPS — Dark Theme
-   Operator intelligence platform aesthetic
+   HERMES OPS — Tactical Brutalism Theme
+   "The Silent Sentinel" — Institutional Control
    ============================================ */
 
 :root {
-  /* Base */
-  --background: #0a0f1a;
-  --surface: #111827;
-  --surface-elevated: #1a2332;
+  /* Surface Hierarchy (Tonal Layering) */
+  --background: #0b0e14;
+  --surface: #0b0e14;
+  --surface-container-low: #0f131c;
+  --surface-container: #141a25;
+  --surface-container-high: #18202e;
+  --surface-container-highest: #1d2637;
 
-  /* Borders */
-  --border: #1e293b;
-  --border-bright: #334155;
+  /* Outline / Ghost Borders */
+  --outline: #6c768a;
+  --outline-variant: #3f485a;
 
-  /* Foreground */
-  --foreground: #e2e8f0;
-  --foreground-muted: #94a3b8;
-  --foreground-dim: #64748b;
+  /* Text */
+  --on-surface: #dce5fd;
+  --on-surface-variant: #a2abc1;
+  --on-background: #dce5fd;
+  --secondary: #939eb4;
+  --secondary-dim: #939eb4;
 
-  /* Accent */
-  --accent: #2d7ff9;
-  --accent-bright: #5a9bfb;
-  --accent-dim: #1a6ae8;
+  /* Primary */
+  --primary: #a4c9ff;
+  --primary-dim: #8bbbff;
+  --primary-container: #004884;
+  --on-primary: #004179;
+  --on-primary-container: #b5d2ff;
 
-  /* Semantic */
-  --danger: #ef4444;
-  --warning: #f59e0b;
-  --success: #22c55e;
-  --info: #6366f1;
+  /* Electric Blue (Action) */
+  --electric-blue: #4895EF;
+
+  /* Tertiary */
+  --tertiary: #2A9D8F;
+  --tertiary-dim: #80e9d9;
+  --tertiary-fixed: #8ff8e7;
+  --on-tertiary: #00685d;
+  --on-tertiary-container: #005e55;
+
+  /* Error */
+  --error: #ee7d77;
+  --error-dim: #bb5551;
+  --error-container: #7f2927;
+  --on-error: #490106;
+  --on-error-container: #ff9993;
+
+  /* Secondary Containers */
+  --secondary-container: #313c4e;
+  --on-secondary-container: #b4c0d6;
+
+  /* Inverse */
+  --inverse-surface: #f9f9ff;
+  --inverse-primary: #0060ae;
+
+  /* Surface tint */
+  --surface-tint: #a4c9ff;
+  --surface-bright: #212c40;
+  --surface-variant: #1d2637;
 
   /* Score colors */
-  --score-critical: #ef4444;
+  --score-critical: #ee7d77;
   --score-high: #f97316;
-  --score-medium: #eab308;
-  --score-low: #22c55e;
-  --score-stable: #2d7ff9;
-
-  /* Status colors */
-  --status-review-now: #ef4444;
-  --status-monitor: #f59e0b;
-  --status-low-priority: #6366f1;
-  --status-hold: #64748b;
-  --status-reject: #374151;
+  --score-medium: #e8a020;
+  --score-low: #20c472;
+  --score-stable: #a4c9ff;
 }
 
 @theme inline {
   /* Fonts */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Inter", var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", var(--font-geist-mono), ui-monospace, monospace;
 
-  /* Base */
+  /* Surface Hierarchy */
   --color-background: var(--background);
   --color-surface: var(--surface);
-  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-variant: var(--surface-variant);
+  --color-surface-tint: var(--surface-tint);
 
-  /* Borders */
-  --color-border: var(--border);
-  --color-border-bright: var(--border-bright);
+  /* Outline / Borders */
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
 
-  /* Foreground */
-  --color-foreground: var(--foreground);
-  --color-foreground-muted: var(--foreground-muted);
-  --color-foreground-dim: var(--foreground-dim);
+  /* Text */
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-on-background: var(--on-background);
+  --color-secondary: var(--secondary);
+  --color-secondary-dim: var(--secondary-dim);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
 
-  /* Accent */
-  --color-accent: var(--accent);
-  --color-accent-bright: var(--accent-bright);
-  --color-accent-dim: var(--accent-dim);
+  /* Primary */
+  --color-primary: var(--primary);
+  --color-primary-dim: var(--primary-dim);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary: var(--on-primary);
+  --color-on-primary-container: var(--on-primary-container);
 
-  /* Semantic */
-  --color-danger: var(--danger);
-  --color-warning: var(--warning);
-  --color-success: var(--success);
-  --color-info: var(--info);
+  /* Electric Blue */
+  --color-electric-blue: var(--electric-blue);
+
+  /* Tertiary */
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-dim: var(--tertiary-dim);
+  --color-tertiary-fixed: var(--tertiary-fixed);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+
+  /* Error */
+  --color-error: var(--error);
+  --color-error-dim: var(--error-dim);
+  --color-error-container: var(--error-container);
+  --color-on-error: var(--on-error);
+  --color-on-error-container: var(--on-error-container);
+
+  /* Inverse */
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-primary: var(--inverse-primary);
 
   /* Scores */
   --color-score-critical: var(--score-critical);
@@ -83,12 +134,28 @@
   --color-score-low: var(--score-low);
   --color-score-stable: var(--score-stable);
 
-  /* Status */
-  --color-status-review-now: var(--status-review-now);
-  --color-status-monitor: var(--status-monitor);
-  --color-status-low-priority: var(--status-low-priority);
-  --color-status-hold: var(--status-hold);
-  --color-status-reject: var(--status-reject);
+  /* Border Radius: Tactical Brutalism = 0px everywhere */
+  --radius-sm: 0px;
+  --radius: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+
+  /* Legacy compat aliases */
+  --color-foreground: var(--on-surface);
+  --color-foreground-muted: var(--on-surface-variant);
+  --color-foreground-dim: var(--outline);
+  --color-accent: var(--primary);
+  --color-accent-bright: var(--primary-dim);
+  --color-accent-dim: var(--primary-container);
+  --color-danger: var(--error);
+  --color-warning: #e8a020;
+  --color-success: #20c472;
+  --color-info: var(--electric-blue);
+  --color-border: var(--outline-variant);
+  --color-border-bright: var(--outline);
 }
 
 /* ============================================
@@ -97,8 +164,27 @@
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  color: var(--on-surface);
+  font-family: "Inter", var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   Tactical Brutalism Utilities
+   ============================================ */
+
+/* Tabular numerals for table cells */
+td, th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Uppercase label utility */
+.label-sm {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 /* ============================================
@@ -107,25 +193,24 @@ body {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--border-bright) transparent;
+  scrollbar-color: var(--outline-variant) transparent;
 }
 
 *::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
 }
 
 *::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--background);
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: var(--border-bright);
-  border-radius: 3px;
+  background-color: var(--outline-variant);
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background-color: var(--foreground-dim);
+  background-color: var(--outline);
 }
 
 /* ============================================
@@ -133,6 +218,30 @@ body {
    ============================================ */
 
 ::selection {
-  background-color: oklch(from var(--accent) l c h / 0.25);
-  color: var(--foreground);
+  background-color: oklch(from var(--primary) l c h / 0.25);
+  color: var(--on-surface);
+}
+
+/* ============================================
+   Range input styling (Admin sliders)
+   ============================================ */
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: var(--outline-variant);
+  height: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 12px;
+  width: 12px;
+  background: var(--primary);
+  margin-top: -5px;
+  border-radius: 0;
 }

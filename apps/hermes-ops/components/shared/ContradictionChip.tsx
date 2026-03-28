@@ -5,12 +5,10 @@ interface ContradictionChipProps {
 }
 
 function getTier(score: number): { label: string; color: string } {
-  if (score >= 75) return { label: 'Severe', color: 'bg-red-500/20 text-red-400 border-red-500/30' }
-  if (score >= 50)
-    return { label: 'High', color: 'bg-orange-500/20 text-orange-400 border-orange-500/30' }
-  if (score >= 25)
-    return { label: 'Moderate', color: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30' }
-  return { label: 'Low', color: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' }
+  if (score >= 75) return { label: 'Severe', color: 'bg-[#7f2927] text-[#ff9993]' }
+  if (score >= 50) return { label: 'High', color: 'bg-[#ee7d77]/20 text-[#ee7d77]' }
+  if (score >= 25) return { label: 'Moderate', color: 'bg-[#e8a020]/20 text-[#e8a020]' }
+  return { label: 'Low', color: 'bg-[#003a2a] text-[#20c472]' }
 }
 
 export function ContradictionChip({ score }: ContradictionChipProps) {
@@ -19,11 +17,11 @@ export function ContradictionChip({ score }: ContradictionChipProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium',
+        'inline-flex items-center gap-1 px-2 py-0.5 text-[0.625rem] font-black uppercase',
         tier.color
       )}
     >
-      <span className="font-semibold">{score}</span>
+      <span>{score}</span>
       <span className="opacity-70">{tier.label}</span>
     </span>
   )

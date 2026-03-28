@@ -30,13 +30,13 @@ export function ContradictionsPanel({
   return (
     <PanelShell title="CONTRADICTIONS & RISKS">
       {contradictionSummary && (
-        <p className="mb-3 text-sm italic text-[#94a3b8]">
+        <p className="mb-3 text-sm italic text-[#a2abc1]">
           {contradictionSummary}
         </p>
       )}
 
       {contradictions.length === 0 ? (
-        <p className="text-xs text-[#475569]">
+        <p className="text-xs text-[#3f485a]">
           No active contradictions detected
         </p>
       ) : (
@@ -46,28 +46,28 @@ export function ContradictionsPanel({
             return (
               <div
                 key={ev.id}
-                className="rounded border border-red-500/15 bg-red-500/5 p-3"
+                className="border border-[#ee7d77]/15 bg-[#ee7d77]/5 p-3"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-red-400">
+                  <span className="text-xs font-medium text-[#ee7d77]">
                     {source?.name ?? 'Unknown'}
                   </span>
-                  <span className="text-[10px] text-[#475569]">
+                  <span className="text-[10px] text-[#3f485a]">
                     {formatTs(ev.timestamp)}
                   </span>
                 </div>
                 <div className="mt-1 flex items-center gap-2">
-                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#1e293b]">
+                  <div className="h-1.5 flex-1 overflow-hidden bg-[#3f485a]/15">
                     <div
-                      className="h-full rounded-full bg-red-500"
+                      className="h-full bg-[#ee7d77]"
                       style={{ width: `${Math.min(100, ev.weight)}%` }}
                     />
                   </div>
-                  <span className="text-[10px] text-[#64748b]">
+                  <span className="text-[10px] text-[#6c768a]">
                     {ev.weight}
                   </span>
                 </div>
-                <p className="mt-1 text-xs text-[#94a3b8]">{ev.summary}</p>
+                <p className="mt-1 text-xs text-[#a2abc1]">{ev.summary}</p>
               </div>
             )
           })}

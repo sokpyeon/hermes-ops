@@ -7,9 +7,9 @@ interface MiniTrendProps {
 }
 
 const config = {
-  up: { icon: TrendingUp, color: 'text-emerald-400' },
-  down: { icon: TrendingDown, color: 'text-red-400' },
-  flat: { icon: Minus, color: 'text-[#64748b]' },
+  up: { icon: TrendingUp, color: 'text-[#20c472]' },
+  down: { icon: TrendingDown, color: 'text-[#ee7d77]' },
+  flat: { icon: Minus, color: 'text-[#6c768a]' },
 }
 
 export function MiniTrend({ direction, label }: MiniTrendProps) {

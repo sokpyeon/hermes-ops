@@ -34,7 +34,7 @@ export default function ThesisPage() {
   if (loading || !data) return <LoadingState message="Loading thesis..." />
 
   return (
-    <div className="space-y-4 p-6 max-w-[1600px]">
+    <div className="space-y-4 p-6 max-w-[1600px] bg-[#0b0e14] min-h-screen">
       <ThesisHeader cluster={data.cluster} />
       <MetricStrip cluster={data.cluster} />
       <div className="grid grid-cols-3 gap-4">

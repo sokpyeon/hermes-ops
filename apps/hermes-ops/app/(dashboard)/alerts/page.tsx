@@ -37,10 +37,10 @@ type AlertsResponse = { items: Alert[]; unread: number }
 const BASE_TIME = new Date('2026-03-27T12:00:00Z').getTime()
 
 const SEVERITY_COLORS: Record<Alert['severity'], string> = {
-  critical: '#e84040',
+  critical: '#ee7d77',
   high: '#f97316',
-  medium: '#2d7ff9',
-  low: '#64748b',
+  medium: '#4895EF',
+  low: '#6c768a',
 }
 
 const SEVERITY_FILTERS = ['All', 'Critical', 'High', 'Medium', 'Low', 'Unread'] as const
@@ -94,10 +94,10 @@ function timeAgo(dateStr: string): string {
 
 function severityBorder(severity: Alert['severity']): string {
   const map: Record<Alert['severity'], string> = {
-    critical: 'border-l-[#e84040]',
+    critical: 'border-l-[#ee7d77]',
     high: 'border-l-[#f97316]',
-    medium: 'border-l-[#2d7ff9]',
-    low: 'border-l-[#64748b]',
+    medium: 'border-l-[#4895EF]',
+    low: 'border-l-[#6c768a]',
   }
   return map[severity]
 }
@@ -188,41 +188,41 @@ export default function AlertsPage() {
     <div className="space-y-4 p-6">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-semibold text-[#e2e8f0]">Alert Center</h1>
-        <span className="text-xs uppercase tracking-wider text-[#64748b]">
+        <h1 className="text-3xl font-black tracking-tighter text-[#dce5fd] uppercase">Alert Center</h1>
+        <span className="text-[0.6875rem] font-bold tracking-[0.15em] text-[#a2abc1] uppercase">
           {alerts.length} alerts
         </span>
       </div>
 
       {/* Summary bar */}
-      <div className="flex items-center gap-4 rounded-md border border-[#1e293b] bg-[#0f172a] px-4 py-3">
+      <div className="flex items-center gap-4 border border-[#3f485a]/15 bg-[#141a25] px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-[#94a3b8]">Unread</span>
-          <span className="rounded bg-[#2d7ff9]/20 px-2 py-0.5 text-xs font-bold text-[#2d7ff9]">
+          <span className="text-xs font-medium text-[#a2abc1]">Unread</span>
+          <span className="bg-[#a4c9ff]/20 px-2 py-0.5 text-xs font-bold text-[#a4c9ff]">
             {stats.unread}
           </span>
         </div>
-        <div className="h-4 w-px bg-[#1e293b]" />
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-[#94a3b8]">Critical</span>
-          <span className="rounded bg-[#e84040]/20 px-2 py-0.5 text-xs font-bold text-[#e84040]">
+        <div className="h-4 w-px bg-[#3f485a]/15" />
+        <div className="flex items-center gap-2 border-l-4 border-[#ee7d77] pl-2">
+          <span className="text-xs font-medium text-[#a2abc1]">Critical</span>
+          <span className="bg-[#ee7d77]/20 px-2 py-0.5 text-xs font-bold text-[#ee7d77]">
             {stats.critical}
           </span>
         </div>
-        <div className="h-4 w-px bg-[#1e293b]" />
+        <div className="h-4 w-px bg-[#3f485a]/15" />
         <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-[#94a3b8]">High</span>
-          <span className="rounded bg-[#f97316]/20 px-2 py-0.5 text-xs font-bold text-[#f97316]">
+          <span className="text-xs font-medium text-[#a2abc1]">High</span>
+          <span className="bg-[#f97316]/20 px-2 py-0.5 text-xs font-bold text-[#f97316]">
             {stats.high}
           </span>
         </div>
-        <div className="h-4 w-px bg-[#1e293b]" />
+        <div className="h-4 w-px bg-[#3f485a]/15" />
         {Object.entries(stats.byLeague)
           .sort(([, a], [, b]) => b - a)
           .map(([league, count]) => (
             <div key={league} className="flex items-center gap-1.5">
-              <span className="text-xs text-[#64748b]">{league}</span>
-              <span className="text-xs font-mono text-[#94a3b8]">{count}</span>
+              <span className="text-xs text-[#6c768a]">{league}</span>
+              <span className="text-xs font-mono text-[#a2abc1]">{count}</span>
             </div>
           ))}
       </div>
@@ -231,7 +231,7 @@ export default function AlertsPage() {
       <div className="flex items-center gap-3">
         <button
           onClick={handleMarkAllRead}
-          className="rounded border border-[#1e293b] bg-[#0f172a] px-3 py-1.5 text-xs font-medium text-[#94a3b8] transition-colors hover:border-[#2d7ff9] hover:text-[#e2e8f0]"
+          className="border border-[#3f485a]/15 bg-[#141a25] px-3 py-1.5 text-xs font-medium text-[#a2abc1] transition-colors hover:border-[#a4c9ff] hover:text-[#dce5fd]"
         >
           Mark All Read
         </button>
@@ -239,17 +239,17 @@ export default function AlertsPage() {
 
       {/* Severity filter rail */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="mr-1 text-[10px] font-semibold uppercase tracking-widest text-[#475569]">
+        <span className="mr-1 text-[10px] font-semibold uppercase tracking-widest text-[#3f485a]">
           Severity
         </span>
         {SEVERITY_FILTERS.map((f) => (
           <button
             key={f}
             onClick={() => setSeverityFilter(f)}
-            className={`rounded px-3 py-1 text-xs font-medium transition-colors ${
+            className={`px-3 py-1 text-xs font-medium transition-colors ${
               severityFilter === f
-                ? 'bg-[#2d7ff9] text-white'
-                : 'bg-[#1e293b] text-[#94a3b8] hover:text-[#e2e8f0]'
+                ? 'bg-[#a4c9ff] text-[#004179]'
+                : 'bg-[#1d2637] text-[#a2abc1] hover:text-[#dce5fd]'
             }`}
           >
             {f}
@@ -259,15 +259,15 @@ export default function AlertsPage() {
 
       {/* Type filter rail */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="mr-1 text-[10px] font-semibold uppercase tracking-widest text-[#475569]">
+        <span className="mr-1 text-[10px] font-semibold uppercase tracking-widest text-[#3f485a]">
           Type
         </span>
         <button
           onClick={() => setTypeFilter(null)}
-          className={`rounded px-3 py-1 text-xs font-medium transition-colors ${
+          className={`px-3 py-1 text-xs font-medium transition-colors ${
             typeFilter === null
-              ? 'bg-[#2d7ff9] text-white'
-              : 'bg-[#1e293b] text-[#94a3b8] hover:text-[#e2e8f0]'
+              ? 'bg-[#a4c9ff] text-[#004179]'
+              : 'bg-[#1d2637] text-[#a2abc1] hover:text-[#dce5fd]'
           }`}
         >
           All
@@ -276,10 +276,10 @@ export default function AlertsPage() {
           <button
             key={t.value}
             onClick={() => setTypeFilter(typeFilter === t.value ? null : t.value)}
-            className={`rounded px-3 py-1 text-xs font-medium transition-colors ${
+            className={`px-3 py-1 text-xs font-medium transition-colors ${
               typeFilter === t.value
-                ? 'bg-[#2d7ff9] text-white'
-                : 'bg-[#1e293b] text-[#94a3b8] hover:text-[#e2e8f0]'
+                ? 'bg-[#a4c9ff] text-[#004179]'
+                : 'bg-[#1d2637] text-[#a2abc1] hover:text-[#dce5fd]'
             }`}
           >
             {t.label}
@@ -290,7 +290,7 @@ export default function AlertsPage() {
       {/* Alert list */}
       <div className="space-y-1">
         {filtered.length === 0 && (
-          <div className="py-12 text-center text-sm text-[#475569]">
+          <div className="py-12 text-center text-sm text-[#3f485a]">
             No alerts match the current filters.
           </div>
         )}
@@ -298,15 +298,15 @@ export default function AlertsPage() {
           <button
             key={alert.id}
             onClick={() => handleClick(alert)}
-            className={`flex w-full items-start gap-3 border-l-2 rounded-r-md px-4 py-3 text-left transition-colors hover:bg-[#1e293b]/60 ${severityBorder(alert.severity)} ${
-              alert.isRead ? 'bg-[#111827]' : 'bg-[#111d2e]'
+            className={`flex w-full items-start gap-3 border-l-2 px-4 py-3 text-left transition-colors hover:bg-[#3f485a]/15 ${severityBorder(alert.severity)} ${
+              alert.isRead ? 'bg-[#141a25]' : 'bg-[#1d2637]'
             }`}
           >
             {/* Unread dot */}
             <div className="mt-1.5 shrink-0">
               <div
                 className={`h-2 w-2 rounded-full ${
-                  alert.isRead ? 'bg-[#1e293b]' : 'bg-[#2d7ff9]'
+                  alert.isRead ? 'bg-[#3f485a]/15' : 'bg-[#a4c9ff]'
                 }`}
               />
             </div>
@@ -314,28 +314,32 @@ export default function AlertsPage() {
             {/* Content */}
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="truncate text-sm font-semibold text-[#e2e8f0]">
+                <span className="truncate text-sm font-semibold text-[#dce5fd]">
                   {alert.title}
                 </span>
                 {/* Severity badge */}
                 <span
-                  className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide"
-                  style={{
-                    color: SEVERITY_COLORS[alert.severity],
-                    backgroundColor: `${SEVERITY_COLORS[alert.severity]}20`,
-                  }}
+                  className={`shrink-0 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                    alert.severity === 'critical'
+                      ? 'bg-[#ee7d77] text-[#490106]'
+                      : alert.severity === 'high'
+                        ? 'bg-[#ee7d77]/20 text-[#ee7d77]'
+                        : alert.severity === 'medium'
+                          ? 'bg-[#1d2637] text-[#a2abc1]'
+                          : 'bg-[#1d2637] text-[#6c768a]'
+                  }`}
                 >
                   {alert.severity}
                 </span>
               </div>
-              <p className="mt-0.5 line-clamp-2 text-xs text-[#94a3b8]">{alert.body}</p>
-              <div className="mt-1.5 flex items-center gap-3 text-[11px] text-[#64748b]">
+              <p className="mt-0.5 line-clamp-2 text-xs text-[#a2abc1]">{alert.body}</p>
+              <div className="mt-1.5 flex items-center gap-3 text-[11px] text-[#6c768a]">
                 <span className="font-mono">{alert.clusterId}</span>
-                <span className="text-[#1e293b]">|</span>
+                <span className="text-[#3f485a]/15">|</span>
                 <span>{CLUSTER_LEAGUE[alert.clusterId] ?? 'Other'}</span>
-                <span className="text-[#1e293b]">|</span>
+                <span className="text-[#3f485a]/15">|</span>
                 <span>{alert.type.replace(/_/g, ' ')}</span>
-                <span className="text-[#1e293b]">|</span>
+                <span className="text-[#3f485a]/15">|</span>
                 <span>{timeAgo(alert.createdAt)}</span>
               </div>
             </div>

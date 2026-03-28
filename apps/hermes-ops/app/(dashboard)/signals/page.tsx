@@ -49,7 +49,7 @@ const TIME_RANGES = [
 
 const SOURCE_TYPE_COLORS: Record<Source['type'], string> = {
   official: '#20c472',
-  market: '#2d7ff9',
+  market: '#a4c9ff',
   news: '#e8a020',
   social: '#f97316',
   internal: '#a855f7',
@@ -57,8 +57,8 @@ const SOURCE_TYPE_COLORS: Record<Source['type'], string> = {
 }
 
 const SIGNAL_TYPE_COLORS: Record<Signal['signalType'], string> = {
-  status: '#2d7ff9',
-  injury: '#e84040',
+  status: '#a4c9ff',
+  injury: '#ee7d77',
   news: '#e8a020',
   movement: '#a855f7',
   rumor: '#f97316',
@@ -95,9 +95,9 @@ function relativeTime(timestamp: string): string {
 
 function trustColor(score: number): string {
   if (score >= 75) return '#20c472'
-  if (score >= 60) return '#2d7ff9'
+  if (score >= 60) return '#a4c9ff'
   if (score >= 40) return '#e8a020'
-  return '#e84040'
+  return '#ee7d77'
 }
 
 function eventIdToClusterId(eventId: string): string {
@@ -117,7 +117,7 @@ function LiveIndicator({ count }: { count: number }) {
         <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#20c472]" />
       </span>
       <span className="text-xs font-semibold uppercase tracking-wider text-[#20c472]">LIVE</span>
-      <span className="text-xs text-[#94a3b8]">{count} signals</span>
+      <span className="text-xs text-[#a2abc1]">{count} signals</span>
     </div>
   )
 }
@@ -135,10 +135,10 @@ function TimeRangeFilter({
         <button
           key={r.label}
           onClick={() => onChange(r.label)}
-          className={`rounded px-2.5 py-1 text-xs font-medium transition-colors ${
+          className={`px-2.5 py-1 text-xs font-medium transition-colors ${
             selected === r.label
-              ? 'bg-[#2d7ff9]/20 text-[#2d7ff9]'
-              : 'text-[#64748b] hover:bg-[#1e293b] hover:text-[#94a3b8]'
+              ? 'bg-[#a4c9ff]/20 text-[#a4c9ff]'
+              : 'text-[#6c768a] hover:bg-[#1d2637]'
           }`}
         >
           {r.label}
@@ -201,16 +201,16 @@ function SourceTrustWidget({
             return (
               <div key={type} className="space-y-1">
                 <div className="flex items-center justify-between text-[10px]">
-                  <span className="font-medium uppercase tracking-wider text-[#94a3b8]">
+                  <span className="font-medium uppercase tracking-wider text-[#a2abc1]">
                     {type}
                   </span>
-                  <span className="text-[#64748b]">
+                  <span className="text-[#6c768a]">
                     {stat.count} sig{stat.count !== 1 ? 's' : ''} / avg trust {avg}
                   </span>
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1e293b]">
+                <div className="h-1.5 w-full overflow-hidden bg-[#3f485a]">
                   <div
-                    className="h-full rounded-full transition-all"
+                    className="h-full transition-all"
                     style={{ width: `${pct}%`, backgroundColor: color }}
                   />
                 </div>
@@ -225,14 +225,14 @@ function SourceTrustWidget({
           {TIER_ORDER.map((tier) => {
             const tierColors: Record<string, string> = {
               elite: '#20c472',
-              high: '#2d7ff9',
+              high: '#a4c9ff',
               medium: '#e8a020',
-              low: '#e84040',
+              low: '#ee7d77',
             }
             return (
               <div
                 key={tier}
-                className="flex items-center justify-between rounded border border-[#1e293b] bg-[#0a0f1a] px-2.5 py-1.5"
+                className="flex items-center justify-between border border-[#3f485a]/15 bg-[#0b0e14] px-2.5 py-1.5"
               >
                 <span
                   className="text-[10px] font-semibold uppercase tracking-wider"
@@ -240,7 +240,7 @@ function SourceTrustWidget({
                 >
                   {tier}
                 </span>
-                <span className="text-xs font-semibold text-[#e2e8f0]">{tierCounts[tier]}</span>
+                <span className="text-xs font-semibold text-[#dce5fd]">{tierCounts[tier]}</span>
               </div>
             )
           })}
@@ -263,7 +263,7 @@ function SignalTable({
     <div className="overflow-x-auto">
       <table className="w-full text-left text-xs">
         <thead>
-          <tr className="border-b border-[#1e293b] text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+          <tr className="border-b border-[#3f485a]/15 bg-[#0f131c] text-[10px] font-semibold uppercase tracking-wider text-[#a2abc1]">
             <th className="whitespace-nowrap px-3 py-2">Time</th>
             <th className="whitespace-nowrap px-3 py-2">Source</th>
             <th className="whitespace-nowrap px-3 py-2">Type</th>
@@ -273,24 +273,24 @@ function SignalTable({
             <th className="whitespace-nowrap px-3 py-2">Cluster</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="bg-[#141a25]">
           {signals.map((sig) => {
             const src = sourceMap.get(sig.sourceId)
             const clusterId = eventIdToClusterId(sig.eventId)
             return (
               <tr
                 key={sig.id}
-                className="border-b border-[#1e293b]/50 transition-colors hover:bg-[#1e293b]/30"
+                className="border-b border-[#3f485a]/15 transition-colors hover:bg-[#1d2637]/30"
               >
-                <td className="whitespace-nowrap px-3 py-2 text-[#94a3b8]">
+                <td className="whitespace-nowrap px-3 py-2 text-[#a2abc1]">
                   {relativeTime(sig.timestamp)}
                 </td>
                 <td className="whitespace-nowrap px-3 py-2">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[#e2e8f0]">{src?.name ?? sig.sourceId}</span>
+                    <span className="text-[#dce5fd]">{src?.name ?? sig.sourceId}</span>
                     {src && (
                       <span
-                        className="rounded-full px-1.5 py-0.5 text-[9px] font-medium"
+                        className="px-1.5 py-0.5 text-[9px] font-medium"
                         style={{
                           backgroundColor: `${SOURCE_TYPE_COLORS[src.type]}20`,
                           color: SOURCE_TYPE_COLORS[src.type],
@@ -303,7 +303,7 @@ function SignalTable({
                 </td>
                 <td className="whitespace-nowrap px-3 py-2">
                   <span
-                    className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                    className="px-2 py-0.5 text-[10px] font-semibold"
                     style={{
                       backgroundColor: `${SIGNAL_TYPE_COLORS[sig.signalType]}20`,
                       color: SIGNAL_TYPE_COLORS[sig.signalType],
@@ -312,10 +312,10 @@ function SignalTable({
                     {sig.signalType}
                   </span>
                 </td>
-                <td className="max-w-[300px] truncate px-3 py-2 text-[#e2e8f0]">{sig.title}</td>
+                <td className="max-w-[300px] truncate px-3 py-2 text-[#dce5fd]">{sig.title}</td>
                 <td className="whitespace-nowrap px-3 py-2">
                   <span
-                    className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                    className="inline-flex items-center px-2 py-0.5 text-[10px] font-semibold"
                     style={{
                       backgroundColor: `${trustColor(sig.trustScore)}20`,
                       color: trustColor(sig.trustScore),
@@ -324,11 +324,11 @@ function SignalTable({
                     {sig.trustScore}
                   </span>
                 </td>
-                <td className="whitespace-nowrap px-3 py-2 text-[#94a3b8]">{sig.noveltyScore}</td>
+                <td className="whitespace-nowrap px-3 py-2 text-[#a2abc1]">{sig.noveltyScore}</td>
                 <td className="whitespace-nowrap px-3 py-2">
                   <button
                     onClick={() => router.push(`/thesis/${clusterId}`)}
-                    className="text-[#2d7ff9] hover:underline"
+                    className="text-[#a4c9ff] hover:underline"
                   >
                     {clusterId}
                   </button>
@@ -338,7 +338,7 @@ function SignalTable({
           })}
           {signals.length === 0 && (
             <tr>
-              <td colSpan={7} className="px-3 py-8 text-center text-[#64748b]">
+              <td colSpan={7} className="px-3 py-8 text-center text-[#6c768a]">
                 No signals match current filters.
               </td>
             </tr>
@@ -387,17 +387,17 @@ function RecentClustersWidget({ signals }: { signals: Signal[] }) {
           <button
             key={c.clusterId}
             onClick={() => router.push(`/thesis/${c.clusterId}`)}
-            className="flex w-full items-center justify-between rounded border border-[#1e293b] bg-[#0a0f1a] px-3 py-2 text-left transition-colors hover:border-[#334155]"
+            className="flex w-full items-center justify-between border border-[#3f485a]/15 bg-[#0b0e14] px-3 py-2 text-left transition-colors hover:border-[#3f485a]"
           >
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs text-[#e2e8f0]">{c.title}</p>
-              <p className="mt-0.5 text-[10px] text-[#64748b]">
+              <p className="truncate text-xs text-[#dce5fd]">{c.title}</p>
+              <p className="mt-0.5 text-[10px] text-[#6c768a]">
                 {c.clusterId} -- {c.count} signal{c.count !== 1 ? 's' : ''}
               </p>
             </div>
             <div className="ml-3 flex shrink-0 gap-1.5">
               <span
-                className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                className="px-2 py-0.5 text-[10px] font-semibold"
                 style={{
                   backgroundColor: `${trustColor(c.avgTrust)}20`,
                   color: trustColor(c.avgTrust),
@@ -405,14 +405,14 @@ function RecentClustersWidget({ signals }: { signals: Signal[] }) {
               >
                 trust {c.avgTrust}
               </span>
-              <span className="rounded-full bg-[#a855f7]/20 px-2 py-0.5 text-[10px] font-semibold text-[#a855f7]">
+              <span className="bg-[#a855f7]/20 px-2 py-0.5 text-[10px] font-semibold text-[#a855f7]">
                 novelty {c.avgNovelty}
               </span>
             </div>
           </button>
         ))}
         {clusters.length === 0 && (
-          <p className="py-4 text-center text-xs text-[#64748b]">No clusters yet.</p>
+          <p className="py-4 text-center text-xs text-[#6c768a]">No clusters yet.</p>
         )}
       </div>
     </PanelShell>
@@ -481,7 +481,7 @@ export default function SignalsPage() {
       {/* Top status bar */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <h1 className="text-lg font-semibold text-[#e2e8f0]">Signal Monitor</h1>
+          <h1 className="text-2xl font-medium tracking-tight text-[#dce5fd] uppercase">Signal Monitor</h1>
           <LiveIndicator count={filteredSignals.length} />
         </div>
         <TimeRangeFilter selected={timeRange} onChange={setTimeRange} />
@@ -491,7 +491,7 @@ export default function SignalsPage() {
       <PanelShell>
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6c768a]">
               Source
             </span>
             <FilterChips
@@ -500,9 +500,9 @@ export default function SignalsPage() {
               onChange={setSourceTypeFilter}
             />
           </div>
-          <div className="h-4 w-px bg-[#1e293b]" />
+          <div className="h-4 w-px bg-[#3f485a]/15" />
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6c768a]">
               Signal
             </span>
             <FilterChips

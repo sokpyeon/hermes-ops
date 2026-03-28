@@ -7,19 +7,19 @@ interface TimelinePanelProps {
 }
 
 const kindColors: Record<TimelineEvent['kind'], string> = {
-  signal: 'bg-blue-500',
-  market_move: 'bg-emerald-500',
+  signal: 'bg-[#a4c9ff]',
+  market_move: 'bg-[#20c472]',
   cluster: 'bg-purple-500',
-  alert: 'bg-red-500',
-  action: 'bg-yellow-500',
+  alert: 'bg-[#ee7d77]',
+  action: 'bg-[#e8a020]',
 }
 
 const kindBorderColors: Record<TimelineEvent['kind'], string> = {
-  signal: 'border-blue-500/30',
-  market_move: 'border-emerald-500/30',
+  signal: 'border-[#a4c9ff]/30',
+  market_move: 'border-[#20c472]/30',
   cluster: 'border-purple-500/30',
-  alert: 'border-red-500/30',
-  action: 'border-yellow-500/30',
+  alert: 'border-[#ee7d77]/30',
+  action: 'border-[#e8a020]/30',
 }
 
 function formatTs(ts: string): string {
@@ -39,7 +39,7 @@ export function TimelinePanel({ timeline }: TimelinePanelProps) {
   if (sorted.length === 0) {
     return (
       <PanelShell title="TIMELINE">
-        <p className="text-xs text-[#475569]">No timeline events</p>
+        <p className="text-xs text-[#3f485a]">No timeline events</p>
       </PanelShell>
     )
   }
@@ -51,14 +51,14 @@ export function TimelinePanel({ timeline }: TimelinePanelProps) {
           <div key={`${event.ts}-${idx}`} className="relative flex gap-3 pb-4 last:pb-0">
             {/* Vertical line */}
             {idx < sorted.length - 1 && (
-              <div className="absolute left-[5px] top-3 h-full w-px bg-[#1e293b]" />
+              <div className="absolute left-[5px] top-3 h-full w-px bg-[#3f485a]/15" />
             )}
 
             {/* Dot */}
             <div className="relative z-10 mt-1 flex-shrink-0">
               <div
                 className={cn(
-                  'h-[11px] w-[11px] rounded-full border-2 bg-[#111827]',
+                  'h-[11px] w-[11px] rounded-full border-2 bg-[#141a25]',
                   kindBorderColors[event.kind]
                 )}
               >
@@ -74,14 +74,14 @@ export function TimelinePanel({ timeline }: TimelinePanelProps) {
             {/* Content */}
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-medium text-[#e2e8f0]">
+                <span className="text-xs font-medium text-[#dce5fd]">
                   {event.label}
                 </span>
-                <span className="text-[10px] text-[#475569]">
+                <span className="text-[10px] text-[#3f485a]">
                   {formatTs(event.ts)}
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-[#64748b]">{event.detail}</p>
+              <p className="mt-0.5 text-xs text-[#6c768a]">{event.detail}</p>
             </div>
           </div>
         ))}

@@ -10,12 +10,12 @@ interface ErrorStateProps {
 export function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
     <div className="flex flex-col items-center justify-center py-12 text-center">
-      <AlertCircle className="mb-3 h-10 w-10 text-red-500/60" />
-      <p className="text-sm font-medium text-red-400">{message}</p>
+      <AlertCircle className="mb-3 h-10 w-10 text-[#ee7d77]/60" />
+      <p className="text-sm font-medium text-[#ee7d77]">{message}</p>
       {onRetry && (
         <button
           onClick={onRetry}
-          className="mt-4 rounded-md border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs font-medium text-red-400 transition-colors hover:bg-red-500/20"
+          className="mt-4 border border-[#ee7d77]/30 bg-[#7f2927]/20 px-4 py-1.5 text-[0.6875rem] font-bold uppercase text-[#ff9993] transition-colors hover:bg-[#7f2927]/40"
         >
           Retry
         </button>

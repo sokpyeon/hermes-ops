@@ -28,8 +28,8 @@ export default function RadarPage() {
   return (
     <div className="space-y-4 p-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-semibold text-[#e2e8f0]">Market Radar</h1>
-        <span className="text-xs uppercase tracking-wider text-[#64748b]">
+        <h1 className="text-2xl font-black tracking-tight uppercase text-[#dce5fd]">Market Radar</h1>
+        <span className="text-[0.6875rem] uppercase tracking-[0.1em] text-[#a2abc1] font-medium">
           {data.items.length} clusters
         </span>
       </div>

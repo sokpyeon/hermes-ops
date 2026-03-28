@@ -1,5 +1,3 @@
-import { PanelShell } from '@/components/shared/PanelShell'
-
 interface ExecutiveSummaryProps {
   summary: string
   recommendationReason: string
@@ -7,19 +5,22 @@ interface ExecutiveSummaryProps {
 
 export function ExecutiveSummary({ summary, recommendationReason }: ExecutiveSummaryProps) {
   return (
-    <PanelShell title="EXECUTIVE SUMMARY">
-      <p className="text-sm leading-relaxed text-[#94a3b8]">{summary}</p>
+    <div className="bg-[#141a25] p-8 border-l-4 border-[#a4c9ff]">
+      <h3 className="mb-3 text-[10px] font-semibold uppercase tracking-wider text-[#a2abc1]">
+        Executive Summary
+      </h3>
+      <p className="text-sm leading-relaxed text-[#a2abc1]">{summary}</p>
 
-      <div className="my-3 border-t border-[#1e293b]" />
+      <div className="my-3 border-t border-[#3f485a]/15" />
 
       <div>
-        <h4 className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+        <h4 className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#6c768a]">
           Recommendation Rationale
         </h4>
-        <p className="text-sm leading-relaxed text-[#94a3b8]">
+        <p className="text-sm leading-relaxed text-[#a2abc1]">
           {recommendationReason}
         </p>
       </div>
-    </PanelShell>
+    </div>
   )
 }

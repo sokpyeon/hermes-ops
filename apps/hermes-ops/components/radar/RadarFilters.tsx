@@ -65,7 +65,7 @@ export function RadarFilters({ filters, params, onChange }: RadarFiltersProps) {
       <div className="flex flex-wrap items-center gap-3">
         {leagueOptions.length > 0 && (
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#a2abc1]">
               League
             </span>
             <FilterChips
@@ -78,7 +78,7 @@ export function RadarFilters({ filters, params, onChange }: RadarFiltersProps) {
 
         {statusOptions.length > 0 && (
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#a2abc1]">
               Status
             </span>
             <FilterChips
@@ -90,7 +90,7 @@ export function RadarFilters({ filters, params, onChange }: RadarFiltersProps) {
         )}
 
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#a2abc1]">
             Action
           </span>
           <FilterChips
@@ -101,13 +101,13 @@ export function RadarFilters({ filters, params, onChange }: RadarFiltersProps) {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#a2abc1]">
             Sort
           </span>
           <select
             value={currentSort}
             onChange={(e) => update('sort', e.target.value)}
-            className="rounded-lg border border-[#1e293b] bg-[#0a0f1a] px-3 py-1.5 text-xs text-white outline-none transition-colors focus:border-[#2d7ff9]"
+            className="border border-[#3f485a]/15 bg-[#0b0e14] px-3 py-1.5 text-xs text-white outline-none transition-colors focus:border-[#a4c9ff]"
           >
             {sortOptions.map((o) => (
               <option key={o.value} value={o.value}>

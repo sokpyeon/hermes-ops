@@ -8,7 +8,7 @@ interface SectionHeaderProps {
 export function SectionHeader({ title, action }: SectionHeaderProps) {
   return (
     <div className="flex items-center justify-between">
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-[#64748b]">{title}</h2>
+      <h2 className="text-[0.6875rem] font-bold uppercase tracking-widest text-[#a2abc1]">{title}</h2>
       {action && <div>{action}</div>}
     </div>
   )

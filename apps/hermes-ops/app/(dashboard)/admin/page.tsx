@@ -96,22 +96,6 @@ const thresholdMeta: {
 ]
 
 // ---------------------------------------------------------------------------
-// Shared slider styles (dark theme)
-// ---------------------------------------------------------------------------
-
-const sliderStyle: React.CSSProperties = {
-  WebkitAppearance: 'none',
-  appearance: 'none',
-  width: '100%',
-  height: 6,
-  borderRadius: 3,
-  background: '#1e293b',
-  outline: 'none',
-  cursor: 'pointer',
-  accentColor: '#2d7ff9',
-}
-
-// ---------------------------------------------------------------------------
 // Page component
 // ---------------------------------------------------------------------------
 
@@ -167,11 +151,28 @@ export default function AdminPage() {
   return (
     <div className="space-y-6 p-6">
       {/* Page header */}
-      <div>
-        <h1 className="text-lg font-semibold text-[#e2e8f0]">Admin Configuration</h1>
-        <p className="mt-1 text-xs text-[#64748b]">
-          Manage operational mode, thresholds, and source weights
-        </p>
+      <div className="flex items-start justify-between">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-[#dce5fd] uppercase">Admin Configuration</h1>
+          <p className="text-[#a2abc1] text-sm mt-1 uppercase tracking-widest">
+            Manage operational mode, thresholds, and source weights
+          </p>
+        </div>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            className="px-4 py-2 text-xs font-bold uppercase tracking-widest border border-[#3f485a26] text-[#a2abc1] hover:text-[#dce5fd] hover:border-[#3f485a] transition-colors"
+          >
+            Export Logs
+          </button>
+          <button
+            type="button"
+            onClick={handleSave}
+            className="px-4 py-2 text-xs font-bold uppercase tracking-widest bg-[#a4c9ff] text-[#004179] hover:bg-[#a4c9ff]/90 transition-colors"
+          >
+            Apply Changes
+          </button>
+        </div>
       </div>
 
       {/* ----------------------------------------------------------------- */}
@@ -186,15 +187,15 @@ export default function AdminPage() {
                 key={card.key}
                 type="button"
                 onClick={() => setMode(card.key)}
-                className={`rounded-lg border p-4 text-left transition-all ${
+                className={`p-5 text-left transition-all border-l-2 ${
                   active
-                    ? 'border-[#2d7ff9] bg-[#2d7ff9]/10 shadow-[0_0_15px_rgba(45,127,249,0.3)]'
-                    : 'border-[#1e293b] bg-[#111827] hover:border-[#334155]'
+                    ? 'bg-[#1d2637] border-[#a4c9ff] ring-1 ring-[#a4c9ff]/20 cursor-pointer'
+                    : 'bg-[#141a25] border-[#3f485a] hover:bg-[#18202e] cursor-pointer'
                 }`}
               >
                 <div className="mb-2 text-2xl">{card.icon}</div>
-                <div className="text-sm font-medium text-[#e2e8f0]">{card.title}</div>
-                <div className="mt-1 text-xs text-[#94a3b8]">{card.description}</div>
+                <div className="text-sm font-medium text-[#dce5fd]">{card.title}</div>
+                <div className="mt-1 text-xs text-[#a2abc1]">{card.description}</div>
               </button>
             )
           })}
@@ -211,8 +212,8 @@ export default function AdminPage() {
             return (
               <div key={t.key} className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-[#e2e8f0]">{t.label}</span>
-                  <span className="text-sm font-mono text-[#2d7ff9]">{value}</span>
+                  <span className="text-sm text-[#dce5fd]">{t.label}</span>
+                  <span className="text-sm font-mono text-[#a4c9ff]">{value}</span>
                 </div>
                 <input
                   type="range"
@@ -220,9 +221,9 @@ export default function AdminPage() {
                   max={100}
                   value={value}
                   onChange={(e) => setThreshold(t.key, Number(e.target.value))}
-                  style={sliderStyle}
+                  className="w-full"
                 />
-                <div className="text-xs text-[#94a3b8]">{t.semantic(value)}</div>
+                <div className="text-xs text-[#a2abc1]">{t.semantic(value)}</div>
               </div>
             )
           })}
@@ -235,18 +236,18 @@ export default function AdminPage() {
       <PanelShell title="Source Weights">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-[#1e293b] text-left text-xs font-semibold uppercase tracking-wider text-[#64748b]">
-              <th className="pb-2 pr-4">Source Name</th>
-              <th className="pb-2 pr-4">Weight</th>
-              <th className="pb-2 text-right">Current Value</th>
+            <tr className="border-b border-[#3f485a26] text-left">
+              <th className="pb-2 pr-4 text-[0.625rem] font-bold text-[#6c768a] uppercase tracking-widest">Source Name</th>
+              <th className="pb-2 pr-4 text-[0.625rem] font-bold text-[#6c768a] uppercase tracking-widest">Weight</th>
+              <th className="pb-2 text-right text-[0.625rem] font-bold text-[#6c768a] uppercase tracking-widest">Current Value</th>
             </tr>
           </thead>
           <tbody>
             {sourceWeights.map((sw) => {
               const displayWeight = Math.round(sw.weight * 100)
               return (
-                <tr key={sw.sourceId} className="border-b border-[#1e293b]/50">
-                  <td className="py-3 pr-4 text-[#e2e8f0]">{sw.name}</td>
+                <tr key={sw.sourceId} className="border-b border-[#3f485a26]">
+                  <td className="py-3 pr-4 text-[#dce5fd]">{sw.name}</td>
                   <td className="py-3 pr-4" style={{ minWidth: 200 }}>
                     <input
                       type="range"
@@ -254,18 +255,18 @@ export default function AdminPage() {
                       max={100}
                       value={displayWeight}
                       onChange={(e) => setSourceWeight(sw.sourceId, Number(e.target.value) / 100)}
-                      style={sliderStyle}
+                      className="w-full"
                     />
                   </td>
-                  <td className="py-3 text-right font-mono text-[#94a3b8]">{displayWeight}</td>
+                  <td className="py-3 text-right text-[0.625rem] font-mono text-[#a4c9ff]">{displayWeight}</td>
                 </tr>
               )
             })}
           </tbody>
         </table>
-        <div className="mt-3 flex items-center justify-end border-t border-[#1e293b] pt-3">
-          <span className="text-xs text-[#64748b]">Total Weight:</span>
-          <span className="ml-2 font-mono text-sm text-[#e2e8f0]">
+        <div className="mt-3 flex items-center justify-end border-t border-[#3f485a26] pt-3">
+          <span className="text-xs text-[#6c768a]">Total Weight:</span>
+          <span className="ml-2 font-mono text-sm text-[#dce5fd]">
             {(totalWeight * 100).toFixed(0)}
           </span>
         </div>
@@ -277,10 +278,10 @@ export default function AdminPage() {
       <button
         type="button"
         onClick={handleSave}
-        className={`w-full rounded-lg py-3 text-sm font-semibold transition-all ${
+        className={`w-full py-3 text-sm font-semibold transition-all ${
           saved && saveFlash
-            ? 'bg-emerald-600 text-white'
-            : 'bg-[#2d7ff9] text-white hover:bg-[#2d7ff9]/90'
+            ? 'bg-[#20c472] text-white'
+            : 'bg-[#a4c9ff] text-[#004179] hover:bg-[#a4c9ff]/90'
         }`}
       >
         {saved && saveFlash ? '\u2713 Configuration Saved' : 'Save Configuration'}

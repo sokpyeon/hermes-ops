@@ -29,9 +29,9 @@ export function MetricStrip({ cluster }: MetricStripProps) {
       {metrics.map((m) => (
         <div
           key={m.variant}
-          className="flex flex-col items-center gap-1 rounded-lg border border-[#1e293b] bg-[#111827] px-2 py-3"
+          className="flex flex-col items-center gap-1 border border-[#3f485a]/15 bg-[#0f131c] px-2 py-3"
         >
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#64748b]">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6c768a]">
             {m.label}
           </span>
           <ScoreBadge label={m.sub} value={m.value} variant={m.variant} />
