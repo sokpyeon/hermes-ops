@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* ============================================
+   HERMES OPS — Dark Theme
+   Operator intelligence platform aesthetic
+   ============================================ */
+
+:root {
+  /* Base */
+  --background: #0a0f1a;
+  --surface: #111827;
+  --surface-elevated: #1a2332;
+
+  /* Borders */
+  --border: #1e293b;
+  --border-bright: #334155;
+
+  /* Foreground */
+  --foreground: #e2e8f0;
+  --foreground-muted: #94a3b8;
+  --foreground-dim: #64748b;
+
+  /* Accent */
+  --accent: #38bdf8;
+  --accent-bright: #7dd3fc;
+  --accent-dim: #0ea5e9;
+
+  /* Semantic */
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --success: #22c55e;
+  --info: #6366f1;
+
+  /* Score colors */
+  --score-critical: #ef4444;
+  --score-high: #f97316;
+  --score-medium: #eab308;
+  --score-low: #22c55e;
+  --score-stable: #38bdf8;
+
+  /* Status colors */
+  --status-review-now: #ef4444;
+  --status-monitor: #f59e0b;
+  --status-low-priority: #6366f1;
+  --status-hold: #64748b;
+  --status-reject: #374151;
+}
+
+@theme inline {
+  /* Fonts */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Base */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+
+  /* Borders */
+  --color-border: var(--border);
+  --color-border-bright: var(--border-bright);
+
+  /* Foreground */
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-dim: var(--foreground-dim);
+
+  /* Accent */
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-dim: var(--accent-dim);
+
+  /* Semantic */
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-info: var(--info);
+
+  /* Scores */
+  --color-score-critical: var(--score-critical);
+  --color-score-high: var(--score-high);
+  --color-score-medium: var(--score-medium);
+  --color-score-low: var(--score-low);
+  --color-score-stable: var(--score-stable);
+
+  /* Status */
+  --color-status-review-now: var(--status-review-now);
+  --color-status-monitor: var(--status-monitor);
+  --color-status-low-priority: var(--status-low-priority);
+  --color-status-hold: var(--status-hold);
+  --color-status-reject: var(--status-reject);
+}
+
+/* ============================================
+   Base body styles
+   ============================================ */
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* ============================================
+   Scrollbar — thin, dark
+   ============================================ */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-bright) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border-bright);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--foreground-dim);
+}
+
+/* ============================================
+   Selection
+   ============================================ */
+
+::selection {
+  background-color: oklch(from var(--accent) l c h / 0.25);
+  color: var(--foreground);
+}
