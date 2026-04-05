@@ -114,6 +114,7 @@ export type ExposureNode = {
 export type ReviewItem = {
   id: string
   clusterId: string
+  clusterTitle?: string
   assignedTo?: string
   priority: 'critical' | 'high' | 'medium' | 'low'
   recommendation: ThesisCluster['recommendation']

@@ -1,7 +1,11 @@
-import { mockReviewItems } from '@/lib/mock/data'
+import { mockReviewItems, mockClusters } from '@/lib/mock/data'
 
 export async function GET() {
-  const items = [...mockReviewItems].sort(
+  const clusterMap = Object.fromEntries(mockClusters.map((c) => [c.id, c.title]))
+  const items = [...mockReviewItems].map((item) => ({
+    ...item,
+    clusterTitle: clusterMap[item.clusterId] ?? item.clusterId,
+  })).sort(
     (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
   )
 
